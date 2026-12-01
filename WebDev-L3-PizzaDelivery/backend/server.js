@@ -7,6 +7,7 @@ import connectDB from './src/config/db.js';
 import authRoutes from './src/routes/authRoutes.js';
 import pizzaRoutes from './src/routes/pizzaRoutes.js';
 import orderRoutes from './src/routes/orderRoutes.js';
+import paymentRoutes from './src/routes/paymentRoutes.js';
 import ingredientRoutes from './src/routes/ingredientRoutes.js';
 import adminRoutes from './src/routes/adminRoutes.js';
 import { seedDatabase } from './src/utils/seedData.js';
@@ -28,20 +29,34 @@ app.use(cors({ origin: '*' }));
 app.use(express.json());
 app.use('/uploads', express.static('uploads'));
 
-// Ensure DB is connected before processing requests
-app.use(async (req, res, next) => {
-  await connectDB();
-  next();
-});
+let seedPromise = null;
+const ensureSeeded = () => {
+  if (!seedPromise) {
+    seedPromise = seedDatabase().catch((err) => {
+      seedPromise = null;
+      console.error('Seed error:', err.message);
+    });
+  }
+  return seedPromise;
+};
 
-// Seed DB on startup if needed
-connectDB().then(() => seedDatabase());
+// Ensure DB is connected and seeded before processing requests
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    await ensureSeeded();
+    next();
+  } catch (err) {
+    res.status(500).json({ message: 'Database connection failed: ' + err.message });
+  }
+});
 
 // Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/pizzas', pizzaRoutes);
 app.use('/api/ingredients', ingredientRoutes);
 app.use('/api/orders', orderRoutes);
+app.use('/api/payments', paymentRoutes);
 app.use('/api/admin', adminRoutes);
 
 // Safe users endpoint (excludes passwords and private tokens)
@@ -65,6 +80,12 @@ app.get('/', (req, res) => {
       pizzas: '/api/pizzas',
       ingredients: '/api/ingredients',
       users: '/api/users',
+      payments: {
+        createOrder: 'POST /api/payments/create-order',
+        verify: 'POST /api/payments/verify',
+        fail: 'POST /api/payments/fail',
+        cancel: 'POST /api/payments/cancel',
+      },
       auth: {
         register: 'POST /api/auth/register',
         login: 'POST /api/auth/login',
@@ -85,11 +106,12 @@ io.on('connection', (socket) => {
 
 app.set('io', io);
 
-// Start cron job
-startStockCheckJob();
-
 const PORT = process.env.PORT || 5000;
 if (!process.env.VERCEL) {
+  connectDB()
+    .then(() => ensureSeeded())
+    .catch((err) => console.error('Startup DB init error:', err.message));
+  startStockCheckJob();
   httpServer.listen(PORT, () => console.log(`Server running on port ${PORT}`));
 }
 

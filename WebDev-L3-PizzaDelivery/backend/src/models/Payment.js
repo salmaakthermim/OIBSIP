@@ -5,9 +5,11 @@ const paymentSchema = new mongoose.Schema({
   userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
   provider: { type: String, enum: ['razorpay', 'mock'], default: 'razorpay' },
   providerOrderId: { type: String },
-  providerPaymentId: { type: String, required: true },
+  providerPaymentId: { type: String },
   amount: { type: Number, required: true },
-  status: { type: String, enum: ['success', 'failed', 'pending'], default: 'success' },
+  currency: { type: String, default: 'INR' },
+  status: { type: String, enum: ['success', 'failed', 'cancelled', 'pending'], default: 'pending' },
+  failureReason: { type: String, default: '' },
 }, { timestamps: true });
 
 export default mongoose.model('Payment', paymentSchema);
