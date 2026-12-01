@@ -455,7 +455,7 @@ export default function AdminDashboard() {
             {/* Filter and search bar */}
             <div style={{ background: '#fff', borderRadius: 16, padding: '16px 20px', boxShadow: '0 2px 12px rgba(0,0,0,0.05)', marginBottom: 20, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 14 }}>
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                {['All', 'Order Received', 'In Kitchen', 'Sent to Delivery'].map(f => (
+                {['All', 'Order Received', 'In Kitchen', 'Sent to Delivery', 'Not Confirmed', 'Payment Failed'].map(f => (
                   <button
                     key={f}
                     onClick={() => setOrderFilter(f)}
@@ -525,13 +525,7 @@ export default function AdminDashboard() {
                         <td style={{ padding: '14px', fontWeight: 700 }}>×{order.quantity}</td>
                         <td style={{ padding: '14px', color: '#FF4D00', fontWeight: 900, whiteSpace: 'nowrap' }}>৳{order.totalAmount}</td>
                         <td style={{ padding: '14px', whiteSpace: 'nowrap' }}>
-                          <span style={{
-                            background: order.paymentStatus === 'paid' ? '#ECFDF5' : '#FFF7ED',
-                            color: order.paymentStatus === 'paid' ? '#10B981' : '#F97316',
-                            padding: '4px 10px', borderRadius: 20, fontSize: '0.75rem', fontWeight: 700,
-                          }}>
-                            {order.paymentStatus === 'paid' ? '✓ Paid' : '⏳ Pending'}
-                          </span>
+                          <PaymentBadge status={order.paymentStatus} />
                         </td>
                         <td style={{ padding: '14px', whiteSpace: 'nowrap' }}>
                           <StatusBadge status={order.orderStatus} />
@@ -539,6 +533,8 @@ export default function AdminDashboard() {
                         <td style={{ padding: '14px' }}>
                           <select
                             value={order.orderStatus}
+                            disabled={order.paymentStatus !== 'paid'}
+                            title={order.paymentStatus !== 'paid' ? 'Order must be paid before advancing status' : 'Change status'}
                             onChange={e => updateStatus(order._id, e.target.value)}
                             style={{
                               padding: '6px 10px',
@@ -546,11 +542,15 @@ export default function AdminDashboard() {
                               border: '2px solid #EDE0D8',
                               fontSize: '0.82rem',
                               fontWeight: 600,
-                              cursor: 'pointer',
+                              cursor: order.paymentStatus === 'paid' ? 'pointer' : 'not-allowed',
+                              opacity: order.paymentStatus === 'paid' ? 1 : 0.6,
                               background: '#fff',
                               outline: 'none',
                             }}
                           >
+                            {order.paymentStatus !== 'paid' && (
+                              <option value={order.orderStatus}>{order.orderStatus}</option>
+                            )}
                             <option value="Order Received">Order Received</option>
                             <option value="In Kitchen">In Kitchen</option>
                             <option value="Sent to Delivery">Sent to Delivery</option>
@@ -1059,12 +1059,17 @@ export default function AdminDashboard() {
               </div>
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16, gap: 12, flexWrap: 'wrap' }}>
               <div>
                 <p style={{ margin: 0, fontSize: '0.78rem', color: '#888' }}>Payment Status</p>
-                <p style={{ margin: '2px 0 0', fontWeight: 800, color: selectedOrder.paymentStatus === 'paid' ? '#10B981' : '#F97316' }}>
-                  {selectedOrder.paymentStatus?.toUpperCase()} ({selectedOrder.paymentId || 'N/A'})
+                <p style={{ margin: '2px 0 0', fontWeight: 800, color: selectedOrder.paymentStatus === 'paid' ? '#10B981' : selectedOrder.paymentStatus === 'failed' ? '#EF4444' : '#F97316' }}>
+                  {selectedOrder.paymentStatus?.toUpperCase()} ({selectedOrder.razorpayPaymentId || selectedOrder.paymentId || 'N/A'})
                 </p>
+                {selectedOrder.razorpayOrderId && (
+                  <p style={{ margin: '2px 0 0', fontSize: '0.74rem', color: '#888' }}>
+                    RZP Order: {selectedOrder.razorpayOrderId}
+                  </p>
+                )}
               </div>
               <div>
                 <p style={{ margin: 0, fontSize: '0.78rem', color: '#888' }}>Stock Deducted</p>
@@ -1074,16 +1079,28 @@ export default function AdminDashboard() {
               </div>
             </div>
 
+            {selectedOrder.failureReason && (
+              <div style={{ background: '#FEF2F2', border: '1px solid #FECACA', color: '#B91C1C', padding: '8px 12px', borderRadius: 8, fontSize: '0.8rem', marginBottom: 14 }}>
+                <strong>Failure/Cancel Reason:</strong> {selectedOrder.failureReason}
+              </div>
+            )}
+
             <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
               <label style={{ fontSize: '0.85rem', fontWeight: 700, color: '#333' }}>Update Status:</label>
               <select
                 value={selectedOrder.orderStatus}
+                disabled={selectedOrder.paymentStatus !== 'paid'}
                 onChange={e => updateStatus(selectedOrder._id, e.target.value)}
                 style={{
                   flex: 1, padding: '9px 12px', borderRadius: 8, border: '2px solid #FF4D00',
                   fontSize: '0.88rem', fontWeight: 700, outline: 'none', background: '#fff',
+                  opacity: selectedOrder.paymentStatus === 'paid' ? 1 : 0.6,
+                  cursor: selectedOrder.paymentStatus === 'paid' ? 'pointer' : 'not-allowed',
                 }}
               >
+                {selectedOrder.paymentStatus !== 'paid' && (
+                  <option value={selectedOrder.orderStatus}>{selectedOrder.orderStatus} (Unpaid)</option>
+                )}
                 <option value="Order Received">Order Received</option>
                 <option value="In Kitchen">In Kitchen</option>
                 <option value="Sent to Delivery">Sent to Delivery</option>
@@ -1258,8 +1275,32 @@ export default function AdminDashboard() {
   )
 }
 
+function PaymentBadge({ status }) {
+  const map = {
+    paid: { bg: '#ECFDF5', color: '#10B981', label: '✓ Paid' },
+    failed: { bg: '#FEF2F2', color: '#EF4444', label: '✕ Failed' },
+    cancelled: { bg: '#F3F4F6', color: '#6B7280', label: '⊘ Cancelled' },
+    pending: { bg: '#FFF7ED', color: '#F97316', label: '⏳ Pending' },
+  }
+  const cfg = map[status] || map.pending
+  return (
+    <span style={{
+      background: cfg.bg,
+      color: cfg.color,
+      padding: '4px 10px',
+      borderRadius: 20,
+      fontSize: '0.75rem',
+      fontWeight: 700,
+    }}>
+      {cfg.label}
+    </span>
+  )
+}
+
 function StatusBadge({ status }) {
   const colors = {
+    'Not Confirmed': '#6B7280',
+    'Payment Failed': '#EF4444',
     'Order Received': '#3B82F6',
     'In Kitchen': '#F97316',
     'Sent to Delivery': '#10B981',

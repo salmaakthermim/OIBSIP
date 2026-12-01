@@ -150,19 +150,17 @@ export default function PizzaDetails() {
       api.get('/pizzas').catch(() => null),
       api.get('/ingredients').catch(() => null),
     ]).then(([singleRes, allRes, ingRes]) => {
-      // 1. Resolve current pizza
+      // 1. Resolve current pizza (prefer live MongoDB document when available)
+      const fallbackMatch = fallbackCatalog.find(p => p._id === id || p.name.toLowerCase().includes(id.toLowerCase()))
       let foundPizza = singleRes?.data
-      if (!foundPizza) {
-        // Look in allRes
-        foundPizza = allRes?.data?.find(p => p._id === id)
+      if (!foundPizza && allRes?.data?.length) {
+        foundPizza = allRes.data.find(p =>
+          p._id === id ||
+          (fallbackMatch && p.name.toLowerCase().includes(fallbackMatch.name.split(' ')[0].toLowerCase()))
+        )
       }
       if (!foundPizza) {
-        // Look in fallback catalog
-        foundPizza = fallbackCatalog.find(p => p._id === id || p.name.toLowerCase().includes(id.toLowerCase()))
-      }
-      // If still not found, default to first catalog pizza
-      if (!foundPizza) {
-        foundPizza = fallbackCatalog[0]
+        foundPizza = fallbackMatch || fallbackCatalog[0]
       }
       setPizza(foundPizza)
 
@@ -246,31 +244,33 @@ export default function PizzaDetails() {
 
   // Handle direct buy now
   const handleBuyNow = () => {
+    const isMongoId = /^[a-f\d]{24}$/i.test(String(pizza._id || ''))
+    const mappedSelection = getMappedSelection()
+    const orderState = {
+      pizzaId: isMongoId ? pizza._id : null,
+      sizeId: size,
+      crustId: crust,
+      pizzaName: `${pizza.name} (${selectedSizeObj.label})`,
+      pizzaImage: pizza.image,
+      pizzaSize: selectedSizeObj.label,
+      pizzaCrust: selectedCrustObj.name,
+      selection: mappedSelection,
+      totalPrice: unitPrice,
+      quantity,
+    }
+
     if (!user) {
       toast('Please login to place your order! 🍕', { icon: '🔐' })
       navigate('/login', {
         state: {
           from: '/order-summary',
-          selection: getMappedSelection(),
-          totalPrice: unitPrice,
-          quantity,
-          pizzaName: `${pizza.name} (${selectedSizeObj.label})`,
+          ...orderState,
         }
       })
       return
     }
 
-    navigate('/order-summary', {
-      state: {
-        pizzaName: `${pizza.name} (${selectedSizeObj.label})`,
-        pizzaImage: pizza.image,
-        pizzaSize: selectedSizeObj.label,
-        pizzaCrust: selectedCrustObj.name,
-        selection: getMappedSelection(),
-        totalPrice: unitPrice,
-        quantity,
-      }
-    })
+    navigate('/order-summary', { state: orderState })
   }
 
   // Handle customize in builder

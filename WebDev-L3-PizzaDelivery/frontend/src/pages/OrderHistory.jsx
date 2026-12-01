@@ -4,19 +4,30 @@ import { useNavigate, Link } from 'react-router-dom'
 import { io } from 'socket.io-client'
 import toast from 'react-hot-toast'
 import api from '../utils/api'
+import { openRazorpayCheckout } from '../utils/razorpay'
 
 const STATUS_CONFIG = {
-  'Order Received': { color: '#3B82F6', bg: '#EFF6FF', icon: '📋', label: 'Order Received' },
-  'In Kitchen':     { color: '#F97316', bg: '#FFF7ED', icon: '👨‍🍳', label: 'In Kitchen' },
+  'Not Confirmed':    { color: '#6B7280', bg: '#F3F4F6', icon: '⏸️', label: 'Not Confirmed' },
+  'Payment Failed':   { color: '#EF4444', bg: '#FEF2F2', icon: '❌', label: 'Payment Failed' },
+  'Order Received':   { color: '#3B82F6', bg: '#EFF6FF', icon: '📋', label: 'Order Received' },
+  'In Kitchen':       { color: '#F97316', bg: '#FFF7ED', icon: '👨‍🍳', label: 'In Kitchen' },
   'Sent to Delivery': { color: '#10B981', bg: '#ECFDF5', icon: '🛵', label: 'Sent to Delivery' },
 }
 const STATUS_ORDER = ['Order Received', 'In Kitchen', 'Sent to Delivery']
+
+const PAYMENT_BADGES = {
+  paid:      { text: '✓ Paid', color: '#10B981' },
+  failed:    { text: '✕ Failed', color: '#EF4444' },
+  cancelled: { text: '⊘ Cancelled', color: '#6B7280' },
+  pending:   { text: '⏳ Pending', color: '#F59E0B' },
+}
 
 export default function OrderHistory() {
   const { user } = useAuth()
   const navigate = useNavigate()
   const [orders, setOrders] = useState([])
   const [loading, setLoading] = useState(true)
+  const [retryingOrderId, setRetryingOrderId] = useState(null)
 
   const fetchOrders = useCallback(() => {
     api.get('/orders/my')
@@ -51,7 +62,61 @@ export default function OrderHistory() {
       clearInterval(interval)
       socket.disconnect()
     }
-  }, [user, fetchOrders])
+  }, [user, fetchOrders, navigate])
+
+  const handleRetryPayment = async (order) => {
+    if (retryingOrderId) return
+    setRetryingOrderId(order._id)
+
+    try {
+      const { data } = await api.post('/payments/create-order', {
+        orderId: order._id,
+      })
+
+      await openRazorpayCheckout({
+        keyId: data.keyId,
+        amount: data.amount,
+        currency: data.currency || 'INR',
+        razorpayOrderId: data.razorpayOrderId,
+        orderId: order._id,
+        description: `${order.pizzaName || 'PizzaHub Order'} × ${order.quantity}`,
+        prefill: {
+          name: user?.name || '',
+          email: user?.email || '',
+          contact: order.phone || '',
+        },
+        onVerifying: () => {
+          toast('Verifying payment with server...', { icon: '🔐' })
+        },
+        onSuccess: (verifyData) => {
+          setOrders(prev => prev.map(o => o._id === order._id ? verifyData.order : o))
+          setRetryingOrderId(null)
+          toast.success('Payment verified! Order confirmed 🎉')
+        },
+        onFailure: (message, updatedOrder) => {
+          if (updatedOrder) {
+            setOrders(prev => prev.map(o => o._id === order._id ? updatedOrder : o))
+          } else {
+            fetchOrders()
+          }
+          setRetryingOrderId(null)
+          toast.error(message || 'Payment failed — order not confirmed')
+        },
+        onCancel: (updatedOrder) => {
+          if (updatedOrder) {
+            setOrders(prev => prev.map(o => o._id === order._id ? updatedOrder : o))
+          } else {
+            fetchOrders()
+          }
+          setRetryingOrderId(null)
+          toast('Payment cancelled — order not confirmed')
+        },
+      })
+    } catch (err) {
+      setRetryingOrderId(null)
+      toast.error(err.response?.data?.message || err.message || 'Unable to retry payment')
+    }
+  }
 
   if (loading) return (
     <div style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 16 }}>
@@ -79,8 +144,11 @@ export default function OrderHistory() {
 
       <div style={{ maxWidth: 800, margin: '0 auto', padding: '2rem 1rem', display: 'flex', flexDirection: 'column', gap: 16 }}>
         {orders.map(order => {
-          const st = STATUS_CONFIG[order.orderStatus] || STATUS_CONFIG['Order Received']
+          const isPaid = order.paymentStatus === 'paid'
+          const st = STATUS_CONFIG[order.orderStatus] || (isPaid ? STATUS_CONFIG['Order Received'] : STATUS_CONFIG['Not Confirmed'])
+          const payBadge = PAYMENT_BADGES[order.paymentStatus] || PAYMENT_BADGES.pending
           const ing = order.selectedIngredients
+          const paymentRef = order.razorpayPaymentId || order.paymentId
 
           return (
             <div key={order._id} style={{ background: '#fff', borderRadius: 20, boxShadow: '0 2px 16px rgba(0,0,0,0.06)', overflow: 'hidden', border: `1px solid ${st.color}22`, animation: 'fadeIn 0.4s ease' }}>
@@ -89,8 +157,12 @@ export default function OrderHistory() {
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                   <span style={{ fontSize: 20 }}>{st.icon}</span>
                   <div>
-                    <p style={{ fontWeight: 800, color: '#1A0500', fontSize: '0.9rem' }}>Order #{order._id.slice(-6).toUpperCase()}</p>
-                    <p style={{ color: '#aaa', fontSize: '0.75rem' }}>{new Date(order.createdAt).toLocaleDateString('en-BD', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</p>
+                    <p style={{ fontWeight: 800, color: '#1A0500', fontSize: '0.9rem', margin: 0 }}>
+                      Order #{order._id.slice(-6).toUpperCase()} {order.pizzaName ? `• ${order.pizzaName}` : ''}
+                    </p>
+                    <p style={{ color: '#888', fontSize: '0.75rem', margin: '2px 0 0' }}>
+                      {new Date(order.createdAt).toLocaleDateString('en-BD', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
+                    </p>
                   </div>
                 </div>
                 <span style={{ background: st.color + '22', color: st.color, border: `1.5px solid ${st.color}44`, padding: '5px 14px', borderRadius: 20, fontSize: '0.78rem', fontWeight: 800 }}>{st.label}</span>
@@ -105,44 +177,83 @@ export default function OrderHistory() {
                   {ing?.vegetables?.map(v => <IngChip key={v._id} label={v.name} icon="🥦" color="#10B981" />)}
                 </div>
 
-                {/* Progress tracker */}
-                <div style={{ marginBottom: 14 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 0 }}>
-                    {STATUS_ORDER.map((s, i) => {
-                      const idx = STATUS_ORDER.indexOf(order.orderStatus)
-                      const done = i <= idx
-                      return (
-                        <div key={s} style={{ display: 'flex', alignItems: 'center', flex: i < STATUS_ORDER.length - 1 ? 1 : 'none' }}>
-                          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
-                            <div style={{ width: 28, height: 28, borderRadius: '50%', background: done ? '#FF4D00' : '#EDE0D8', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, color: done ? '#fff' : '#bbb', fontWeight: 800, transition: 'all 0.3s' }}>
-                              {done ? '✓' : i + 1}
+                {/* Progress tracker ONLY for paid & confirmed orders */}
+                {isPaid ? (
+                  <div style={{ marginBottom: 14 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 0 }}>
+                      {STATUS_ORDER.map((s, i) => {
+                        const idx = STATUS_ORDER.indexOf(order.orderStatus)
+                        const done = i <= idx
+                        return (
+                          <div key={s} style={{ display: 'flex', alignItems: 'center', flex: i < STATUS_ORDER.length - 1 ? 1 : 'none' }}>
+                            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
+                              <div style={{ width: 28, height: 28, borderRadius: '50%', background: done ? '#FF4D00' : '#EDE0D8', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, color: done ? '#fff' : '#bbb', fontWeight: 800, transition: 'all 0.3s' }}>
+                                {done ? '✓' : i + 1}
+                              </div>
+                              <span style={{ fontSize: '0.62rem', color: done ? '#FF4D00' : '#bbb', fontWeight: 600, whiteSpace: 'nowrap', maxWidth: 60, textAlign: 'center' }}>{STATUS_CONFIG[s]?.label}</span>
                             </div>
-                            <span style={{ fontSize: '0.62rem', color: done ? '#FF4D00' : '#bbb', fontWeight: 600, whiteSpace: 'nowrap', maxWidth: 60, textAlign: 'center' }}>{STATUS_CONFIG[s]?.label}</span>
+                            {i < STATUS_ORDER.length - 1 && <div style={{ flex: 1, height: 2, background: i < idx ? '#FF4D00' : '#EDE0D8', margin: '0 4px', marginBottom: 18, transition: 'background 0.3s' }} />}
                           </div>
-                          {i < STATUS_ORDER.length - 1 && <div style={{ flex: 1, height: 2, background: i < idx ? '#FF4D00' : '#EDE0D8', margin: '0 4px', marginBottom: 18, transition: 'background 0.3s' }} />}
-                        </div>
-                      )
-                    })}
+                        )
+                      })}
+                    </div>
                   </div>
-                </div>
+                ) : (
+                  <div style={{ background: order.paymentStatus === 'failed' ? '#FEF2F2' : '#FFFBEB', border: `1px solid ${order.paymentStatus === 'failed' ? '#FECACA' : '#FDE68A'}`, borderRadius: 12, padding: '10px 14px', marginBottom: 14, fontSize: '0.82rem', color: order.paymentStatus === 'failed' ? '#B91C1C' : '#92400E', fontWeight: 600 }}>
+                    {order.paymentStatus === 'failed'
+                      ? `Payment failed: ${order.failureReason || 'Order not confirmed.'}`
+                      : order.paymentStatus === 'cancelled'
+                        ? 'Razorpay checkout was cancelled. Order is not confirmed.'
+                        : 'Awaiting Razorpay payment verification to confirm this order.'}
+                  </div>
+                )}
 
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: 12, borderTop: '1px solid #F5EDE8' }}>
-                  <div style={{ display: 'flex', gap: 20 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: 12, borderTop: '1px solid #F5EDE8', flexWrap: 'wrap', gap: 12 }}>
+                  <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap' }}>
                     <div>
-                      <p style={{ color: '#aaa', fontSize: '0.73rem' }}>Qty</p>
-                      <p style={{ fontWeight: 800, color: '#1A0500', fontSize: '0.9rem' }}>×{order.quantity}</p>
+                      <p style={{ color: '#aaa', fontSize: '0.73rem', margin: 0 }}>Qty</p>
+                      <p style={{ fontWeight: 800, color: '#1A0500', fontSize: '0.9rem', margin: '2px 0 0' }}>×{order.quantity}</p>
                     </div>
                     <div>
-                      <p style={{ color: '#aaa', fontSize: '0.73rem' }}>Total</p>
-                      <p style={{ fontWeight: 900, color: '#FF4D00', fontSize: '1.1rem' }}>৳{order.totalAmount}</p>
+                      <p style={{ color: '#aaa', fontSize: '0.73rem', margin: 0 }}>Total</p>
+                      <p style={{ fontWeight: 900, color: '#FF4D00', fontSize: '1.1rem', margin: '2px 0 0' }}>৳{order.totalAmount}</p>
                     </div>
                     <div>
-                      <p style={{ color: '#aaa', fontSize: '0.73rem' }}>Payment</p>
-                      <p style={{ fontWeight: 700, fontSize: '0.85rem', color: order.paymentStatus === 'paid' ? '#10B981' : '#F59E0B' }}>
-                        {order.paymentStatus === 'paid' ? '✓ Paid' : '⏳ Pending'}
+                      <p style={{ color: '#aaa', fontSize: '0.73rem', margin: 0 }}>Payment</p>
+                      <p style={{ fontWeight: 700, fontSize: '0.85rem', color: payBadge.color, margin: '2px 0 0' }}>
+                        {payBadge.text}
                       </p>
                     </div>
+                    {isPaid && paymentRef && (
+                      <div>
+                        <p style={{ color: '#aaa', fontSize: '0.73rem', margin: 0 }}>Payment Ref</p>
+                        <p style={{ fontWeight: 700, fontSize: '0.78rem', color: '#555', margin: '2px 0 0' }}>
+                          {paymentRef}
+                        </p>
+                      </div>
+                    )}
                   </div>
+
+                  {!isPaid && (
+                    <button
+                      type="button"
+                      disabled={retryingOrderId === order._id}
+                      onClick={() => handleRetryPayment(order)}
+                      style={{
+                        padding: '9px 18px',
+                        borderRadius: 10,
+                        border: 'none',
+                        background: retryingOrderId === order._id ? '#ccc' : 'linear-gradient(135deg,#FF4D00,#FF8C42)',
+                        color: '#fff',
+                        fontWeight: 800,
+                        fontSize: '0.84rem',
+                        cursor: retryingOrderId === order._id ? 'not-allowed' : 'pointer',
+                        boxShadow: '0 4px 14px rgba(255,77,0,0.25)',
+                      }}
+                    >
+                      {retryingOrderId === order._id ? 'Opening Checkout...' : 'Retry Payment 💳'}
+                    </button>
+                  )}
                 </div>
               </div>
             </div>
