@@ -285,7 +285,7 @@ export default function Home() {
   const estimatedCost = recommendedPizzas * 370
 
   return (
-    <div style={{ fontFamily: "'Segoe UI', system-ui, sans-serif", background: '#FFF8F3', color: '#1A0500', overflowX: 'hidden' }}>
+    <div style={{ fontFamily: "'Segoe UI', system-ui, sans-serif", background: 'var(--bg-page)', color: 'var(--text-primary)', overflowX: 'hidden' }}>
 
       {/* ══════════════════ HERO SLIDER BANNER ══════════════════ */}
       <section className="relative overflow-hidden" style={{ minHeight: '94vh', display: 'flex', alignItems: 'center', background: '#0F0300', paddingTop: 80, paddingBottom: 40 }}>
@@ -317,7 +317,7 @@ export default function Home() {
           left: 0,
           right: 0,
           height: 120,
-          background: 'linear-gradient(to top, #FFF8F3 0%, transparent 100%)',
+          background: 'linear-gradient(to top, var(--bg-page) 0%, transparent 100%)',
         }} />
 
         {/* Ambient Glow Blob */}
@@ -334,7 +334,7 @@ export default function Home() {
         }} />
 
         {/* Content Container */}
-        <div className="container relative z-10" style={{ maxWidth: 1220, margin: '0 auto', padding: '1rem 1.5rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '3rem', alignItems: 'center' }}>
+        <div className="container relative z-10" style={{ maxWidth: 1220, margin: '0 auto', padding: '1rem 1.25rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: 'clamp(1.75rem, 4vw, 3rem)', alignItems: 'center' }}>
           
           {/* Left Column: Text & CTAs */}
           <div style={{ animation: 'slideUp 0.7s ease' }}>
@@ -448,7 +448,7 @@ export default function Home() {
             </div>
 
             {/* Quick Metrics */}
-            <div style={{ display: 'flex', gap: 24, marginTop: '2.8rem', paddingTop: '1.8rem', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
+            <div style={{ display: 'flex', gap: 'clamp(14px, 3vw, 24px)', flexWrap: 'wrap', marginTop: '2.4rem', paddingTop: '1.5rem', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
               <div>
                 <p style={{ fontSize: '1.6rem', fontWeight: 900, color: '#FFD700', margin: 0 }}>4.9★</p>
                 <p style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.6)', margin: '2px 0 0' }}>12,000+ Reviews</p>
@@ -498,8 +498,8 @@ export default function Home() {
               textAlign: 'center',
             }}>
               <div style={{
-                width: 250,
-                height: 250,
+                width: 'clamp(180px, 50vw, 250px)',
+                height: 'clamp(180px, 50vw, 250px)',
                 borderRadius: '50%',
                 overflow: 'hidden',
                 margin: '0 auto 16px',
@@ -548,7 +548,7 @@ export default function Home() {
               </div>
 
               {/* Floating badges */}
-              <div style={{
+              <div className="hero-badge-left" style={{
                 position: 'absolute',
                 top: 10,
                 left: -15,
@@ -563,7 +563,7 @@ export default function Home() {
                 ✓ 100% Real Cheese
               </div>
 
-              <div style={{
+              <div className="hero-badge-right" style={{
                 position: 'absolute',
                 bottom: 25,
                 right: -15,
@@ -666,8 +666,8 @@ export default function Home() {
       </section>
 
       {/* ══════════════════ 3. CORE SERVICE PROMISES ══════════════════ */}
-      <section style={{ background: '#fff', boxShadow: '0 6px 30px rgba(0,0,0,0.06)', position: 'relative', zIndex: 5 }}>
-        <div style={{ maxWidth: 1220, margin: '0 auto', padding: '28px 1.5rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 24 }}>
+      <section style={{ background: 'var(--bg-surface)', boxShadow: 'var(--shadow-md)', borderBottom: '1px solid var(--border-subtle)', position: 'relative', zIndex: 5 }}>
+        <div style={{ maxWidth: 1220, margin: '0 auto', padding: '28px 1.25rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 230px), 1fr))', gap: 20 }}>
           {features.map((f, i) => (
             <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 16, padding: '12px 14px', borderRadius: 16, transition: 'transform 0.2s' }}>
               <div style={{
@@ -684,8 +684,8 @@ export default function Home() {
                 {f.icon}
               </div>
               <div>
-                <p style={{ fontWeight: 800, color: '#1A0500', fontSize: '0.98rem', margin: 0 }}>{f.title}</p>
-                <p style={{ color: '#777', fontSize: '0.8rem', margin: '3px 0 0', lineHeight: 1.4 }}>{f.desc}</p>
+                <p style={{ fontWeight: 800, color: 'var(--text-primary)', fontSize: '0.98rem', margin: 0 }}>{f.title}</p>
+                <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', margin: '3px 0 0', lineHeight: 1.4 }}>{f.desc}</p>
               </div>
             </div>
           ))}
@@ -693,7 +693,7 @@ export default function Home() {
       </section>
 
       {/* ══════════════════ 4. 4-STEP PIZZA BUILDER SPOTLIGHT ══════════════════ */}
-      <section style={{ maxWidth: 1220, margin: '0 auto', padding: '90px 1.5rem 80px' }}>
+      <section style={{ maxWidth: 1220, margin: '0 auto', padding: 'clamp(56px, 8vw, 90px) 1.25rem clamp(50px, 7vw, 80px)' }}>
         <div style={{ textAlign: 'center', marginBottom: 50 }}>
           <span style={{
             background: 'linear-gradient(135deg, #FF4D00, #FF8C42)',
@@ -706,25 +706,25 @@ export default function Home() {
           }}>
             EXCLUSIVE FULL-STACK FEATURE
           </span>
-          <h2 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: 900, color: '#1A0500', margin: '8px 0 12px' }}>
+          <h2 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: 900, color: 'var(--text-primary)', margin: '8px 0 12px' }}>
             Build Your Custom Pizza in 4 Steps 🛠️
           </h2>
-          <p style={{ color: '#777', fontSize: '1.05rem', maxWidth: 640, margin: '0 auto' }}>
+          <p style={{ color: 'var(--text-muted)', fontSize: '1.05rem', maxWidth: 640, margin: '0 auto' }}>
             Why settle for someone else's recipe? Create your own signature pizza layer by layer with real-time stock verification & dynamic price calculation.
           </p>
         </div>
 
         {/* 4 Steps Showcase Cards */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 20, marginBottom: 40 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: 20, marginBottom: 40 }}>
           {builderSteps.map((s, idx) => (
             <div
               key={s.step}
               style={{
-                background: '#fff',
+                background: 'var(--bg-surface)',
                 borderRadius: 22,
                 padding: '28px 22px',
-                boxShadow: '0 4px 24px rgba(0,0,0,0.06)',
-                border: '1.5px solid #F5EDE8',
+                boxShadow: 'var(--shadow-sm)',
+                border: '1.5px solid var(--border-subtle)',
                 transition: 'transform 0.3s, box-shadow 0.3s, border-color 0.3s',
                 position: 'relative',
                 overflow: 'hidden',
@@ -736,22 +736,22 @@ export default function Home() {
               }}
               onMouseLeave={e => {
                 e.currentTarget.style.transform = 'translateY(0)'
-                e.currentTarget.style.boxShadow = '0 4px 24px rgba(0,0,0,0.06)'
-                e.currentTarget.style.borderColor = '#F5EDE8'
+                e.currentTarget.style.boxShadow = 'var(--shadow-sm)'
+                e.currentTarget.style.borderColor = 'var(--border-subtle)'
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
                 <div style={{ width: 48, height: 48, borderRadius: 14, background: s.color + '15', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24 }}>
                   {s.icon}
                 </div>
-                <span style={{ fontSize: '1.5rem', fontWeight: 900, color: '#EDE0D8' }}>
+                <span style={{ fontSize: '1.5rem', fontWeight: 900, color: 'var(--border-color)' }}>
                   {s.step}
                 </span>
               </div>
-              <h3 style={{ fontWeight: 800, color: '#1A0500', fontSize: '1.15rem', marginBottom: 8 }}>
+              <h3 style={{ fontWeight: 800, color: 'var(--text-primary)', fontSize: '1.15rem', marginBottom: 8 }}>
                 Step {idx + 1}: {s.name}
               </h3>
-              <p style={{ color: '#777', fontSize: '0.85rem', lineHeight: 1.5, margin: 0 }}>
+              <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', lineHeight: 1.5, margin: 0 }}>
                 {s.desc}
               </p>
             </div>
@@ -762,10 +762,10 @@ export default function Home() {
         <div style={{
           background: 'linear-gradient(135deg, #1A0500, #3D0A00)',
           borderRadius: 26,
-          padding: 'clamp(2rem, 4vw, 3.5rem)',
+          padding: 'clamp(1.6rem, 4vw, 3.5rem)',
           color: '#fff',
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
           gap: 30,
           alignItems: 'center',
           boxShadow: '0 20px 60px rgba(26,5,0,0.3)',
@@ -871,7 +871,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 24 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))', gap: 24 }}>
             {crustCrafts.map((c, i) => (
               <div
                 key={i}
@@ -931,7 +931,7 @@ export default function Home() {
       </section>
 
       {/* ══════════════════ 6. POPULAR PIZZAS WITH CATEGORY FILTER ══════════════════ */}
-      <section style={{ maxWidth: 1220, margin: '0 auto', padding: '90px 1.5rem 80px' }}>
+      <section style={{ maxWidth: 1220, margin: '0 auto', padding: 'clamp(56px, 8vw, 90px) 1.25rem clamp(50px, 7vw, 80px)' }}>
         <div style={{ textAlign: 'center', marginBottom: 40 }}>
           <span style={{
             background: 'linear-gradient(135deg, #FF4D00, #FF8C42)',
@@ -944,10 +944,10 @@ export default function Home() {
           }}>
             OUR CULINARY REPERTOIRE
           </span>
-          <h2 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: 900, color: '#1A0500', margin: '8px 0 10px' }}>
+          <h2 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: 900, color: 'var(--text-primary)', margin: '8px 0 10px' }}>
             Explore Popular Chef Recipes 🍕
           </h2>
-          <p style={{ color: '#777', fontSize: '1.02rem' }}>
+          <p style={{ color: 'var(--text-muted)', fontSize: '1.02rem' }}>
             Filter by your favorite flavor profile or pick an artisanal classic
           </p>
 
@@ -964,9 +964,9 @@ export default function Home() {
                 style={{
                   padding: '9px 24px',
                   borderRadius: 30,
-                  border: filterCategory === cat.id ? '2px solid #FF4D00' : '2px solid #EDE0D8',
-                  background: filterCategory === cat.id ? '#FF4D00' : '#fff',
-                  color: filterCategory === cat.id ? '#fff' : '#666',
+                  border: filterCategory === cat.id ? '2px solid #FF4D00' : '2px solid var(--border-color)',
+                  background: filterCategory === cat.id ? '#FF4D00' : 'var(--bg-surface)',
+                  color: filterCategory === cat.id ? '#fff' : 'var(--text-secondary)',
                   fontWeight: 800,
                   fontSize: '0.88rem',
                   cursor: 'pointer',
@@ -980,27 +980,27 @@ export default function Home() {
           </div>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 26 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 260px), 1fr))', gap: 24 }}>
           {filteredPizzas.map((pizza) => (
             <div
               key={pizza._id}
               style={{
-                background: '#fff',
+                background: 'var(--bg-surface)',
                 borderRadius: 22,
                 overflow: 'hidden',
-                boxShadow: '0 4px 20px rgba(0,0,0,0.06)',
-                border: '1px solid #F5EDE8',
+                boxShadow: 'var(--shadow-sm)',
+                border: '1px solid var(--border-subtle)',
                 transition: 'transform 0.3s, box-shadow 0.3s',
                 display: 'flex',
                 flexDirection: 'column',
               }}
               onMouseEnter={e => {
                 e.currentTarget.style.transform = 'translateY(-8px)'
-                e.currentTarget.style.boxShadow = '0 18px 45px rgba(255,77,0,0.12)'
+                e.currentTarget.style.boxShadow = '0 18px 45px rgba(255,77,0,0.14)'
               }}
               onMouseLeave={e => {
                 e.currentTarget.style.transform = 'translateY(0)'
-                e.currentTarget.style.boxShadow = '0 4px 20px rgba(0,0,0,0.06)'
+                e.currentTarget.style.boxShadow = 'var(--shadow-sm)'
               }}
             >
               {/* Pizza Image with Badges */}
@@ -1041,21 +1041,21 @@ export default function Home() {
               <div style={{ padding: '20px', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                 <div>
                   <Link to={`/pizza/${pizza._id}`} style={{ textDecoration: 'none' }}>
-                    <h3 style={{ fontWeight: 800, color: '#1A0500', fontSize: '1.2rem', marginBottom: 6, transition: 'color 0.2s' }}
+                    <h3 style={{ fontWeight: 800, color: 'var(--text-primary)', fontSize: '1.2rem', marginBottom: 6, transition: 'color 0.2s' }}
                       onMouseEnter={e => e.currentTarget.style.color = '#FF4D00'}
-                      onMouseLeave={e => e.currentTarget.style.color = '#1A0500'}
+                      onMouseLeave={e => e.currentTarget.style.color = 'var(--text-primary)'}
                     >
                       {pizza.name}
                     </h3>
                   </Link>
-                  <p style={{ color: '#777', fontSize: '0.84rem', lineHeight: 1.5, marginBottom: 14 }}>
+                  <p style={{ color: 'var(--text-muted)', fontSize: '0.84rem', lineHeight: 1.5, marginBottom: 14 }}>
                     {pizza.desc}
                   </p>
 
                   {pizza.ingredients && pizza.ingredients.length > 0 && (
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginBottom: 16 }}>
                       {pizza.ingredients.map((ing, idx) => (
-                        <span key={idx} style={{ background: '#FFF8F4', border: '1px solid #FFE0D3', color: '#FF4D00', padding: '2px 8px', borderRadius: 8, fontSize: '0.72rem', fontWeight: 600 }}>
+                        <span key={idx} style={{ background: 'var(--bg-surface-2)', border: '1px solid var(--border-color)', color: '#FF4D00', padding: '2px 8px', borderRadius: 8, fontSize: '0.72rem', fontWeight: 600 }}>
                           {ing}
                         </span>
                       ))}
@@ -1066,7 +1066,7 @@ export default function Home() {
                 <div>
                   <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 14 }}>
                     <span style={{ fontSize: '1.45rem', fontWeight: 900, color: '#FF4D00' }}>৳{pizza.price}</span>
-                    <span style={{ color: '#aaa', fontSize: '0.78rem', fontWeight: 600 }}>{pizza.orders} ordered</span>
+                    <span style={{ color: 'var(--text-subtle)', fontSize: '0.78rem', fontWeight: 600 }}>{pizza.orders} ordered</span>
                   </div>
 
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
@@ -1076,15 +1076,15 @@ export default function Home() {
                         textAlign: 'center',
                         padding: '9px',
                         borderRadius: 12,
-                        border: '1.5px solid #EDE0D8',
-                        color: '#666',
+                        border: '1.5px solid var(--border-color)',
+                        color: 'var(--text-secondary)',
                         fontSize: '0.82rem',
                         fontWeight: 700,
                         textDecoration: 'none',
                         transition: 'all 0.2s',
                       }}
                       onMouseEnter={e => { e.currentTarget.style.borderColor = '#FF4D00'; e.currentTarget.style.color = '#FF4D00' }}
-                      onMouseLeave={e => { e.currentTarget.style.borderColor = '#EDE0D8'; e.currentTarget.style.color = '#666' }}
+                      onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--border-color)'; e.currentTarget.style.color = 'var(--text-secondary)' }}
                     >
                       View Details →
                     </Link>
@@ -1137,16 +1137,16 @@ export default function Home() {
       </section>
 
       {/* ══════════════════ 7. INTERACTIVE PARTY CALCULATOR WIDGET ══════════════════ */}
-      <section style={{ maxWidth: 1140, margin: '0 auto 80px', padding: '0 1.5rem' }}>
+      <section style={{ maxWidth: 1140, margin: '0 auto clamp(48px, 7vw, 80px)', padding: '0 1.25rem' }}>
         <div style={{
           background: 'linear-gradient(135deg, #1A0500 0%, #2E0B00 100%)',
           borderRadius: 28,
-          padding: 'clamp(1.8rem, 4vw, 3.5rem)',
+          padding: 'clamp(1.6rem, 4vw, 3.5rem)',
           color: '#fff',
           boxShadow: '0 20px 60px rgba(0,0,0,0.15)',
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-          gap: 36,
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+          gap: 32,
           alignItems: 'center',
           position: 'relative',
           overflow: 'hidden',
@@ -1194,7 +1194,7 @@ export default function Home() {
               <label style={{ display: 'block', fontSize: '0.84rem', fontWeight: 700, color: '#FF8C42', marginBottom: 8 }}>
                 Appetite Level:
               </label>
-              <div style={{ display: 'flex', gap: 10 }}>
+              <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
                 {[
                   { id: 'light', label: '🥗 Light' },
                   { id: 'medium', label: '🍕 Standard' },
@@ -1205,7 +1205,7 @@ export default function Home() {
                     type="button"
                     onClick={() => setHunger(h.id)}
                     style={{
-                      flex: 1,
+                      flex: '1 1 95px',
                       padding: '9px',
                       borderRadius: 10,
                       border: hunger === h.id ? '2px solid #10B981' : '1px solid rgba(255,255,255,0.2)',
@@ -1306,6 +1306,8 @@ export default function Home() {
           <div style={{
             display: 'inline-flex',
             alignItems: 'center',
+            justifyContent: 'center',
+            flexWrap: 'wrap',
             gap: 12,
             background: 'rgba(0,0,0,0.4)',
             backdropFilter: 'blur(10px)',
@@ -1359,7 +1361,7 @@ export default function Home() {
       </section>
 
       {/* ══════════════════ 9. HOW PIZZAHUB WORKS ══════════════════ */}
-      <section style={{ maxWidth: 1100, margin: '0 auto', padding: '90px 1.5rem' }}>
+      <section style={{ maxWidth: 1100, margin: '0 auto', padding: 'clamp(56px, 8vw, 90px) 1.25rem' }}>
         <div style={{ textAlign: 'center', marginBottom: 50 }}>
           <span style={{
             background: 'linear-gradient(135deg, #FF4D00, #FF8C42)',
@@ -1372,12 +1374,12 @@ export default function Home() {
           }}>
             FAST & SEAMLESS
           </span>
-          <h2 style={{ fontSize: 'clamp(2rem, 4vw, 2.8rem)', fontWeight: 900, color: '#1A0500', margin: '8px 0' }}>
+          <h2 style={{ fontSize: 'clamp(2rem, 4vw, 2.8rem)', fontWeight: 900, color: 'var(--text-primary)', margin: '8px 0' }}>
             How PizzaHub Works 🚀
           </h2>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 32 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: 28 }}>
           {[
             { step: '01', icon: '🛒', title: 'Pick or Build', desc: 'Choose from our curated signature menu or craft your custom pizza in 4 easy steps.', color: '#FF4D00' },
             { step: '02', icon: '💳', title: 'Test Mode Checkout', desc: 'Secure payment with Razorpay or instant test mode payment with safe stock reservation.', color: '#6366F1' },
@@ -1386,12 +1388,12 @@ export default function Home() {
             <div
               key={i}
               style={{
-                background: '#fff',
+                background: 'var(--bg-surface)',
                 borderRadius: 22,
                 padding: '36px 24px',
                 textAlign: 'center',
-                boxShadow: '0 4px 24px rgba(0,0,0,0.06)',
-                border: '1.5px solid #F5EDE8',
+                boxShadow: 'var(--shadow-sm)',
+                border: '1.5px solid var(--border-subtle)',
                 transition: 'transform 0.3s',
               }}
               onMouseEnter={e => e.currentTarget.style.transform = 'translateY(-6px)'}
@@ -1429,15 +1431,15 @@ export default function Home() {
                   {item.step}
                 </span>
               </div>
-              <h3 style={{ fontWeight: 800, color: '#1A0500', fontSize: '1.2rem', marginBottom: 10 }}>{item.title}</h3>
-              <p style={{ color: '#777', fontSize: '0.9rem', lineHeight: 1.6, margin: 0 }}>{item.desc}</p>
+              <h3 style={{ fontWeight: 800, color: 'var(--text-primary)', fontSize: '1.2rem', marginBottom: 10 }}>{item.title}</h3>
+              <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: 1.6, margin: 0 }}>{item.desc}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* ══════════════════ 10. REVIEWS & TESTIMONIALS ══════════════════ */}
-      <section style={{ background: 'linear-gradient(135deg, #FFF0E6 0%, #FFE4D6 100%)', padding: '90px 1.5rem' }}>
+      <section style={{ background: 'var(--bg-section-alt)', padding: 'clamp(56px, 8vw, 90px) 1.25rem' }}>
         <div style={{ maxWidth: 1180, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 50 }}>
             <span style={{
@@ -1451,20 +1453,20 @@ export default function Home() {
             }}>
               CUSTOMER REVIEWS
             </span>
-            <h2 style={{ fontSize: 'clamp(2rem, 4vw, 2.8rem)', fontWeight: 900, color: '#1A0500', margin: '8px 0' }}>
+            <h2 style={{ fontSize: 'clamp(2rem, 4vw, 2.8rem)', fontWeight: 900, color: 'var(--text-primary)', margin: '8px 0' }}>
               What Foodies Say About Us ❤️
             </h2>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 24 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 24 }}>
             {reviews.map((r, i) => (
               <div
                 key={i}
                 style={{
-                  background: '#fff',
+                  background: 'var(--bg-surface)',
                   borderRadius: 22,
                   padding: '30px 26px',
-                  boxShadow: '0 4px 20px rgba(0,0,0,0.06)',
+                  boxShadow: 'var(--shadow-sm)',
                   borderTop: `5px solid ${r.color}`,
                   display: 'flex',
                   flexDirection: 'column',
@@ -1480,23 +1482,24 @@ export default function Home() {
                       <span key={j} style={{ color: '#FFB800', fontSize: 18 }}>★</span>
                     ))}
                   </div>
-                  <p style={{ color: '#444', fontSize: '0.94rem', lineHeight: 1.7, marginBottom: 22, fontStyle: 'italic' }}>
+                  <p style={{ color: 'var(--text-secondary)', fontSize: '0.94rem', lineHeight: 1.7, marginBottom: 22, fontStyle: 'italic' }}>
                     "{r.text}"
                   </p>
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: 14, paddingTop: 16, borderTop: '1px solid #F5EDE8' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 14, paddingTop: 16, borderTop: '1px solid var(--border-subtle)' }}>
                   <div style={{
                     width: 46, height: 46, borderRadius: '50%',
                     background: `linear-gradient(135deg, ${r.color}, ${r.color}99)`,
                     color: '#fff', fontWeight: 900, fontSize: 18,
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    flexShrink: 0,
                   }}>
                     {r.name[0]}
                   </div>
                   <div>
-                    <p style={{ fontWeight: 800, color: '#1A0500', fontSize: '0.92rem', margin: 0 }}>{r.name}</p>
-                    <p style={{ color: '#999', fontSize: '0.76rem', margin: '2px 0 0' }}>{r.role} • <span style={{ color: '#10B981', fontWeight: 700 }}>✓ Verified Buyer</span></p>
+                    <p style={{ fontWeight: 800, color: 'var(--text-primary)', fontSize: '0.92rem', margin: 0 }}>{r.name}</p>
+                    <p style={{ color: 'var(--text-muted)', fontSize: '0.76rem', margin: '2px 0 0' }}>{r.role} • <span style={{ color: '#10B981', fontWeight: 700 }}>✓ Verified Buyer</span></p>
                   </div>
                 </div>
               </div>
@@ -1506,12 +1509,12 @@ export default function Home() {
       </section>
 
       {/* ══════════════════ 11. FAQ ACCORDION SECTION ══════════════════ */}
-      <section style={{ maxWidth: 880, margin: '0 auto', padding: '90px 1.5rem' }}>
+      <section style={{ maxWidth: 880, margin: '0 auto', padding: 'clamp(56px, 8vw, 90px) 1.25rem' }}>
         <div style={{ textAlign: 'center', marginBottom: 40 }}>
           <span style={{ color: '#FF4D00', fontWeight: 800, fontSize: '0.85rem', letterSpacing: 2, textTransform: 'uppercase' }}>
             GOT QUESTIONS?
           </span>
-          <h2 style={{ fontSize: 'clamp(2rem, 4vw, 2.8rem)', fontWeight: 900, color: '#1A0500', margin: '8px 0 10px' }}>
+          <h2 style={{ fontSize: 'clamp(2rem, 4vw, 2.8rem)', fontWeight: 900, color: 'var(--text-primary)', margin: '8px 0 10px' }}>
             Frequently Asked Questions 💡
           </h2>
         </div>
@@ -1521,9 +1524,9 @@ export default function Home() {
             <div
               key={idx}
               style={{
-                background: '#fff',
+                background: 'var(--bg-surface)',
                 borderRadius: 18,
-                border: openFaq === idx ? '2px solid #FF4D00' : '1.5px solid #EDE0D8',
+                border: openFaq === idx ? '2px solid #FF4D00' : '1.5px solid var(--border-color)',
                 overflow: 'hidden',
                 transition: 'border-color 0.2s',
               }}
@@ -1537,21 +1540,22 @@ export default function Home() {
                   display: 'flex',
                   justifyContent: 'space-between',
                   alignItems: 'center',
+                  gap: 12,
                   background: 'none',
                   border: 'none',
                   cursor: 'pointer',
                   textAlign: 'left',
                 }}
               >
-                <span style={{ fontWeight: 800, color: '#1A0500', fontSize: '1.02rem' }}>
+                <span style={{ fontWeight: 800, color: 'var(--text-primary)', fontSize: '1.02rem' }}>
                   {faq.q}
                 </span>
-                <span style={{ fontSize: '1.2rem', color: '#FF4D00', fontWeight: 900 }}>
+                <span style={{ fontSize: '1.2rem', color: '#FF4D00', fontWeight: 900, flexShrink: 0 }}>
                   {openFaq === idx ? '−' : '+'}
                 </span>
               </button>
               {openFaq === idx && (
-                <div style={{ padding: '0 24px 20px', color: '#666', fontSize: '0.92rem', lineHeight: 1.7, borderTop: '1px solid #F5EDE8', paddingTop: 14 }}>
+                <div style={{ padding: '0 24px 20px', color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.7, borderTop: '1px solid var(--border-subtle)', paddingTop: 14 }}>
                   {faq.a}
                 </div>
               )}
@@ -1625,7 +1629,7 @@ export default function Home() {
           </div>
 
           {/* Links Grid */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 40, marginBottom: 50 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: 36, marginBottom: 50 }}>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
                 <div style={{ width: 40, height: 40, background: 'linear-gradient(135deg, #FF4D00, #FF8C42)', borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20 }}>🍕</div>
@@ -1685,6 +1689,12 @@ export default function Home() {
         @media (max-width: 640px) {
           .hero-arrow {
             display: none !important;
+          }
+          .hero-badge-left {
+            left: 10px !important;
+          }
+          .hero-badge-right {
+            right: 10px !important;
           }
         }
       `}</style>

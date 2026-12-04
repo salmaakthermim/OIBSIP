@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import ThemeToggle from './ThemeToggle'
 import toast from 'react-hot-toast'
 
 export default function Navbar() {
@@ -102,7 +103,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Links */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }} className="desktop-nav">
+          <div style={{ display: 'flex', alignItems: 'center', gap: 4 }} className="desktop-nav">
             {navLinks.map(([path, label]) => (
               <Link
                 key={path}
@@ -111,11 +112,12 @@ export default function Navbar() {
                   color: location.pathname === path ? '#FF8C42' : 'rgba(255,255,255,0.78)',
                   textDecoration: 'none',
                   fontWeight: 700,
-                  fontSize: '0.88rem',
-                  padding: '8px 14px',
+                  fontSize: '0.85rem',
+                  padding: '8px 11px',
                   borderRadius: 10,
                   background: location.pathname === path ? 'rgba(255,77,0,0.15)' : 'transparent',
                   transition: 'all 0.2s',
+                  whiteSpace: 'nowrap',
                 }}
                 onMouseEnter={e => {
                   if (location.pathname !== path) {
@@ -133,6 +135,10 @@ export default function Navbar() {
                 {label}
               </Link>
             ))}
+
+            <div style={{ marginLeft: 4 }}>
+              <ThemeToggle />
+            </div>
 
             {/* Profile Pill & Dropdown (When Logged In) */}
             {user ? (
@@ -499,34 +505,37 @@ export default function Navbar() {
             )}
           </div>
 
-          {/* Mobile hamburger */}
-          <button
-            type="button"
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="mobile-nav"
-            style={{
-              background: 'rgba(255,255,255,0.1)',
-              border: '1px solid rgba(255,255,255,0.2)',
-              borderRadius: 8,
-              color: '#fff',
-              width: 40,
-              height: 40,
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: 5,
-              cursor: 'pointer',
-            }}
-          >
-            {menuOpen ? (
-              <span style={{ fontSize: 18, fontWeight: 800 }}>✕</span>
-            ) : (
-              [0, 1, 2].map(i => (
-                <span key={i} style={{ display: 'block', width: 18, height: 2, background: '#fff', borderRadius: 1 }} />
-              ))
-            )}
-          </button>
+          {/* Mobile theme toggle + hamburger */}
+          <div className="mobile-nav" style={{ alignItems: 'center', gap: 8 }}>
+            <ThemeToggle compact />
+            <button
+              type="button"
+              aria-label="Toggle navigation menu"
+              onClick={() => setMenuOpen(!menuOpen)}
+              style={{
+                background: 'rgba(255,255,255,0.1)',
+                border: '1px solid rgba(255,255,255,0.2)',
+                borderRadius: 10,
+                color: '#fff',
+                width: 38,
+                height: 38,
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: 5,
+                cursor: 'pointer',
+              }}
+            >
+              {menuOpen ? (
+                <span style={{ fontSize: 18, fontWeight: 800 }}>✕</span>
+              ) : (
+                [0, 1, 2].map(i => (
+                  <span key={i} style={{ display: 'block', width: 18, height: 2, background: '#fff', borderRadius: 1 }} />
+                ))
+              )}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Dropdown Drawer */}

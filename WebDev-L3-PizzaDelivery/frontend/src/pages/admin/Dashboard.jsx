@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useAuth } from '../../context/AuthContext'
 import { useNavigate, Link } from 'react-router-dom'
 import { io } from 'socket.io-client'
+import ThemeToggle from '../../components/ThemeToggle'
 import api from '../../utils/api'
 import toast from 'react-hot-toast'
 
@@ -242,7 +243,7 @@ export default function AdminDashboard() {
   })
 
   return (
-    <div style={{ display: 'flex', minHeight: '100vh', background: '#F8F4F1' }} className="admin-container">
+    <div style={{ display: 'flex', minHeight: '100vh', background: 'var(--bg-admin)', color: 'var(--text-primary)', width: '100%', overflowX: 'hidden' }} className="admin-container">
       {/* Sidebar */}
       <aside style={{
         width: 250,
@@ -332,7 +333,7 @@ export default function AdminDashboard() {
       </aside>
 
       {/* Main Content Area */}
-      <main style={{ flex: 1, overflowY: 'auto', padding: 'clamp(1rem,2.5vw,2.5rem)' }}>
+      <main style={{ flex: 1, minWidth: 0, overflowY: 'auto', padding: 'clamp(1rem,2.5vw,2.5rem)' }}>
 
         {/* Top bar info */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: 12 }}>
@@ -340,16 +341,17 @@ export default function AdminDashboard() {
             <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#FF4D00', letterSpacing: 1.5, textTransform: 'uppercase' }}>
               PIZZAHUB OPERATIONS
             </span>
-            <h1 style={{ fontWeight: 900, color: '#1A0500', fontSize: '1.8rem', margin: '2px 0 0' }}>
+            <h1 style={{ fontWeight: 900, color: 'var(--text-primary)', fontSize: 'clamp(1.35rem, 3vw, 1.8rem)', margin: '2px 0 0' }}>
               {tab === 'Overview' ? 'Business Overview 📊' : tab === 'Orders' ? 'Order Management 📦' : tab === 'Inventory' ? 'Inventory Management 🏪' : 'Pizza Menu Management 🍕'}
             </h1>
           </div>
-          <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: '#ECFDF5', border: '1px solid #A7F3D0', color: '#059669', padding: '6px 14px', borderRadius: 20, fontSize: '0.8rem', fontWeight: 700 }}>
+          <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+            <ThemeToggle style={{ background: '#1A0500', color: '#fff' }} />
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'var(--bg-success-soft)', border: '1px solid var(--border-success)', color: 'var(--text-success)', padding: '6px 14px', borderRadius: 20, fontSize: '0.8rem', fontWeight: 700 }}>
               <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#10B981', display: 'inline-block', animation: 'pulse 1.5s infinite' }} />
               Live Socket Connected
             </span>
-            <Link to="/" style={{ background: '#fff', border: '1.5px solid #EDE0D8', color: '#555', padding: '6px 14px', borderRadius: 10, fontSize: '0.82rem', fontWeight: 700, textDecoration: 'none' }}>
+            <Link to="/" style={{ background: 'var(--bg-surface)', border: '1.5px solid var(--border-color)', color: 'var(--text-secondary)', padding: '6px 14px', borderRadius: 10, fontSize: '0.82rem', fontWeight: 700, textDecoration: 'none' }}>
               View Storefront 🍕
             </Link>
           </div>
@@ -358,57 +360,57 @@ export default function AdminDashboard() {
         {/* ════════════ OVERVIEW TAB ════════════ */}
         {tab === 'Overview' && (
           <div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 18, marginBottom: '2rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: 18, marginBottom: '2rem' }}>
               {[
                 { label: 'Total Orders', value: stats?.totalOrders || 0, icon: '📦', color: '#3B82F6', desc: 'All time placements' },
                 { label: 'Paid Orders', value: stats?.paidOrders || 0, icon: '✅', color: '#10B981', desc: 'Confirmed & paid' },
                 { label: 'Total Revenue', value: `৳${stats?.totalRevenue || 0}`, icon: '💰', color: '#FF4D00', desc: 'Completed transactions' },
                 { label: 'Low Stock Alert', value: stats?.lowStockCount || 0, icon: '⚠️', color: '#EF4444', desc: 'Below safety threshold' },
               ].map(card => (
-                <div key={card.label} style={{ background: '#fff', borderRadius: 18, padding: '22px 20px', boxShadow: '0 3px 16px rgba(0,0,0,0.05)', borderTop: `4px solid ${card.color}` }}>
+                <div key={card.label} style={{ background: 'var(--bg-surface)', borderRadius: 18, padding: '22px 20px', boxShadow: 'var(--shadow-sm)', borderTop: `4px solid ${card.color}`, borderLeft: '1px solid var(--border-subtle)', borderRight: '1px solid var(--border-subtle)', borderBottom: '1px solid var(--border-subtle)' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
                     <span style={{ fontSize: '1.8rem' }}>{card.icon}</span>
                     <span style={{ color: card.color, fontWeight: 900, fontSize: '1.7rem' }}>{card.value}</span>
                   </div>
-                  <p style={{ color: '#1A0500', fontSize: '0.9rem', fontWeight: 800, margin: 0 }}>{card.label}</p>
-                  <p style={{ color: '#aaa', fontSize: '0.75rem', margin: '4px 0 0' }}>{card.desc}</p>
+                  <p style={{ color: 'var(--text-primary)', fontSize: '0.9rem', fontWeight: 800, margin: 0 }}>{card.label}</p>
+                  <p style={{ color: 'var(--text-muted)', fontSize: '0.75rem', margin: '4px 0 0' }}>{card.desc}</p>
                 </div>
               ))}
             </div>
 
             {/* Quick Actions & Recent Orders */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 20 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))', gap: 20 }}>
               {/* Recent Orders List */}
-              <div style={{ background: '#fff', borderRadius: 18, padding: '24px', boxShadow: '0 3px 16px rgba(0,0,0,0.05)' }}>
+              <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)', borderRadius: 18, padding: '24px', boxShadow: 'var(--shadow-sm)', minWidth: 0 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-                  <h3 style={{ fontWeight: 800, color: '#1A0500', margin: 0, fontSize: '1.1rem' }}>Recent Orders</h3>
+                  <h3 style={{ fontWeight: 800, color: 'var(--text-primary)', margin: 0, fontSize: '1.1rem' }}>Recent Orders</h3>
                   <button onClick={() => setTab('Orders')} style={{ background: 'transparent', border: 'none', color: '#FF4D00', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer' }}>View All →</button>
                 </div>
                 <div style={{ overflowX: 'auto' }}>
                   <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
                     <thead>
-                      <tr style={{ borderBottom: '2px solid #EDE0D8' }}>
+                      <tr style={{ borderBottom: '2px solid var(--border-color)' }}>
                         {['Order ID', 'Customer', 'Amount', 'Status', 'Action'].map(h => (
-                          <th key={h} style={{ padding: '10px 10px', textAlign: 'left', color: '#888', fontWeight: 700, whiteSpace: 'nowrap' }}>{h}</th>
+                          <th key={h} style={{ padding: '10px 10px', textAlign: 'left', color: 'var(--text-muted)', fontWeight: 700, whiteSpace: 'nowrap' }}>{h}</th>
                         ))}
                       </tr>
                     </thead>
                     <tbody>
                       {(stats?.recentOrders || []).map(o => (
-                        <tr key={o._id} style={{ borderBottom: '1px solid #F5EDE8' }}>
-                          <td style={{ padding: '12px 10px', fontWeight: 700, color: '#1A0500' }}>#{o._id.slice(-6).toUpperCase()}</td>
-                          <td style={{ padding: '12px 10px', color: '#555' }}>{o.user?.name || 'Customer'}</td>
+                        <tr key={o._id} style={{ borderBottom: '1px solid var(--border-subtle)' }}>
+                          <td style={{ padding: '12px 10px', fontWeight: 700, color: 'var(--text-primary)' }}>#{o._id.slice(-6).toUpperCase()}</td>
+                          <td style={{ padding: '12px 10px', color: 'var(--text-secondary)' }}>{o.user?.name || 'Customer'}</td>
                           <td style={{ padding: '12px 10px', color: '#FF4D00', fontWeight: 800 }}>৳{o.totalAmount}</td>
                           <td style={{ padding: '12px 10px' }}><StatusBadge status={o.orderStatus} /></td>
                           <td style={{ padding: '12px 10px' }}>
-                            <button onClick={() => setSelectedOrder(o)} style={{ background: '#FFF0E6', border: 'none', color: '#FF4D00', padding: '4px 10px', borderRadius: 6, fontWeight: 700, fontSize: '0.75rem', cursor: 'pointer' }}>
+                            <button onClick={() => setSelectedOrder(o)} style={{ background: 'var(--bg-surface-3)', border: 'none', color: '#FF4D00', padding: '4px 10px', borderRadius: 6, fontWeight: 700, fontSize: '0.75rem', cursor: 'pointer' }}>
                               Details
                             </button>
                           </td>
                         </tr>
                       ))}
                       {(!stats?.recentOrders || stats.recentOrders.length === 0) && (
-                        <tr><td colSpan={5} style={{ padding: '2rem', textAlign: 'center', color: '#aaa' }}>No recent orders</td></tr>
+                        <tr><td colSpan={5} style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-subtle)' }}>No recent orders</td></tr>
                       )}
                     </tbody>
                   </table>
@@ -416,10 +418,10 @@ export default function AdminDashboard() {
               </div>
 
               {/* Low Stock Watchlist */}
-              <div style={{ background: '#fff', borderRadius: 18, padding: '24px', boxShadow: '0 3px 16px rgba(0,0,0,0.05)' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-                  <h3 style={{ fontWeight: 800, color: '#1A0500', margin: 0, fontSize: '1.1rem' }}>Low Stock Watchlist ⚠️</h3>
-                  <button onClick={handleTriggerStockCheck} disabled={checkingStock} style={{ background: '#FFF0EE', border: '1px solid #FCA5A5', color: '#DC2626', padding: '5px 12px', borderRadius: 8, fontWeight: 700, fontSize: '0.78rem', cursor: 'pointer' }}>
+              <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)', borderRadius: 18, padding: '24px', boxShadow: 'var(--shadow-sm)', minWidth: 0 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16, flexWrap: 'wrap', gap: 8 }}>
+                  <h3 style={{ fontWeight: 800, color: 'var(--text-primary)', margin: 0, fontSize: '1.1rem' }}>Low Stock Watchlist ⚠️</h3>
+                  <button onClick={handleTriggerStockCheck} disabled={checkingStock} style={{ background: 'var(--bg-danger-soft)', border: '1px solid var(--border-danger)', color: 'var(--text-danger)', padding: '5px 12px', borderRadius: 8, fontWeight: 700, fontSize: '0.78rem', cursor: 'pointer' }}>
                     {checkingStock ? 'Checking...' : 'Run Email Check'}
                   </button>
                 </div>
@@ -431,14 +433,14 @@ export default function AdminDashboard() {
                 ) : (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                     {lowStock.slice(0, 5).map(item => (
-                      <div key={item._id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 14px', borderRadius: 10, background: '#FFF5F5', border: '1px solid #FECACA' }}>
+                      <div key={item._id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 14px', borderRadius: 10, background: 'var(--bg-danger-soft)', border: '1px solid var(--border-danger)' }}>
                         <div>
-                          <p style={{ fontWeight: 700, color: '#1A0500', margin: 0, fontSize: '0.88rem' }}>{item.name}</p>
-                          <p style={{ color: '#888', fontSize: '0.75rem', margin: '2px 0 0', textTransform: 'capitalize' }}>{item.category}</p>
+                          <p style={{ fontWeight: 700, color: 'var(--text-primary)', margin: 0, fontSize: '0.88rem' }}>{item.name}</p>
+                          <p style={{ color: 'var(--text-muted)', fontSize: '0.75rem', margin: '2px 0 0', textTransform: 'capitalize' }}>{item.category}</p>
                         </div>
                         <div style={{ textAlign: 'right' }}>
-                          <span style={{ color: '#EF4444', fontWeight: 900, fontSize: '0.95rem' }}>{item.stock} left</span>
-                          <p style={{ color: '#aaa', fontSize: '0.7rem', margin: 0 }}>Threshold: {item.lowStockThreshold}</p>
+                          <span style={{ color: 'var(--text-danger)', fontWeight: 900, fontSize: '0.95rem' }}>{item.stock} left</span>
+                          <p style={{ color: 'var(--text-muted)', fontSize: '0.7rem', margin: 0 }}>Threshold: {item.lowStockThreshold}</p>
                         </div>
                       </div>
                     ))}
@@ -453,7 +455,7 @@ export default function AdminDashboard() {
         {tab === 'Orders' && (
           <div>
             {/* Filter and search bar */}
-            <div style={{ background: '#fff', borderRadius: 16, padding: '16px 20px', boxShadow: '0 2px 12px rgba(0,0,0,0.05)', marginBottom: 20, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 14 }}>
+            <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)', borderRadius: 16, padding: '16px 20px', boxShadow: 'var(--shadow-sm)', marginBottom: 20, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 14 }}>
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                 {['All', 'Order Received', 'In Kitchen', 'Sent to Delivery', 'Not Confirmed', 'Payment Failed'].map(f => (
                   <button
@@ -462,9 +464,9 @@ export default function AdminDashboard() {
                     style={{
                       padding: '7px 16px',
                       borderRadius: 20,
-                      border: `1.5px solid ${orderFilter === f ? '#FF4D00' : '#EDE0D8'}`,
-                      background: orderFilter === f ? '#FF4D00' : '#fff',
-                      color: orderFilter === f ? '#fff' : '#666',
+                      border: `1.5px solid ${orderFilter === f ? '#FF4D00' : 'var(--border-color)'}`,
+                      background: orderFilter === f ? '#FF4D00' : 'var(--bg-surface-2)',
+                      color: orderFilter === f ? '#fff' : 'var(--text-secondary)',
                       fontWeight: 700,
                       fontSize: '0.82rem',
                       cursor: 'pointer',
@@ -483,16 +485,20 @@ export default function AdminDashboard() {
                 style={{
                   padding: '9px 14px',
                   borderRadius: 10,
-                  border: '1.5px solid #EDE0D8',
+                  border: '1.5px solid var(--border-color)',
+                  background: 'var(--bg-input)',
+                  color: 'var(--text-primary)',
                   fontSize: '0.85rem',
                   outline: 'none',
-                  minWidth: 220,
+                  minWidth: 0,
+                  flex: '1 1 200px',
+                  maxWidth: 320,
                 }}
               />
             </div>
 
             {/* Orders Table */}
-            <div style={{ background: '#fff', borderRadius: 18, boxShadow: '0 3px 16px rgba(0,0,0,0.05)', overflowX: 'auto' }}>
+            <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)', borderRadius: 18, boxShadow: 'var(--shadow-sm)', overflowX: 'auto' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
                 <thead>
                   <tr style={{ background: 'linear-gradient(135deg,#FF4D00,#FF8C42)' }}>
@@ -505,13 +511,13 @@ export default function AdminDashboard() {
                   {filteredOrders.map(order => {
                     const ing = order.selectedIngredients
                     return (
-                      <tr key={order._id} style={{ borderBottom: '1px solid #F5EDE8' }}>
-                        <td style={{ padding: '14px', fontWeight: 700, color: '#1A0500', whiteSpace: 'nowrap' }}>
+                      <tr key={order._id} style={{ borderBottom: '1px solid var(--border-subtle)' }}>
+                        <td style={{ padding: '14px', fontWeight: 700, color: 'var(--text-primary)', whiteSpace: 'nowrap' }}>
                           #{order._id.slice(-6).toUpperCase()}
                         </td>
-                        <td style={{ padding: '14px', color: '#555' }}>
+                        <td style={{ padding: '14px', color: 'var(--text-secondary)' }}>
                           <div style={{ fontWeight: 700 }}>{order.user?.name || 'N/A'}</div>
-                          <div style={{ color: '#aaa', fontSize: '0.75rem' }}>{order.user?.email}</div>
+                          <div style={{ color: 'var(--text-muted)', fontSize: '0.75rem' }}>{order.user?.email}</div>
                         </td>
                         <td style={{ padding: '14px' }}>
                           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, maxWidth: 280 }}>
@@ -522,7 +528,7 @@ export default function AdminDashboard() {
                             {(ing?.vegetables?.length || 0) > 2 && <span style={chipStyle('#888')}>+{ing.vegetables.length - 2} more</span>}
                           </div>
                         </td>
-                        <td style={{ padding: '14px', fontWeight: 700 }}>×{order.quantity}</td>
+                        <td style={{ padding: '14px', fontWeight: 700, color: 'var(--text-primary)' }}>×{order.quantity}</td>
                         <td style={{ padding: '14px', color: '#FF4D00', fontWeight: 900, whiteSpace: 'nowrap' }}>৳{order.totalAmount}</td>
                         <td style={{ padding: '14px', whiteSpace: 'nowrap' }}>
                           <PaymentBadge status={order.paymentStatus} />
@@ -539,12 +545,13 @@ export default function AdminDashboard() {
                             style={{
                               padding: '6px 10px',
                               borderRadius: 8,
-                              border: '2px solid #EDE0D8',
+                              border: '2px solid var(--border-color)',
                               fontSize: '0.82rem',
                               fontWeight: 600,
                               cursor: order.paymentStatus === 'paid' ? 'pointer' : 'not-allowed',
                               opacity: order.paymentStatus === 'paid' ? 1 : 0.6,
-                              background: '#fff',
+                              background: 'var(--bg-input)',
+                              color: 'var(--text-primary)',
                               outline: 'none',
                             }}
                           >
@@ -560,7 +567,7 @@ export default function AdminDashboard() {
                           <button
                             onClick={() => setSelectedOrder(order)}
                             style={{
-                              background: '#FFF0E6',
+                              background: 'var(--bg-surface-3)',
                               border: 'none',
                               color: '#FF4D00',
                               padding: '6px 12px',
@@ -578,7 +585,7 @@ export default function AdminDashboard() {
                   })}
                   {filteredOrders.length === 0 && (
                     <tr>
-                      <td colSpan={9} style={{ padding: '3rem', textAlign: 'center', color: '#aaa' }}>
+                      <td colSpan={9} style={{ padding: '3rem', textAlign: 'center', color: 'var(--text-subtle)' }}>
                         No orders match your filter
                       </td>
                     </tr>
@@ -594,11 +601,11 @@ export default function AdminDashboard() {
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 14, marginBottom: '1.5rem' }}>
               <div>
-                <p style={{ color: '#888', fontSize: '0.85rem', margin: 0 }}>
+                <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', margin: 0 }}>
                   Manage pizza bases, sauces, cheeses and vegetables in real-time.
                 </p>
                 {lowStock.length > 0 && (
-                  <p style={{ color: '#EF4444', fontSize: '0.85rem', margin: '4px 0 0', fontWeight: 700 }}>
+                  <p style={{ color: 'var(--text-danger)', fontSize: '0.85rem', margin: '4px 0 0', fontWeight: 700 }}>
                     ⚠️ {lowStock.length} item(s) below safety threshold!
                   </p>
                 )}
@@ -608,9 +615,9 @@ export default function AdminDashboard() {
                   onClick={handleTriggerStockCheck}
                   disabled={checkingStock}
                   style={{
-                    background: '#FFF0EE',
-                    border: '1.5px solid #FCA5A5',
-                    color: '#DC2626',
+                    background: 'var(--bg-danger-soft)',
+                    border: '1.5px solid var(--border-danger)',
+                    color: 'var(--text-danger)',
                     padding: '10px 18px',
                     borderRadius: 10,
                     fontWeight: 700,
@@ -649,7 +656,7 @@ export default function AdminDashboard() {
             {['base', 'sauce', 'cheese', 'vegetable'].map(cat => {
               const items = inventory.filter(i => i.category === cat)
               return (
-                <div key={cat} style={{ background: '#fff', borderRadius: 18, boxShadow: '0 3px 16px rgba(0,0,0,0.05)', marginBottom: 24, overflow: 'hidden' }}>
+                <div key={cat} style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)', borderRadius: 18, boxShadow: 'var(--shadow-sm)', marginBottom: 24, overflow: 'hidden' }}>
                   <div style={{ background: 'linear-gradient(135deg,#1A0500,#3D0A00)', padding: '14px 22px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <h3 style={{ color: '#fff', fontWeight: 800, margin: 0, fontSize: '1rem', textTransform: 'capitalize' }}>
                       {cat === 'base' ? '🍞' : cat === 'sauce' ? '🍅' : cat === 'cheese' ? '🧀' : '🥦'} {cat} Options ({items.length})
@@ -658,9 +665,9 @@ export default function AdminDashboard() {
                   <div style={{ overflowX: 'auto' }}>
                     <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
                       <thead>
-                        <tr style={{ borderBottom: '2px solid #EDE0D8', background: '#FFF8F3' }}>
+                        <tr style={{ borderBottom: '2px solid var(--border-color)', background: 'var(--bg-surface-2)' }}>
                           {['Ingredient Name', 'Unit Price', 'Current Stock', 'Stock Status', 'Update Stock Qty', 'Low-Stock Threshold'].map(h => (
-                            <th key={h} style={{ padding: '11px 16px', textAlign: 'left', color: '#888', fontWeight: 700, whiteSpace: 'nowrap' }}>{h}</th>
+                            <th key={h} style={{ padding: '11px 16px', textAlign: 'left', color: 'var(--text-muted)', fontWeight: 700, whiteSpace: 'nowrap' }}>{h}</th>
                           ))}
                         </tr>
                       </thead>
@@ -669,16 +676,16 @@ export default function AdminDashboard() {
                           const isLow = ing.stock <= ing.lowStockThreshold
                           const isOut = ing.stock === 0
                           return (
-                            <tr key={ing._id} style={{ borderBottom: '1px solid #F5EDE8', background: isOut ? '#FFF5F5' : isLow ? '#FFFCF0' : '#fff' }}>
-                              <td style={{ padding: '13px 16px', fontWeight: 700, color: '#1A0500' }}>{ing.name}</td>
+                            <tr key={ing._id} style={{ borderBottom: '1px solid var(--border-subtle)', background: isOut ? 'var(--bg-danger-soft)' : isLow ? 'var(--bg-warning-soft)' : 'transparent' }}>
+                              <td style={{ padding: '13px 16px', fontWeight: 700, color: 'var(--text-primary)' }}>{ing.name}</td>
                               <td style={{ padding: '13px 16px', color: '#FF4D00', fontWeight: 800 }}>৳{ing.price}</td>
                               <td style={{ padding: '13px 16px', fontWeight: 900, color: isOut ? '#EF4444' : isLow ? '#F59E0B' : '#10B981', fontSize: '1.05rem' }}>
                                 {ing.stock}
                               </td>
                               <td style={{ padding: '13px 16px' }}>
                                 <span style={{
-                                  background: isOut ? '#FEF2F2' : isLow ? '#FFFBEB' : '#ECFDF5',
-                                  color: isOut ? '#EF4444' : isLow ? '#F59E0B' : '#10B981',
+                                  background: isOut ? 'var(--bg-danger-soft)' : isLow ? 'var(--bg-warning-soft)' : 'var(--bg-success-soft)',
+                                  color: isOut ? 'var(--text-danger)' : isLow ? 'var(--text-warning)' : 'var(--text-success)',
                                   padding: '4px 10px', borderRadius: 20, fontSize: '0.75rem', fontWeight: 700, whiteSpace: 'nowrap',
                                 }}>
                                   {isOut ? '❌ Out of stock' : isLow ? '⚠️ Low stock' : '✓ In stock'}
@@ -692,9 +699,9 @@ export default function AdminDashboard() {
                                     placeholder={`${ing.stock}`}
                                     value={stockEdit[ing._id] ?? ''}
                                     onChange={e => setStockEdit(prev => ({ ...prev, [ing._id]: e.target.value }))}
-                                    style={{ width: 75, padding: '7px 9px', borderRadius: 8, border: '1.5px solid #EDE0D8', fontSize: '0.85rem', outline: 'none' }}
+                                    style={{ width: 75, padding: '7px 9px', borderRadius: 8, border: '1.5px solid var(--border-color)', background: 'var(--bg-input)', color: 'var(--text-primary)', fontSize: '0.85rem', outline: 'none' }}
                                     onFocus={e => e.target.style.borderColor = '#FF4D00'}
-                                    onBlur={e => e.target.style.borderColor = '#EDE0D8'}
+                                    onBlur={e => e.target.style.borderColor = 'var(--border-color)'}
                                   />
                                   <button
                                     onClick={() => updateStock(ing._id)}
@@ -712,13 +719,13 @@ export default function AdminDashboard() {
                                     placeholder={`${ing.lowStockThreshold}`}
                                     value={thresholdEdit[ing._id] ?? ''}
                                     onChange={e => setThresholdEdit(prev => ({ ...prev, [ing._id]: e.target.value }))}
-                                    style={{ width: 65, padding: '7px 9px', borderRadius: 8, border: '1.5px solid #EDE0D8', fontSize: '0.85rem', outline: 'none' }}
+                                    style={{ width: 65, padding: '7px 9px', borderRadius: 8, border: '1.5px solid var(--border-color)', background: 'var(--bg-input)', color: 'var(--text-primary)', fontSize: '0.85rem', outline: 'none' }}
                                     onFocus={e => e.target.style.borderColor = '#FF4D00'}
-                                    onBlur={e => e.target.style.borderColor = '#EDE0D8'}
+                                    onBlur={e => e.target.style.borderColor = 'var(--border-color)'}
                                   />
                                   <button
                                     onClick={() => updateThreshold(ing._id)}
-                                    style={{ padding: '7px 10px', borderRadius: 8, background: '#FFF0E6', border: '1px solid #FFCDC8', color: '#FF4D00', fontWeight: 700, fontSize: '0.78rem', cursor: 'pointer', whiteSpace: 'nowrap' }}
+                                    style={{ padding: '7px 10px', borderRadius: 8, background: 'var(--bg-surface-3)', border: '1px solid var(--border-color)', color: '#FF4D00', fontWeight: 700, fontSize: '0.78rem', cursor: 'pointer', whiteSpace: 'nowrap' }}
                                   >
                                     Set
                                   </button>
@@ -741,10 +748,10 @@ export default function AdminDashboard() {
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 14, marginBottom: '1.5rem' }}>
               <div>
-                <p style={{ color: '#888', fontSize: '0.85rem', margin: 0 }}>
+                <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', margin: 0 }}>
                   Manage storefront pre-made pizzas, pricing, ingredients and availability.
                 </p>
-                <p style={{ color: '#1A0500', fontSize: '0.88rem', margin: '4px 0 0', fontWeight: 700 }}>
+                <p style={{ color: 'var(--text-primary)', fontSize: '0.88rem', margin: '4px 0 0', fontWeight: 700 }}>
                   🍕 Total Pizzas: {pizzas.length} • Available: {pizzas.filter(p => p.isAvailable).length}
                 </p>
               </div>
@@ -770,22 +777,22 @@ export default function AdminDashboard() {
             </div>
 
             {pizzas.length === 0 ? (
-              <div style={{ textAlign: 'center', padding: '3rem', background: '#fff', borderRadius: 16 }}>
+              <div style={{ textAlign: 'center', padding: '3rem', background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)', borderRadius: 16 }}>
                 <p style={{ fontSize: 40, margin: '0 0 10px' }}>🍕</p>
-                <h3 style={{ margin: 0, fontWeight: 800, color: '#1A0500' }}>No Pizzas in Menu</h3>
-                <p style={{ color: '#888', fontSize: '0.9rem' }}>Click the button above to add your first pizza to the storefront menu.</p>
+                <h3 style={{ margin: 0, fontWeight: 800, color: 'var(--text-primary)' }}>No Pizzas in Menu</h3>
+                <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>Click the button above to add your first pizza to the storefront menu.</p>
               </div>
             ) : (
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 20 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 260px), 1fr))', gap: 20 }}>
                 {pizzas.map(pizza => (
                   <div
                     key={pizza._id}
                     style={{
-                      background: '#fff',
+                      background: 'var(--bg-surface)',
                       borderRadius: 18,
                       overflow: 'hidden',
-                      boxShadow: '0 4px 18px rgba(0,0,0,0.06)',
-                      border: '1.5px solid #F5EDE8',
+                      boxShadow: 'var(--shadow-sm)',
+                      border: '1.5px solid var(--border-subtle)',
                       display: 'flex',
                       flexDirection: 'column',
                     }}
@@ -830,12 +837,12 @@ export default function AdminDashboard() {
                     </div>
 
                     <div style={{ padding: '16px', flex: 1, display: 'flex', flexDirection: 'column' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 6 }}>
-                        <h3 style={{ margin: 0, fontWeight: 900, color: '#1A0500', fontSize: '1.05rem' }}>{pizza.name}</h3>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 6, gap: 8 }}>
+                        <h3 style={{ margin: 0, fontWeight: 900, color: 'var(--text-primary)', fontSize: '1.05rem' }}>{pizza.name}</h3>
                         <span style={{ color: '#FF4D00', fontWeight: 900, fontSize: '1.15rem' }}>৳{pizza.basePrice}</span>
                       </div>
 
-                      <p style={{ color: '#777', fontSize: '0.82rem', margin: '0 0 12px', lineHeight: 1.4, flex: 1 }}>
+                      <p style={{ color: 'var(--text-muted)', fontSize: '0.82rem', margin: '0 0 12px', lineHeight: 1.4, flex: 1 }}>
                         {pizza.description}
                       </p>
 
@@ -845,8 +852,8 @@ export default function AdminDashboard() {
                             <span
                               key={idx}
                               style={{
-                                background: '#FFF8F4',
-                                border: '1px solid #FFE0D3',
+                                background: 'var(--bg-surface-2)',
+                                border: '1px solid var(--border-color)',
                                 color: '#FF4D00',
                                 padding: '2px 8px',
                                 borderRadius: 8,
@@ -860,7 +867,7 @@ export default function AdminDashboard() {
                         </div>
                       )}
 
-                      <div style={{ display: 'flex', gap: 8, borderTop: '1px solid #F5EDE8', paddingTop: 12 }}>
+                      <div style={{ display: 'flex', gap: 8, borderTop: '1px solid var(--border-subtle)', paddingTop: 12 }}>
                         <button
                           type="button"
                           onClick={() => handleTogglePizzaAvailability(pizza._id, pizza.isAvailable)}
@@ -868,9 +875,9 @@ export default function AdminDashboard() {
                             flex: 1,
                             padding: '8px',
                             borderRadius: 8,
-                            border: `1.5px solid ${pizza.isAvailable ? '#F59E0B' : '#10B981'}`,
-                            background: pizza.isAvailable ? '#FFFBEB' : '#ECFDF5',
-                            color: pizza.isAvailable ? '#B45309' : '#059669',
+                            border: `1.5px solid ${pizza.isAvailable ? 'var(--border-warning)' : 'var(--border-success)'}`,
+                            background: pizza.isAvailable ? 'var(--bg-warning-soft)' : 'var(--bg-success-soft)',
+                            color: pizza.isAvailable ? 'var(--text-warning)' : 'var(--text-success)',
                             fontWeight: 700,
                             fontSize: '0.78rem',
                             cursor: 'pointer',
@@ -884,9 +891,9 @@ export default function AdminDashboard() {
                           style={{
                             padding: '8px 12px',
                             borderRadius: 8,
-                            border: '1.5px solid #FCA5A5',
-                            background: '#FFF0EE',
-                            color: '#DC2626',
+                            border: '1.5px solid var(--border-danger)',
+                            background: 'var(--bg-danger-soft)',
+                            color: 'var(--text-danger)',
                             fontWeight: 700,
                             fontSize: '0.78rem',
                             cursor: 'pointer',
@@ -913,32 +920,32 @@ export default function AdminDashboard() {
           display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem',
         }}>
           <div style={{
-            width: '100%', maxWidth: 440, background: '#fff', borderRadius: 20,
-            padding: '24px 24px', boxShadow: '0 20px 60px rgba(0,0,0,0.3)',
+            width: '100%', maxWidth: 440, background: 'var(--bg-surface)', border: '1px solid var(--border-color)', borderRadius: 20,
+            padding: '24px 24px', boxShadow: '0 20px 60px rgba(0,0,0,0.45)',
             animation: 'slideUp 0.3s ease',
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18 }}>
-              <h3 style={{ fontWeight: 900, color: '#1A0500', fontSize: '1.25rem', margin: 0 }}>Add New Ingredient 🥦</h3>
-              <button onClick={() => setShowAddModal(false)} style={{ background: '#EDE0D8', border: 'none', width: 30, height: 30, borderRadius: '50%', cursor: 'pointer', fontWeight: 800 }}>✕</button>
+              <h3 style={{ fontWeight: 900, color: 'var(--text-primary)', fontSize: '1.25rem', margin: 0 }}>Add New Ingredient 🥦</h3>
+              <button onClick={() => setShowAddModal(false)} style={{ background: 'var(--bg-surface-3)', color: 'var(--text-primary)', border: 'none', width: 30, height: 30, borderRadius: '50%', cursor: 'pointer', fontWeight: 800 }}>✕</button>
             </div>
             <form onSubmit={handleAddIngredient} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
               <div>
-                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#555', marginBottom: 5 }}>Ingredient Name</label>
+                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: 5 }}>Ingredient Name</label>
                 <input
                   type="text"
                   placeholder="e.g. Buffalo Mozzarella"
                   value={newIngredient.name}
                   onChange={e => setNewIngredient({ ...newIngredient, name: e.target.value })}
                   required
-                  style={{ width: '100%', padding: '10px 12px', borderRadius: 8, border: '1.5px solid #EDE0D8', fontSize: '0.9rem', outline: 'none' }}
+                  style={{ width: '100%', padding: '10px 12px', borderRadius: 8, border: '1.5px solid var(--border-color)', background: 'var(--bg-input)', color: 'var(--text-primary)', fontSize: '0.9rem', outline: 'none' }}
                 />
               </div>
               <div>
-                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#555', marginBottom: 5 }}>Category</label>
+                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: 5 }}>Category</label>
                 <select
                   value={newIngredient.category}
                   onChange={e => setNewIngredient({ ...newIngredient, category: e.target.value })}
-                  style={{ width: '100%', padding: '10px 12px', borderRadius: 8, border: '1.5px solid #EDE0D8', fontSize: '0.9rem', outline: 'none', background: '#fff' }}
+                  style={{ width: '100%', padding: '10px 12px', borderRadius: 8, border: '1.5px solid var(--border-color)', fontSize: '0.9rem', outline: 'none', background: 'var(--bg-input)', color: 'var(--text-primary)' }}
                 >
                   <option value="base">Pizza Base (Crust)</option>
                   <option value="sauce">Sauce</option>
@@ -948,41 +955,41 @@ export default function AdminDashboard() {
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#555', marginBottom: 5 }}>Price (৳)</label>
+                  <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: 5 }}>Price (৳)</label>
                   <input
                     type="number"
                     min="0"
                     value={newIngredient.price}
                     onChange={e => setNewIngredient({ ...newIngredient, price: Number(e.target.value) })}
                     required
-                    style={{ width: '100%', padding: '10px 12px', borderRadius: 8, border: '1.5px solid #EDE0D8', fontSize: '0.9rem', outline: 'none' }}
+                    style={{ width: '100%', padding: '10px 12px', borderRadius: 8, border: '1.5px solid var(--border-color)', background: 'var(--bg-input)', color: 'var(--text-primary)', fontSize: '0.9rem', outline: 'none' }}
                   />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#555', marginBottom: 5 }}>Initial Stock</label>
+                  <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: 5 }}>Initial Stock</label>
                   <input
                     type="number"
                     min="0"
                     value={newIngredient.stock}
                     onChange={e => setNewIngredient({ ...newIngredient, stock: Number(e.target.value) })}
                     required
-                    style={{ width: '100%', padding: '10px 12px', borderRadius: 8, border: '1.5px solid #EDE0D8', fontSize: '0.9rem', outline: 'none' }}
+                    style={{ width: '100%', padding: '10px 12px', borderRadius: 8, border: '1.5px solid var(--border-color)', background: 'var(--bg-input)', color: 'var(--text-primary)', fontSize: '0.9rem', outline: 'none' }}
                   />
                 </div>
               </div>
               <div>
-                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#555', marginBottom: 5 }}>Low-Stock Alert Threshold</label>
+                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: 5 }}>Low-Stock Alert Threshold</label>
                 <input
                   type="number"
                   min="1"
                   value={newIngredient.lowStockThreshold}
                   onChange={e => setNewIngredient({ ...newIngredient, lowStockThreshold: Number(e.target.value) })}
                   required
-                  style={{ width: '100%', padding: '10px 12px', borderRadius: 8, border: '1.5px solid #EDE0D8', fontSize: '0.9rem', outline: 'none' }}
+                  style={{ width: '100%', padding: '10px 12px', borderRadius: 8, border: '1.5px solid var(--border-color)', background: 'var(--bg-input)', color: 'var(--text-primary)', fontSize: '0.9rem', outline: 'none' }}
                 />
               </div>
               <div style={{ display: 'flex', gap: 10, marginTop: 10 }}>
-                <button type="button" onClick={() => setShowAddModal(false)} style={{ flex: 1, padding: '12px', borderRadius: 10, border: '1.5px solid #EDE0D8', background: '#fff', color: '#666', fontWeight: 700, cursor: 'pointer' }}>
+                <button type="button" onClick={() => setShowAddModal(false)} style={{ flex: 1, padding: '12px', borderRadius: 10, border: '1.5px solid var(--border-color)', background: 'var(--bg-surface-2)', color: 'var(--text-secondary)', fontWeight: 700, cursor: 'pointer' }}>
                   Cancel
                 </button>
                 <button type="submit" disabled={addingIngredient} style={{ flex: 1.5, padding: '12px', borderRadius: 10, border: 'none', background: 'linear-gradient(135deg,#FF4D00,#FF8C42)', color: '#fff', fontWeight: 800, cursor: 'pointer' }}>
@@ -1002,58 +1009,58 @@ export default function AdminDashboard() {
           display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem',
         }}>
           <div style={{
-            width: '100%', maxWidth: 540, background: '#fff', borderRadius: 20,
-            padding: '24px', boxShadow: '0 20px 60px rgba(0,0,0,0.3)',
+            width: '100%', maxWidth: 540, background: 'var(--bg-surface)', border: '1px solid var(--border-color)', borderRadius: 20,
+            padding: '24px', boxShadow: '0 20px 60px rgba(0,0,0,0.45)',
             animation: 'slideUp 0.3s ease', maxHeight: '90vh', overflowY: 'auto',
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
               <div>
-                <h3 style={{ fontWeight: 900, color: '#1A0500', fontSize: '1.3rem', margin: 0 }}>
+                <h3 style={{ fontWeight: 900, color: 'var(--text-primary)', fontSize: '1.3rem', margin: 0 }}>
                   Order #{selectedOrder._id.slice(-6).toUpperCase()}
                 </h3>
-                <p style={{ color: '#aaa', fontSize: '0.78rem', margin: '2px 0 0' }}>
+                <p style={{ color: 'var(--text-muted)', fontSize: '0.78rem', margin: '2px 0 0' }}>
                   Placed on {new Date(selectedOrder.createdAt).toLocaleString()}
                 </p>
               </div>
-              <button onClick={() => setSelectedOrder(null)} style={{ background: '#EDE0D8', border: 'none', width: 32, height: 32, borderRadius: '50%', cursor: 'pointer', fontWeight: 800 }}>✕</button>
+              <button onClick={() => setSelectedOrder(null)} style={{ background: 'var(--bg-surface-3)', color: 'var(--text-primary)', border: 'none', width: 32, height: 32, borderRadius: '50%', cursor: 'pointer', fontWeight: 800 }}>✕</button>
             </div>
 
-            <div style={{ background: '#FFF8F3', borderRadius: 12, padding: '14px 16px', marginBottom: 16 }}>
-              <p style={{ fontWeight: 800, color: '#1A0500', fontSize: '0.85rem', marginBottom: 6 }}>Customer Info</p>
-              <p style={{ margin: 0, color: '#555', fontSize: '0.85rem' }}><strong>Name:</strong> {selectedOrder.user?.name || 'Guest'}</p>
-              <p style={{ margin: '4px 0 0', color: '#555', fontSize: '0.85rem' }}><strong>Email:</strong> {selectedOrder.user?.email || 'N/A'}</p>
+            <div style={{ background: 'var(--bg-surface-2)', border: '1px solid var(--border-subtle)', borderRadius: 12, padding: '14px 16px', marginBottom: 16 }}>
+              <p style={{ fontWeight: 800, color: 'var(--text-primary)', fontSize: '0.85rem', marginBottom: 6 }}>Customer Info</p>
+              <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.85rem' }}><strong>Name:</strong> {selectedOrder.user?.name || 'Guest'}</p>
+              <p style={{ margin: '4px 0 0', color: 'var(--text-secondary)', fontSize: '0.85rem' }}><strong>Email:</strong> {selectedOrder.user?.email || 'N/A'}</p>
             </div>
 
-            <div style={{ background: '#fff', border: '1.5px solid #EDE0D8', borderRadius: 12, padding: '16px', marginBottom: 16 }}>
-              <p style={{ fontWeight: 800, color: '#1A0500', fontSize: '0.88rem', marginBottom: 10 }}>Selected Ingredients</p>
+            <div style={{ background: 'var(--bg-surface-2)', border: '1.5px solid var(--border-color)', borderRadius: 12, padding: '16px', marginBottom: 16 }}>
+              <p style={{ fontWeight: 800, color: 'var(--text-primary)', fontSize: '0.88rem', marginBottom: 10 }}>Selected Ingredients</p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                 {selectedOrder.selectedIngredients?.base && (
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem' }}>
-                    <span style={{ color: '#555' }}>🍞 Base: {selectedOrder.selectedIngredients.base.name}</span>
+                    <span style={{ color: 'var(--text-secondary)' }}>🍞 Base: {selectedOrder.selectedIngredients.base.name}</span>
                     <span style={{ fontWeight: 700, color: '#FF4D00' }}>৳{selectedOrder.selectedIngredients.base.price}</span>
                   </div>
                 )}
                 {selectedOrder.selectedIngredients?.sauce && (
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem' }}>
-                    <span style={{ color: '#555' }}>🍅 Sauce: {selectedOrder.selectedIngredients.sauce.name}</span>
+                    <span style={{ color: 'var(--text-secondary)' }}>🍅 Sauce: {selectedOrder.selectedIngredients.sauce.name}</span>
                     <span style={{ fontWeight: 700, color: '#FF4D00' }}>৳{selectedOrder.selectedIngredients.sauce.price}</span>
                   </div>
                 )}
                 {selectedOrder.selectedIngredients?.cheese && (
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem' }}>
-                    <span style={{ color: '#555' }}>🧀 Cheese: {selectedOrder.selectedIngredients.cheese.name}</span>
+                    <span style={{ color: 'var(--text-secondary)' }}>🧀 Cheese: {selectedOrder.selectedIngredients.cheese.name}</span>
                     <span style={{ fontWeight: 700, color: '#FF4D00' }}>৳{selectedOrder.selectedIngredients.cheese.price}</span>
                   </div>
                 )}
                 {selectedOrder.selectedIngredients?.vegetables?.map(v => (
                   <div key={v._id} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem' }}>
-                    <span style={{ color: '#555' }}>🥦 Veggie: {v.name}</span>
+                    <span style={{ color: 'var(--text-secondary)' }}>🥦 Veggie: {v.name}</span>
                     <span style={{ fontWeight: 700, color: '#FF4D00' }}>৳{v.price}</span>
                   </div>
                 ))}
               </div>
-              <div style={{ height: 1, background: '#EDE0D8', margin: '12px 0' }} />
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9rem', fontWeight: 800 }}>
+              <div style={{ height: 1, background: 'var(--border-color)', margin: '12px 0' }} />
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9rem', fontWeight: 800, color: 'var(--text-primary)' }}>
                 <span>Quantity: ×{selectedOrder.quantity}</span>
                 <span style={{ color: '#FF4D00', fontSize: '1.1rem' }}>Total: ৳{selectedOrder.totalAmount}</span>
               </div>
@@ -1061,18 +1068,18 @@ export default function AdminDashboard() {
 
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16, gap: 12, flexWrap: 'wrap' }}>
               <div>
-                <p style={{ margin: 0, fontSize: '0.78rem', color: '#888' }}>Payment Status</p>
+                <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)' }}>Payment Status</p>
                 <p style={{ margin: '2px 0 0', fontWeight: 800, color: selectedOrder.paymentStatus === 'paid' ? '#10B981' : selectedOrder.paymentStatus === 'failed' ? '#EF4444' : '#F97316' }}>
                   {selectedOrder.paymentStatus?.toUpperCase()} ({selectedOrder.razorpayPaymentId || selectedOrder.paymentId || 'N/A'})
                 </p>
                 {selectedOrder.razorpayOrderId && (
-                  <p style={{ margin: '2px 0 0', fontSize: '0.74rem', color: '#888' }}>
+                  <p style={{ margin: '2px 0 0', fontSize: '0.74rem', color: 'var(--text-muted)' }}>
                     RZP Order: {selectedOrder.razorpayOrderId}
                   </p>
                 )}
               </div>
               <div>
-                <p style={{ margin: 0, fontSize: '0.78rem', color: '#888' }}>Stock Deducted</p>
+                <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)' }}>Stock Deducted</p>
                 <p style={{ margin: '2px 0 0', fontWeight: 800, color: selectedOrder.stockDeducted ? '#10B981' : '#EF4444' }}>
                   {selectedOrder.stockDeducted ? '✓ Safe Deducted' : '❌ Pending'}
                 </p>
@@ -1080,20 +1087,20 @@ export default function AdminDashboard() {
             </div>
 
             {selectedOrder.failureReason && (
-              <div style={{ background: '#FEF2F2', border: '1px solid #FECACA', color: '#B91C1C', padding: '8px 12px', borderRadius: 8, fontSize: '0.8rem', marginBottom: 14 }}>
+              <div style={{ background: 'var(--bg-danger-soft)', border: '1px solid var(--border-danger)', color: 'var(--text-danger)', padding: '8px 12px', borderRadius: 8, fontSize: '0.8rem', marginBottom: 14 }}>
                 <strong>Failure/Cancel Reason:</strong> {selectedOrder.failureReason}
               </div>
             )}
 
-            <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
-              <label style={{ fontSize: '0.85rem', fontWeight: 700, color: '#333' }}>Update Status:</label>
+            <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+              <label style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-secondary)' }}>Update Status:</label>
               <select
                 value={selectedOrder.orderStatus}
                 disabled={selectedOrder.paymentStatus !== 'paid'}
                 onChange={e => updateStatus(selectedOrder._id, e.target.value)}
                 style={{
                   flex: 1, padding: '9px 12px', borderRadius: 8, border: '2px solid #FF4D00',
-                  fontSize: '0.88rem', fontWeight: 700, outline: 'none', background: '#fff',
+                  fontSize: '0.88rem', fontWeight: 700, outline: 'none', background: 'var(--bg-input)', color: 'var(--text-primary)',
                   opacity: selectedOrder.paymentStatus === 'paid' ? 1 : 0.6,
                   cursor: selectedOrder.paymentStatus === 'paid' ? 'pointer' : 'not-allowed',
                 }}
@@ -1118,20 +1125,20 @@ export default function AdminDashboard() {
           display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem',
         }}>
           <div style={{
-            background: '#fff', borderRadius: 20, width: '100%', maxWidth: 520,
-            padding: '24px', boxShadow: '0 20px 60px rgba(0,0,0,0.3)',
+            background: 'var(--bg-surface)', border: '1px solid var(--border-color)', borderRadius: 20, width: '100%', maxWidth: 520,
+            padding: '24px', boxShadow: '0 20px 60px rgba(0,0,0,0.45)',
             animation: 'fadeIn 0.25s ease',
             maxHeight: '90vh', overflowY: 'auto',
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18 }}>
               <div>
-                <h3 style={{ margin: 0, fontWeight: 900, color: '#1A0500', fontSize: '1.2rem' }}>Add New Pizza to Menu 🍕</h3>
-                <p style={{ margin: '2px 0 0', color: '#888', fontSize: '0.8rem' }}>Create a ready-to-order pizza for customers</p>
+                <h3 style={{ margin: 0, fontWeight: 900, color: 'var(--text-primary)', fontSize: '1.2rem' }}>Add New Pizza to Menu 🍕</h3>
+                <p style={{ margin: '2px 0 0', color: 'var(--text-muted)', fontSize: '0.8rem' }}>Create a ready-to-order pizza for customers</p>
               </div>
               <button
                 type="button"
                 onClick={() => setShowAddPizzaModal(false)}
-                style={{ background: 'none', border: 'none', fontSize: 20, cursor: 'pointer', color: '#999' }}
+                style={{ background: 'var(--bg-surface-3)', color: 'var(--text-primary)', border: 'none', width: 30, height: 30, borderRadius: '50%', fontSize: 16, cursor: 'pointer', fontWeight: 800 }}
               >
                 ✕
               </button>
@@ -1139,43 +1146,43 @@ export default function AdminDashboard() {
 
             <form onSubmit={handleAddPizza} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
               <div>
-                <label style={{ display: 'block', fontWeight: 700, fontSize: '0.82rem', color: '#555', marginBottom: 5 }}>Pizza Name</label>
+                <label style={{ display: 'block', fontWeight: 700, fontSize: '0.82rem', color: 'var(--text-secondary)', marginBottom: 5 }}>Pizza Name</label>
                 <input
                   type="text"
                   placeholder="e.g. Chicken Fajita Extreme"
                   value={newPizza.name}
                   onChange={e => setNewPizza({ ...newPizza, name: e.target.value })}
                   required
-                  style={{ width: '100%', padding: '10px 14px', borderRadius: 10, border: '1.5px solid #EDE0D8', fontSize: '0.9rem', outline: 'none' }}
+                  style={{ width: '100%', padding: '10px 14px', borderRadius: 10, border: '1.5px solid var(--border-color)', background: 'var(--bg-input)', color: 'var(--text-primary)', fontSize: '0.9rem', outline: 'none' }}
                 />
               </div>
 
               <div>
-                <label style={{ display: 'block', fontWeight: 700, fontSize: '0.82rem', color: '#555', marginBottom: 5 }}>Description</label>
+                <label style={{ display: 'block', fontWeight: 700, fontSize: '0.82rem', color: 'var(--text-secondary)', marginBottom: 5 }}>Description</label>
                 <textarea
                   rows="2"
                   placeholder="Short, delicious description for customers..."
                   value={newPizza.description}
                   onChange={e => setNewPizza({ ...newPizza, description: e.target.value })}
                   required
-                  style={{ width: '100%', padding: '10px 14px', borderRadius: 10, border: '1.5px solid #EDE0D8', fontSize: '0.9rem', outline: 'none', resize: 'vertical' }}
+                  style={{ width: '100%', padding: '10px 14px', borderRadius: 10, border: '1.5px solid var(--border-color)', background: 'var(--bg-input)', color: 'var(--text-primary)', fontSize: '0.9rem', outline: 'none', resize: 'vertical' }}
                 />
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
                 <div>
-                  <label style={{ display: 'block', fontWeight: 700, fontSize: '0.82rem', color: '#555', marginBottom: 5 }}>Category</label>
+                  <label style={{ display: 'block', fontWeight: 700, fontSize: '0.82rem', color: 'var(--text-secondary)', marginBottom: 5 }}>Category</label>
                   <select
                     value={newPizza.category}
                     onChange={e => setNewPizza({ ...newPizza, category: e.target.value })}
-                    style={{ width: '100%', padding: '10px 14px', borderRadius: 10, border: '1.5px solid #EDE0D8', fontSize: '0.9rem', outline: 'none', background: '#fff' }}
+                    style={{ width: '100%', padding: '10px 14px', borderRadius: 10, border: '1.5px solid var(--border-color)', fontSize: '0.9rem', outline: 'none', background: 'var(--bg-input)', color: 'var(--text-primary)' }}
                   >
                     <option value="veg">🌿 Veg</option>
                     <option value="non-veg">🍗 Non-Veg</option>
                   </select>
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontWeight: 700, fontSize: '0.82rem', color: '#555', marginBottom: 5 }}>Base Price (৳)</label>
+                  <label style={{ display: 'block', fontWeight: 700, fontSize: '0.82rem', color: 'var(--text-secondary)', marginBottom: 5 }}>Base Price (৳)</label>
                   <input
                     type="number"
                     min="50"
@@ -1183,37 +1190,37 @@ export default function AdminDashboard() {
                     value={newPizza.basePrice}
                     onChange={e => setNewPizza({ ...newPizza, basePrice: e.target.value })}
                     required
-                    style={{ width: '100%', padding: '10px 14px', borderRadius: 10, border: '1.5px solid #EDE0D8', fontSize: '0.9rem', outline: 'none' }}
+                    style={{ width: '100%', padding: '10px 14px', borderRadius: 10, border: '1.5px solid var(--border-color)', background: 'var(--bg-input)', color: 'var(--text-primary)', fontSize: '0.9rem', outline: 'none' }}
                   />
                 </div>
               </div>
 
               <div>
-                <label style={{ display: 'block', fontWeight: 700, fontSize: '0.82rem', color: '#555', marginBottom: 5 }}>Image URL</label>
+                <label style={{ display: 'block', fontWeight: 700, fontSize: '0.82rem', color: 'var(--text-secondary)', marginBottom: 5 }}>Image URL</label>
                 <input
                   type="url"
                   placeholder="https://images.unsplash.com/..."
                   value={newPizza.image}
                   onChange={e => setNewPizza({ ...newPizza, image: e.target.value })}
-                  style={{ width: '100%', padding: '10px 14px', borderRadius: 10, border: '1.5px solid #EDE0D8', fontSize: '0.9rem', outline: 'none' }}
+                  style={{ width: '100%', padding: '10px 14px', borderRadius: 10, border: '1.5px solid var(--border-color)', background: 'var(--bg-input)', color: 'var(--text-primary)', fontSize: '0.9rem', outline: 'none' }}
                 />
                 {newPizza.image && (
-                  <div style={{ marginTop: 8, height: 100, borderRadius: 10, overflow: 'hidden', background: '#f0f0f0' }}>
+                  <div style={{ marginTop: 8, height: 100, borderRadius: 10, overflow: 'hidden', background: 'var(--bg-surface-2)' }}>
                     <img src={newPizza.image} alt="Preview" style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={e => { e.currentTarget.style.display = 'none' }} />
                   </div>
                 )}
               </div>
 
               <div>
-                <label style={{ display: 'block', fontWeight: 700, fontSize: '0.82rem', color: '#555', marginBottom: 5 }}>
-                  Key Ingredients <span style={{ color: '#888', fontWeight: 400 }}>(Comma-separated)</span>
+                <label style={{ display: 'block', fontWeight: 700, fontSize: '0.82rem', color: 'var(--text-secondary)', marginBottom: 5 }}>
+                  Key Ingredients <span style={{ color: 'var(--text-muted)', fontWeight: 400 }}>(Comma-separated)</span>
                 </label>
                 <input
                   type="text"
                   placeholder="e.g. Thin Crust, BBQ Sauce, Mozzarella, Onions"
                   value={newPizza.ingredients}
                   onChange={e => setNewPizza({ ...newPizza, ingredients: e.target.value })}
-                  style={{ width: '100%', padding: '10px 14px', borderRadius: 10, border: '1.5px solid #EDE0D8', fontSize: '0.9rem', outline: 'none' }}
+                  style={{ width: '100%', padding: '10px 14px', borderRadius: 10, border: '1.5px solid var(--border-color)', background: 'var(--bg-input)', color: 'var(--text-primary)', fontSize: '0.9rem', outline: 'none' }}
                 />
               </div>
 
@@ -1221,7 +1228,7 @@ export default function AdminDashboard() {
                 <button
                   type="button"
                   onClick={() => setShowAddPizzaModal(false)}
-                  style={{ flex: 1, padding: '11px', borderRadius: 10, border: '1.5px solid #EDE0D8', background: '#fff', color: '#777', fontWeight: 700, cursor: 'pointer' }}
+                  style={{ flex: 1, padding: '11px', borderRadius: 10, border: '1.5px solid var(--border-color)', background: 'var(--bg-surface-2)', color: 'var(--text-secondary)', fontWeight: 700, cursor: 'pointer' }}
                 >
                   Cancel
                 </button>
@@ -1277,10 +1284,10 @@ export default function AdminDashboard() {
 
 function PaymentBadge({ status }) {
   const map = {
-    paid: { bg: '#ECFDF5', color: '#10B981', label: '✓ Paid' },
-    failed: { bg: '#FEF2F2', color: '#EF4444', label: '✕ Failed' },
-    cancelled: { bg: '#F3F4F6', color: '#6B7280', label: '⊘ Cancelled' },
-    pending: { bg: '#FFF7ED', color: '#F97316', label: '⏳ Pending' },
+    paid: { bg: 'var(--bg-success-soft)', color: 'var(--text-success)', label: '✓ Paid' },
+    failed: { bg: 'var(--bg-danger-soft)', color: 'var(--text-danger)', label: '✕ Failed' },
+    cancelled: { bg: 'var(--bg-neutral-soft)', color: 'var(--text-muted)', label: '⊘ Cancelled' },
+    pending: { bg: 'var(--bg-warning-soft)', color: 'var(--text-warning)', label: '⏳ Pending' },
   }
   const cfg = map[status] || map.pending
   return (

@@ -26,18 +26,32 @@ function App() {
   const hideNavbar = NO_NAVBAR_ROUTES.some(r => location.pathname.startsWith(r))
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div
+      style={{
+        minHeight: '100vh',
+        background: 'var(--bg-page)',
+        color: 'var(--text-primary)',
+        transition: 'background-color 0.25s ease, color 0.25s ease',
+      }}
+    >
       <Toaster
         position="top-right"
         toastOptions={{
           duration: 3500,
-          style: { borderRadius: '12px', fontWeight: 600, fontSize: '0.88rem' },
-          success: { style: { background: '#1A0500', color: '#fff', border: '1px solid rgba(255,77,0,0.3)' } },
-          error: { style: { background: '#1A0500', color: '#fff', border: '1px solid rgba(239,68,68,0.3)' } },
+          style: {
+            borderRadius: '12px',
+            fontWeight: 600,
+            fontSize: '0.88rem',
+            background: '#1A0500',
+            color: '#fff',
+            border: '1px solid rgba(255,140,66,0.28)',
+          },
+          success: { style: { background: '#1A0500', color: '#fff', border: '1px solid rgba(16,185,129,0.4)' } },
+          error: { style: { background: '#1A0500', color: '#fff', border: '1px solid rgba(239,68,68,0.45)' } },
         }}
       />
       {!hideNavbar && <Navbar />}
-      <div style={{ paddingTop: hideNavbar ? 0 : isHome ? 0 : 64 }}>
+      <div style={{ paddingTop: hideNavbar ? 0 : isHome ? 0 : 66 }}>
         <Routes>
           {/* Public */}
           <Route path="/" element={<Home />} />
@@ -63,10 +77,10 @@ function App() {
 
           {/* 404 */}
           <Route path="*" element={
-            <div style={{ minHeight: '80vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16 }}>
+            <div style={{ minHeight: '80vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16, padding: '2rem', textAlign: 'center' }}>
               <span style={{ fontSize: '5rem' }}>🍕</span>
-              <h2 style={{ fontWeight: 800, color: '#1A0500', fontSize: '1.8rem' }}>Page not found</h2>
-              <a href="/" style={{ color: '#FF4D00', fontWeight: 700 }}>Go home →</a>
+              <h2 style={{ fontWeight: 800, color: 'var(--text-primary)', fontSize: '1.8rem' }}>Page not found</h2>
+              <a href="/" style={{ color: '#FF4D00', fontWeight: 700, textDecoration: 'none' }}>Go home →</a>
             </div>
           } />
         </Routes>

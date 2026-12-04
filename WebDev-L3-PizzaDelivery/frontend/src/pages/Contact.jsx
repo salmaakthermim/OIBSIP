@@ -81,7 +81,7 @@ export default function Contact() {
   ]
 
   return (
-    <div style={{ background: '#FFF8F3', minHeight: '100vh', color: '#1A0500', fontFamily: "'Segoe UI', system-ui, sans-serif", overflowX: 'hidden' }}>
+    <div style={{ background: 'var(--bg-page)', minHeight: '100vh', color: 'var(--text-primary)', fontFamily: "'Segoe UI', system-ui, sans-serif", overflowX: 'hidden' }}>
       
       {/* ════════════ HERO BANNER ════════════ */}
       <section style={{
@@ -147,20 +147,20 @@ export default function Contact() {
 
       {/* ════════════ QUICK CONTACT CARDS ════════════ */}
       <section style={{ maxWidth: 1140, margin: '-2.5rem auto 0', padding: '0 1.25rem', position: 'relative', zIndex: 10 }}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 18 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 230px), 1fr))', gap: 18 }}>
           {contactCards.map((c, idx) => (
             <div
               key={idx}
               style={{
-                background: '#fff',
+                background: 'var(--bg-surface)',
                 borderRadius: 20,
                 padding: '24px',
-                boxShadow: '0 10px 35px rgba(0,0,0,0.06)',
-                border: '1.5px solid #F5EDE8',
+                boxShadow: 'var(--shadow-md)',
+                border: '1.5px solid var(--border-subtle)',
                 transition: 'transform 0.25s, box-shadow 0.25s',
               }}
-              onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = '0 16px 40px rgba(0,0,0,0.1)' }}
-              onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 10px 35px rgba(0,0,0,0.06)' }}
+              onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = 'var(--shadow-lg)' }}
+              onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'var(--shadow-md)' }}
             >
               <div style={{
                 width: 48,
@@ -176,13 +176,13 @@ export default function Contact() {
               }}>
                 {c.icon}
               </div>
-              <p style={{ margin: '0 0 4px', fontSize: '0.8rem', color: '#888', fontWeight: 700, textTransform: 'uppercase' }}>
+              <p style={{ margin: '0 0 4px', fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>
                 {c.title}
               </p>
-              <h3 style={{ margin: '0 0 6px', fontSize: '1.1rem', fontWeight: 900, color: '#1A0500' }}>
+              <h3 style={{ margin: '0 0 6px', fontSize: '1.1rem', fontWeight: 900, color: 'var(--text-primary)' }}>
                 {c.detail}
               </h3>
-              <p style={{ margin: 0, fontSize: '0.82rem', color: '#777' }}>
+              <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--text-muted)' }}>
                 {c.sub}
               </p>
             </div>
@@ -191,28 +191,28 @@ export default function Contact() {
       </section>
 
       {/* ════════════ FORM & FAQ GRID ════════════ */}
-      <section style={{ maxWidth: 1140, margin: '5rem auto', padding: '0 1.25rem' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '3rem', alignItems: 'flex-start' }}>
+      <section style={{ maxWidth: 1140, margin: '4.5rem auto', padding: '0 1.25rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '3rem', alignItems: 'flex-start' }}>
           
           {/* Contact Form Card */}
           <div style={{
-            background: '#fff',
+            background: 'var(--bg-surface)',
             borderRadius: 24,
-            padding: 'clamp(1.8rem, 4vw, 2.8rem)',
-            boxShadow: '0 12px 45px rgba(0,0,0,0.07)',
-            border: '1.5px solid #F5EDE8',
+            padding: 'clamp(1.5rem, 4vw, 2.8rem)',
+            boxShadow: 'var(--shadow-md)',
+            border: '1.5px solid var(--border-subtle)',
           }}>
             <span style={{ color: '#FF4D00', fontWeight: 800, fontSize: '0.82rem', letterSpacing: 1.5, textTransform: 'uppercase' }}>
               DIRECT MESSAGE
             </span>
-            <h2 style={{ fontSize: '1.8rem', fontWeight: 900, color: '#1A0500', margin: '6px 0 16px' }}>
+            <h2 style={{ fontSize: '1.8rem', fontWeight: 900, color: 'var(--text-primary)', margin: '6px 0 16px' }}>
               Send Us A Message ✉️
             </h2>
 
             {submitted ? (
               <div style={{
-                background: '#ECFDF5',
-                border: '1.5px solid #A7F3D0',
+                background: 'var(--bg-success-soft)',
+                border: '1.5px solid var(--border-success)',
                 borderRadius: 16,
                 padding: '2rem',
                 textAlign: 'center',
@@ -220,10 +220,10 @@ export default function Contact() {
                 <div style={{ width: 64, height: 64, background: '#10B981', color: '#fff', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 30, margin: '0 auto 16px' }}>
                   ✓
                 </div>
-                <h3 style={{ fontWeight: 900, color: '#065F46', margin: '0 0 8px', fontSize: '1.4rem' }}>
+                <h3 style={{ fontWeight: 900, color: 'var(--text-success)', margin: '0 0 8px', fontSize: '1.4rem' }}>
                   Message Received!
                 </h3>
-                <p style={{ color: '#047857', fontSize: '0.92rem', lineHeight: 1.6, margin: '0 0 20px' }}>
+                <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.6, margin: '0 0 20px' }}>
                   Thank you for reaching out, <strong>{form.name}</strong>. Our guest relations team has received your inquiry and will reach back to <strong>{form.email}</strong> shortly.
                 </p>
                 <button
@@ -248,47 +248,47 @@ export default function Contact() {
             ) : (
               <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                 <div>
-                  <label style={{ display: 'block', fontWeight: 700, fontSize: '0.84rem', color: '#555', marginBottom: 6 }}>Your Full Name *</label>
+                  <label style={{ display: 'block', fontWeight: 700, fontSize: '0.84rem', color: 'var(--text-secondary)', marginBottom: 6 }}>Your Full Name *</label>
                   <input
                     type="text"
                     placeholder="e.g. Shakib Al Hasan"
                     value={form.name}
                     onChange={e => setForm({ ...form, name: e.target.value })}
                     required
-                    style={{ width: '100%', padding: '12px 16px', borderRadius: 12, border: '1.5px solid #EDE0D8', fontSize: '0.92rem', outline: 'none' }}
+                    style={{ width: '100%', padding: '12px 16px', borderRadius: 12, border: '1.5px solid var(--border-color)', background: 'var(--bg-input)', color: 'var(--text-primary)', fontSize: '0.92rem', outline: 'none', boxSizing: 'border-box' }}
                   />
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 14 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: 14 }}>
                   <div>
-                    <label style={{ display: 'block', fontWeight: 700, fontSize: '0.84rem', color: '#555', marginBottom: 6 }}>Email Address *</label>
+                    <label style={{ display: 'block', fontWeight: 700, fontSize: '0.84rem', color: 'var(--text-secondary)', marginBottom: 6 }}>Email Address *</label>
                     <input
                       type="email"
                       placeholder="you@example.com"
                       value={form.email}
                       onChange={e => setForm({ ...form, email: e.target.value })}
                       required
-                      style={{ width: '100%', padding: '12px 16px', borderRadius: 12, border: '1.5px solid #EDE0D8', fontSize: '0.92rem', outline: 'none' }}
+                      style={{ width: '100%', padding: '12px 16px', borderRadius: 12, border: '1.5px solid var(--border-color)', background: 'var(--bg-input)', color: 'var(--text-primary)', fontSize: '0.92rem', outline: 'none', boxSizing: 'border-box' }}
                     />
                   </div>
                   <div>
-                    <label style={{ display: 'block', fontWeight: 700, fontSize: '0.84rem', color: '#555', marginBottom: 6 }}>Phone (Optional)</label>
+                    <label style={{ display: 'block', fontWeight: 700, fontSize: '0.84rem', color: 'var(--text-secondary)', marginBottom: 6 }}>Phone (Optional)</label>
                     <input
                       type="tel"
                       placeholder="+880 1712-345678"
                       value={form.phone}
                       onChange={e => setForm({ ...form, phone: e.target.value })}
-                      style={{ width: '100%', padding: '12px 16px', borderRadius: 12, border: '1.5px solid #EDE0D8', fontSize: '0.92rem', outline: 'none' }}
+                      style={{ width: '100%', padding: '12px 16px', borderRadius: 12, border: '1.5px solid var(--border-color)', background: 'var(--bg-input)', color: 'var(--text-primary)', fontSize: '0.92rem', outline: 'none', boxSizing: 'border-box' }}
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontWeight: 700, fontSize: '0.84rem', color: '#555', marginBottom: 6 }}>Topic / Subject</label>
+                  <label style={{ display: 'block', fontWeight: 700, fontSize: '0.84rem', color: 'var(--text-secondary)', marginBottom: 6 }}>Topic / Subject</label>
                   <select
                     value={form.subject}
                     onChange={e => setForm({ ...form, subject: e.target.value })}
-                    style={{ width: '100%', padding: '12px 16px', borderRadius: 12, border: '1.5px solid #EDE0D8', fontSize: '0.92rem', outline: 'none', background: '#fff' }}
+                    style={{ width: '100%', padding: '12px 16px', borderRadius: 12, border: '1.5px solid var(--border-color)', background: 'var(--bg-input)', color: 'var(--text-primary)', fontSize: '0.92rem', outline: 'none', boxSizing: 'border-box' }}
                   >
                     <option value="General Inquiry">General Inquiry ❓</option>
                     <option value="Order Tracking Feedback">Order Tracking & Feedback 📦</option>
@@ -298,14 +298,14 @@ export default function Contact() {
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontWeight: 700, fontSize: '0.84rem', color: '#555', marginBottom: 6 }}>Message *</label>
+                  <label style={{ display: 'block', fontWeight: 700, fontSize: '0.84rem', color: 'var(--text-secondary)', marginBottom: 6 }}>Message *</label>
                   <textarea
                     rows="4"
                     placeholder="Tell us what you're thinking, how we can help, or your pizza order feedback..."
                     value={form.message}
                     onChange={e => setForm({ ...form, message: e.target.value })}
                     required
-                    style={{ width: '100%', padding: '12px 16px', borderRadius: 12, border: '1.5px solid #EDE0D8', fontSize: '0.92rem', outline: 'none', resize: 'vertical' }}
+                    style={{ width: '100%', padding: '12px 16px', borderRadius: 12, border: '1.5px solid var(--border-color)', background: 'var(--bg-input)', color: 'var(--text-primary)', fontSize: '0.92rem', outline: 'none', resize: 'vertical', boxSizing: 'border-box' }}
                   />
                 </div>
 
@@ -337,7 +337,7 @@ export default function Contact() {
             <span style={{ color: '#FF4D00', fontWeight: 800, fontSize: '0.82rem', letterSpacing: 1.5, textTransform: 'uppercase' }}>
               INSTANT ANSWERS
             </span>
-            <h2 style={{ fontSize: '1.8rem', fontWeight: 900, color: '#1A0500', margin: '6px 0 20px' }}>
+            <h2 style={{ fontSize: '1.8rem', fontWeight: 900, color: 'var(--text-primary)', margin: '6px 0 20px' }}>
               Frequently Asked Questions 💡
             </h2>
 
@@ -346,17 +346,17 @@ export default function Contact() {
                 <div
                   key={i}
                   style={{
-                    background: '#fff',
+                    background: 'var(--bg-surface)',
                     borderRadius: 18,
                     padding: '20px 22px',
-                    boxShadow: '0 4px 18px rgba(0,0,0,0.05)',
-                    border: '1.5px solid #F5EDE8',
+                    boxShadow: 'var(--shadow-sm)',
+                    border: '1.5px solid var(--border-subtle)',
                   }}
                 >
-                  <h4 style={{ margin: '0 0 8px', fontWeight: 800, color: '#1A0500', fontSize: '0.98rem' }}>
+                  <h4 style={{ margin: '0 0 8px', fontWeight: 800, color: 'var(--text-primary)', fontSize: '0.98rem' }}>
                     {faq.q}
                   </h4>
-                  <p style={{ margin: 0, color: '#666', fontSize: '0.88rem', lineHeight: 1.6 }}>
+                  <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.88rem', lineHeight: 1.6 }}>
                     {faq.a}
                   </p>
                 </div>

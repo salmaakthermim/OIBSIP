@@ -184,8 +184,8 @@ export default function PizzaDetails() {
   if (loading || !pizza) {
     return (
       <div style={{ minHeight: '80vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16 }}>
-        <div style={{ width: 50, height: 50, border: '4px solid #EDE0D8', borderTopColor: '#FF4D00', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
-        <p style={{ color: '#888', fontWeight: 600 }}>Loading gourmet pizza details...</p>
+        <div style={{ width: 50, height: 50, border: '4px solid var(--border-color)', borderTopColor: '#FF4D00', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
+        <p style={{ color: 'var(--text-muted)', fontWeight: 600 }}>Loading gourmet pizza details...</p>
         <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
       </div>
     )
@@ -284,7 +284,7 @@ export default function PizzaDetails() {
   }
 
   return (
-    <div style={{ background: '#FFF8F3', minHeight: '100vh', color: '#1A0500', paddingBottom: '5rem', overflowX: 'hidden' }}>
+    <div style={{ background: 'var(--bg-page)', minHeight: '100vh', color: 'var(--text-primary)', paddingBottom: '5rem', overflowX: 'hidden' }}>
       
       {/* ════════════ TOP BREADCRUMB & HEADER ════════════ */}
       <div style={{ background: 'linear-gradient(135deg, #1A0500 0%, #350A00 100%)', padding: 'clamp(2rem, 4vw, 3rem) 1.5rem 2rem', color: '#fff' }}>
@@ -329,16 +329,16 @@ export default function PizzaDetails() {
       </div>
 
       {/* ════════════ MAIN PRODUCT SHOWCASE GRID ════════════ */}
-      <section style={{ maxWidth: 1220, margin: '-2rem auto 0', padding: '0 1.5rem', position: 'relative', zIndex: 10 }}>
+      <section style={{ maxWidth: 1220, margin: '-2rem auto 0', padding: '0 1rem', position: 'relative', zIndex: 10 }}>
         <div style={{
-          background: '#fff',
+          background: 'var(--bg-surface)',
           borderRadius: 28,
-          boxShadow: '0 15px 45px rgba(0,0,0,0.08)',
-          border: '1.5px solid #F5EDE8',
-          padding: 'clamp(1.5rem, 3.5vw, 2.8rem)',
+          boxShadow: 'var(--shadow-lg)',
+          border: '1.5px solid var(--border-subtle)',
+          padding: 'clamp(1.25rem, 3.5vw, 2.8rem)',
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-          gap: 'clamp(2rem, 4vw, 3.5rem)',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))',
+          gap: 'clamp(1.75rem, 4vw, 3.5rem)',
           alignItems: 'start',
         }}>
 
@@ -445,14 +445,14 @@ export default function PizzaDetails() {
                     display: 'flex',
                     alignItems: 'center',
                     gap: 10,
-                    background: '#FFF8F4',
-                    border: '1px solid #FFE0D3',
-                    padding: '10px 14px',
+                    background: 'var(--bg-surface-2)',
+                    border: '1px solid var(--border-color)',
+                    padding: '10px 12px',
                     borderRadius: 14,
                   }}
                 >
                   <span style={{ fontSize: 18 }}>{item.icon}</span>
-                  <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#1A0500' }}>
+                  <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                     {item.text}
                   </span>
                 </div>
@@ -466,43 +466,43 @@ export default function PizzaDetails() {
             
             {/* Reviews & Orders Rating Bar */}
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 12 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 4, background: '#FEF3C7', padding: '4px 12px', borderRadius: 20, color: '#D97706', fontWeight: 800, fontSize: '0.85rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 4, background: 'var(--bg-warning-soft)', border: '1px solid var(--border-warning)', padding: '4px 12px', borderRadius: 20, color: 'var(--text-warning)', fontWeight: 800, fontSize: '0.85rem' }}>
                 <span>⭐</span>
                 <span>{pizza.rating || 4.9}</span>
               </div>
-              <span style={{ fontSize: '0.84rem', color: '#888', fontWeight: 600 }}>
+              <span style={{ fontSize: '0.84rem', color: 'var(--text-muted)', fontWeight: 600 }}>
                 ({pizza.reviewCount || 1240} verified reviews)
               </span>
-              <span style={{ color: '#EDE0D8' }}>•</span>
+              <span style={{ color: 'var(--border-color)' }}>•</span>
               <span style={{ fontSize: '0.84rem', color: '#10B981', fontWeight: 700 }}>
                 ✓ {pizza.orders || '2.1k'} orders placed
               </span>
             </div>
 
             {/* Price Tag */}
-            <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginBottom: 18 }}>
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, flexWrap: 'wrap', marginBottom: 18 }}>
               <span style={{ fontSize: 'clamp(2rem, 4vw, 2.8rem)', fontWeight: 900, color: '#FF4D00' }}>
                 ৳{unitPrice}
               </span>
               {selectedSizeObj.extraPrice > 0 && (
-                <span style={{ fontSize: '0.9rem', color: '#888', textDecoration: 'line-through' }}>
+                <span style={{ fontSize: '0.9rem', color: 'var(--text-subtle)', textDecoration: 'line-through' }}>
                   ৳{unitPrice + 40}
                 </span>
               )}
-              <span style={{ background: '#ECFDF5', color: '#059669', fontSize: '0.78rem', fontWeight: 800, padding: '3px 10px', borderRadius: 12 }}>
+              <span style={{ background: 'var(--bg-success-soft)', color: 'var(--text-success)', fontSize: '0.78rem', fontWeight: 800, padding: '3px 10px', borderRadius: 12 }}>
                 Free 30-Min Delivery
               </span>
             </div>
 
             {/* Description */}
-            <p style={{ color: '#666', fontSize: '0.95rem', lineHeight: 1.65, marginBottom: 24 }}>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.65, marginBottom: 24 }}>
               {pizza.description || pizza.desc}
             </p>
 
             {/* 1. Size Selection */}
             <div style={{ marginBottom: 20 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-                <label style={{ fontSize: '0.88rem', fontWeight: 800, color: '#1A0500' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 6, marginBottom: 8 }}>
+                <label style={{ fontSize: '0.88rem', fontWeight: 800, color: 'var(--text-primary)' }}>
                   Select Pizza Size:
                 </label>
                 <span style={{ fontSize: '0.78rem', color: '#FF4D00', fontWeight: 700 }}>
@@ -510,7 +510,7 @@ export default function PizzaDetails() {
                 </span>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(92px, 1fr))', gap: 10 }}>
                 {SIZES.map(s => {
                   const isSelected = size === s.id
                   return (
@@ -521,18 +521,18 @@ export default function PizzaDetails() {
                       style={{
                         padding: '12px 8px',
                         borderRadius: 14,
-                        border: isSelected ? '2px solid #FF4D00' : '1.5px solid #EDE0D8',
-                        background: isSelected ? '#FFF8F4' : '#fff',
+                        border: isSelected ? '2px solid #FF4D00' : '1.5px solid var(--border-color)',
+                        background: isSelected ? 'var(--bg-surface-2)' : 'var(--bg-surface)',
                         cursor: 'pointer',
                         textAlign: 'center',
                         transition: 'all 0.2s',
-                        boxShadow: isSelected ? '0 4px 14px rgba(255,77,0,0.15)' : 'none',
+                        boxShadow: isSelected ? '0 4px 14px rgba(255,77,0,0.18)' : 'none',
                       }}
                     >
-                      <p style={{ fontWeight: 800, color: isSelected ? '#FF4D00' : '#1A0500', fontSize: '0.86rem', margin: '0 0 2px' }}>
+                      <p style={{ fontWeight: 800, color: isSelected ? '#FF4D00' : 'var(--text-primary)', fontSize: '0.82rem', margin: '0 0 2px' }}>
                         {s.label}
                       </p>
-                      <span style={{ fontSize: '0.72rem', color: isSelected ? '#FF4D00' : '#888', fontWeight: 600 }}>
+                      <span style={{ fontSize: '0.72rem', color: isSelected ? '#FF4D00' : 'var(--text-muted)', fontWeight: 600 }}>
                         {s.extraPrice > 0 ? `+৳${s.extraPrice}` : 'Standard'}
                       </span>
                     </button>
@@ -543,11 +543,11 @@ export default function PizzaDetails() {
 
             {/* 2. Crust Selection */}
             <div style={{ marginBottom: 20 }}>
-              <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 800, color: '#1A0500', marginBottom: 8 }}>
+              <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: 8 }}>
                 Select Artisan Crust:
               </label>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 10 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: 10 }}>
                 {CRUST_OPTIONS.map(c => {
                   const isSelected = crust === c.id
                   return (
@@ -558,19 +558,20 @@ export default function PizzaDetails() {
                       style={{
                         padding: '10px 14px',
                         borderRadius: 12,
-                        border: isSelected ? '2px solid #FF4D00' : '1.5px solid #EDE0D8',
-                        background: isSelected ? '#FFF8F4' : '#fff',
+                        border: isSelected ? '2px solid #FF4D00' : '1.5px solid var(--border-color)',
+                        background: isSelected ? 'var(--bg-surface-2)' : 'var(--bg-surface)',
                         cursor: 'pointer',
                         display: 'flex',
                         justifyContent: 'space-between',
                         alignItems: 'center',
+                        gap: 8,
                         transition: 'all 0.2s',
                       }}
                     >
-                      <span style={{ fontSize: '0.82rem', fontWeight: 700, color: isSelected ? '#FF4D00' : '#333' }}>
+                      <span style={{ fontSize: '0.82rem', fontWeight: 700, color: isSelected ? '#FF4D00' : 'var(--text-secondary)', textAlign: 'left' }}>
                         {c.name}
                       </span>
-                      <span style={{ fontSize: '0.74rem', color: isSelected ? '#FF4D00' : '#888', fontWeight: 700 }}>
+                      <span style={{ fontSize: '0.74rem', color: isSelected ? '#FF4D00' : 'var(--text-muted)', fontWeight: 700, flexShrink: 0 }}>
                         {c.extraPrice > 0 ? `+৳${c.extraPrice}` : 'Free'}
                       </span>
                     </button>
@@ -581,23 +582,23 @@ export default function PizzaDetails() {
 
             {/* 3. Spice Level */}
             <div style={{ marginBottom: 24 }}>
-              <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 800, color: '#1A0500', marginBottom: 8 }}>
+              <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: 8 }}>
                 Spice Level Preference:
               </label>
 
-              <div style={{ display: 'flex', gap: 10 }}>
+              <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
                 {['Mild 🟢', 'Medium 🟡', 'Hot 🌶️'].map(lvl => (
                   <button
                     key={lvl}
                     type="button"
                     onClick={() => setSpiceLevel(lvl)}
                     style={{
-                      flex: 1,
+                      flex: '1 1 90px',
                       padding: '9px 12px',
                       borderRadius: 12,
-                      border: spiceLevel === lvl ? '2px solid #FF4D00' : '1.5px solid #EDE0D8',
-                      background: spiceLevel === lvl ? '#FF4D00' : '#fff',
-                      color: spiceLevel === lvl ? '#fff' : '#555',
+                      border: spiceLevel === lvl ? '2px solid #FF4D00' : '1.5px solid var(--border-color)',
+                      background: spiceLevel === lvl ? '#FF4D00' : 'var(--bg-surface)',
+                      color: spiceLevel === lvl ? '#fff' : 'var(--text-secondary)',
                       fontWeight: 800,
                       fontSize: '0.82rem',
                       cursor: 'pointer',
@@ -612,8 +613,8 @@ export default function PizzaDetails() {
 
             {/* 4. Quantity and Total Calculation Box */}
             <div style={{
-              background: '#FFF8F4',
-              border: '1.5px solid #FFE0D3',
+              background: 'var(--bg-surface-2)',
+              border: '1.5px solid var(--border-color)',
               borderRadius: 20,
               padding: '18px 22px',
               marginBottom: 24,
@@ -624,7 +625,7 @@ export default function PizzaDetails() {
               gap: 16,
             }}>
               <div>
-                <span style={{ fontSize: '0.78rem', color: '#888', fontWeight: 600 }}>QUANTITY</span>
+                <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 600 }}>QUANTITY</span>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginTop: 4 }}>
                   <button
                     type="button"
@@ -633,8 +634,8 @@ export default function PizzaDetails() {
                       width: 36,
                       height: 36,
                       borderRadius: 10,
-                      border: '1.5px solid #EDE0D8',
-                      background: '#fff',
+                      border: '1.5px solid var(--border-color)',
+                      background: 'var(--bg-surface)',
                       fontWeight: 900,
                       fontSize: '1.2rem',
                       color: '#FF4D00',
@@ -643,7 +644,7 @@ export default function PizzaDetails() {
                   >
                     −
                   </button>
-                  <span style={{ fontWeight: 900, fontSize: '1.25rem', color: '#1A0500', minWidth: 24, textAlign: 'center' }}>
+                  <span style={{ fontWeight: 900, fontSize: '1.25rem', color: 'var(--text-primary)', minWidth: 24, textAlign: 'center' }}>
                     {quantity}
                   </span>
                   <button
@@ -653,8 +654,8 @@ export default function PizzaDetails() {
                       width: 36,
                       height: 36,
                       borderRadius: 10,
-                      border: '1.5px solid #EDE0D8',
-                      background: '#fff',
+                      border: '1.5px solid var(--border-color)',
+                      background: 'var(--bg-surface)',
                       fontWeight: 900,
                       fontSize: '1.2rem',
                       color: '#FF4D00',
@@ -667,7 +668,7 @@ export default function PizzaDetails() {
               </div>
 
               <div style={{ textAlign: 'right' }}>
-                <span style={{ fontSize: '0.78rem', color: '#888', fontWeight: 600 }}>TOTAL PRICE</span>
+                <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 600 }}>TOTAL PRICE</span>
                 <p style={{ fontSize: '1.8rem', fontWeight: 900, color: '#FF4D00', margin: 0 }}>
                   ৳{totalPrice}
                 </p>
@@ -714,7 +715,7 @@ export default function PizzaDetails() {
                 onClick={handleCustomizeInBuilder}
                 style={{
                   width: '100%',
-                  background: '#fff',
+                  background: 'var(--bg-surface)',
                   color: '#FF4D00',
                   border: '2px solid #FF4D00',
                   padding: '14px 28px',
@@ -728,8 +729,8 @@ export default function PizzaDetails() {
                   gap: 8,
                   transition: 'background 0.2s, color 0.2s',
                 }}
-                onMouseEnter={e => { e.currentTarget.style.background = '#FFF3ED' }}
-                onMouseLeave={e => { e.currentTarget.style.background = '#fff' }}
+                onMouseEnter={e => { e.currentTarget.style.background = 'var(--bg-surface-2)' }}
+                onMouseLeave={e => { e.currentTarget.style.background = 'var(--bg-surface)' }}
               >
                 <span>🛠️ Customize Further in 4-Step Builder</span>
               </button>
@@ -742,10 +743,10 @@ export default function PizzaDetails() {
       </section>
 
       {/* ════════════ INGREDIENTS & NUTRITION TABS ════════════ */}
-      <section style={{ maxWidth: 1220, margin: '4rem auto 0', padding: '0 1.5rem' }}>
+      <section style={{ maxWidth: 1220, margin: '4rem auto 0', padding: '0 1.25rem' }}>
         
         {/* Tab Headers */}
-        <div style={{ display: 'flex', gap: 14, borderBottom: '2px solid #EDE0D8', paddingBottom: 12, marginBottom: 28 }}>
+        <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', borderBottom: '2px solid var(--border-color)', paddingBottom: 12, marginBottom: 28 }}>
           <button
             type="button"
             onClick={() => setActiveTab('ingredients')}
@@ -754,7 +755,7 @@ export default function PizzaDetails() {
               border: 'none',
               fontSize: '1.05rem',
               fontWeight: 800,
-              color: activeTab === 'ingredients' ? '#FF4D00' : '#888',
+              color: activeTab === 'ingredients' ? '#FF4D00' : 'var(--text-muted)',
               cursor: 'pointer',
               borderBottom: activeTab === 'ingredients' ? '3px solid #FF4D00' : 'none',
               paddingBottom: 8,
@@ -770,7 +771,7 @@ export default function PizzaDetails() {
               border: 'none',
               fontSize: '1.05rem',
               fontWeight: 800,
-              color: activeTab === 'nutrition' ? '#FF4D00' : '#888',
+              color: activeTab === 'nutrition' ? '#FF4D00' : 'var(--text-muted)',
               cursor: 'pointer',
               borderBottom: activeTab === 'nutrition' ? '3px solid #FF4D00' : 'none',
               paddingBottom: 8,
@@ -782,16 +783,16 @@ export default function PizzaDetails() {
 
         {/* Tab Content: Ingredients */}
         {activeTab === 'ingredients' && (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 18 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 230px), 1fr))', gap: 18 }}>
             {(pizza.ingredients || ['Fresh Dough', 'Signature Sauce', 'Mozzarella', 'Farm Vegetables']).map((ing, idx) => (
               <div
                 key={idx}
                 style={{
-                  background: '#fff',
+                  background: 'var(--bg-surface)',
                   borderRadius: 18,
                   padding: '20px',
-                  border: '1.5px solid #F5EDE8',
-                  boxShadow: '0 4px 18px rgba(0,0,0,0.04)',
+                  border: '1.5px solid var(--border-subtle)',
+                  boxShadow: 'var(--shadow-sm)',
                   display: 'flex',
                   alignItems: 'center',
                   gap: 14,
@@ -801,7 +802,7 @@ export default function PizzaDetails() {
                   width: 46,
                   height: 46,
                   borderRadius: 14,
-                  background: '#FFF3ED',
+                  background: 'var(--bg-surface-3)',
                   color: '#FF4D00',
                   display: 'flex',
                   alignItems: 'center',
@@ -812,7 +813,7 @@ export default function PizzaDetails() {
                   {idx % 4 === 0 ? '🍞' : idx % 4 === 1 ? '🍅' : idx % 4 === 2 ? '🧀' : '🌿'}
                 </div>
                 <div>
-                  <h4 style={{ margin: '0 0 2px', fontWeight: 800, fontSize: '0.98rem', color: '#1A0500' }}>
+                  <h4 style={{ margin: '0 0 2px', fontWeight: 800, fontSize: '0.98rem', color: 'var(--text-primary)' }}>
                     {ing}
                   </h4>
                   <span style={{ fontSize: '0.74rem', color: '#10B981', fontWeight: 700 }}>
@@ -827,13 +828,13 @@ export default function PizzaDetails() {
         {/* Tab Content: Nutrition */}
         {activeTab === 'nutrition' && (
           <div style={{
-            background: '#fff',
+            background: 'var(--bg-surface)',
             borderRadius: 20,
             padding: '28px',
-            border: '1.5px solid #F5EDE8',
-            boxShadow: '0 4px 20px rgba(0,0,0,0.05)',
+            border: '1.5px solid var(--border-subtle)',
+            boxShadow: 'var(--shadow-sm)',
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))',
             gap: 20,
             textAlign: 'center',
           }}>
@@ -843,9 +844,9 @@ export default function PizzaDetails() {
               { label: 'Prep & Bake Time', value: pizza.prepTime || '15 - 20 mins', icon: '⏱️' },
               { label: 'Oven Temperature', value: '800°F Volcanic Stone', icon: '🪵' },
             ].map((item, i) => (
-              <div key={i} style={{ background: '#FFF8F4', borderRadius: 16, padding: '18px 14px' }}>
+              <div key={i} style={{ background: 'var(--bg-surface-2)', borderRadius: 16, padding: '18px 14px' }}>
                 <span style={{ fontSize: 26 }}>{item.icon}</span>
-                <p style={{ color: '#888', fontSize: '0.78rem', fontWeight: 600, margin: '8px 0 2px' }}>{item.label}</p>
+                <p style={{ color: 'var(--text-muted)', fontSize: '0.78rem', fontWeight: 600, margin: '8px 0 2px' }}>{item.label}</p>
                 <h4 style={{ color: '#FF4D00', fontWeight: 900, fontSize: '1.05rem', margin: 0 }}>{item.value}</h4>
               </div>
             ))}
@@ -855,17 +856,17 @@ export default function PizzaDetails() {
       </section>
 
       {/* ════════════ CUSTOMER REVIEWS FOR THIS PIZZA ════════════ */}
-      <section style={{ maxWidth: 1220, margin: '4rem auto 0', padding: '0 1.5rem' }}>
+      <section style={{ maxWidth: 1220, margin: '4rem auto 0', padding: '0 1.25rem' }}>
         <div style={{ marginBottom: 24 }}>
           <span style={{ color: '#FF4D00', fontWeight: 800, fontSize: '0.82rem', letterSpacing: 1.5, textTransform: 'uppercase' }}>
             VERIFIED FOODIE FEEDBACK
           </span>
-          <h2 style={{ fontSize: '1.6rem', fontWeight: 900, color: '#1A0500', margin: '4px 0 0' }}>
+          <h2 style={{ fontSize: '1.6rem', fontWeight: 900, color: 'var(--text-primary)', margin: '4px 0 0' }}>
             What People Say About {pizza.name} ⭐
           </h2>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 20 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 20 }}>
           {[
             {
               author: "Tariqul Islam",
@@ -892,11 +893,11 @@ export default function PizzaDetails() {
             <div
               key={idx}
               style={{
-                background: '#fff',
+                background: 'var(--bg-surface)',
                 borderRadius: 20,
                 padding: '24px',
-                border: '1.5px solid #F5EDE8',
-                boxShadow: '0 4px 18px rgba(0,0,0,0.04)',
+                border: '1.5px solid var(--border-subtle)',
+                boxShadow: 'var(--shadow-sm)',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
@@ -907,14 +908,14 @@ export default function PizzaDetails() {
                   <div style={{ display: 'flex', gap: 3, color: '#F59E0B', fontSize: 16 }}>
                     {'★'.repeat(rev.rating)}
                   </div>
-                  <span style={{ color: '#aaa', fontSize: '0.75rem' }}>{rev.date}</span>
+                  <span style={{ color: 'var(--text-subtle)', fontSize: '0.75rem' }}>{rev.date}</span>
                 </div>
-                <p style={{ color: '#555', fontSize: '0.88rem', lineHeight: 1.6, margin: '0 0 16px', fontStyle: 'italic' }}>
+                <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', lineHeight: 1.6, margin: '0 0 16px', fontStyle: 'italic' }}>
                   "{rev.comment}"
                 </p>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, borderTop: '1px solid #F5EDE8', paddingTop: 12 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, borderTop: '1px solid var(--border-subtle)', paddingTop: 12 }}>
                 <div style={{
                   width: 34,
                   height: 34,
@@ -926,12 +927,13 @@ export default function PizzaDetails() {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
+                  flexShrink: 0,
                 }}>
                   {rev.author[0]}
                 </div>
                 <div>
-                  <p style={{ fontWeight: 800, fontSize: '0.85rem', color: '#1A0500', margin: 0 }}>{rev.author}</p>
-                  <p style={{ color: '#888', fontSize: '0.72rem', margin: 0 }}>{rev.city} • <span style={{ color: '#10B981', fontWeight: 700 }}>✓ Verified Buyer</span></p>
+                  <p style={{ fontWeight: 800, fontSize: '0.85rem', color: 'var(--text-primary)', margin: 0 }}>{rev.author}</p>
+                  <p style={{ color: 'var(--text-muted)', fontSize: '0.72rem', margin: 0 }}>{rev.city} • <span style={{ color: '#10B981', fontWeight: 700 }}>✓ Verified Buyer</span></p>
                 </div>
               </div>
             </div>
@@ -941,13 +943,13 @@ export default function PizzaDetails() {
 
       {/* ════════════ RELATED RECOMMENDATIONS ════════════ */}
       {allPizzas.length > 0 && (
-        <section style={{ maxWidth: 1220, margin: '4.5rem auto 0', padding: '0 1.5rem' }}>
+        <section style={{ maxWidth: 1220, margin: '4.5rem auto 0', padding: '0 1.25rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 24, flexWrap: 'wrap', gap: 12 }}>
             <div>
               <span style={{ color: '#FF4D00', fontWeight: 800, fontSize: '0.82rem', letterSpacing: 1.5, textTransform: 'uppercase' }}>
                 YOU MIGHT ALSO LOVE
               </span>
-              <h2 style={{ fontSize: '1.6rem', fontWeight: 900, color: '#1A0500', margin: '4px 0 0' }}>
+              <h2 style={{ fontSize: '1.6rem', fontWeight: 900, color: 'var(--text-primary)', margin: '4px 0 0' }}>
                 Recommended Handcrafted Pizzas 🍕
               </h2>
             </div>
@@ -956,16 +958,16 @@ export default function PizzaDetails() {
             </Link>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 20 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))', gap: 20 }}>
             {allPizzas.map(p => (
               <div
                 key={p._id}
                 style={{
-                  background: '#fff',
+                  background: 'var(--bg-surface)',
                   borderRadius: 20,
                   overflow: 'hidden',
-                  border: '1.5px solid #F5EDE8',
-                  boxShadow: '0 4px 18px rgba(0,0,0,0.05)',
+                  border: '1.5px solid var(--border-subtle)',
+                  boxShadow: 'var(--shadow-sm)',
                   transition: 'transform 0.25s',
                   display: 'flex',
                   flexDirection: 'column',
@@ -996,10 +998,10 @@ export default function PizzaDetails() {
 
                 <div style={{ padding: '16px', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                   <div>
-                    <h3 style={{ margin: '0 0 6px', fontWeight: 800, fontSize: '1.05rem', color: '#1A0500' }}>
+                    <h3 style={{ margin: '0 0 6px', fontWeight: 800, fontSize: '1.05rem', color: 'var(--text-primary)' }}>
                       {p.name}
                     </h3>
-                    <p style={{ color: '#777', fontSize: '0.8rem', lineHeight: 1.5, margin: '0 0 14px' }}>
+                    <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', lineHeight: 1.5, margin: '0 0 14px' }}>
                       {(p.description || p.desc || '').slice(0, 75)}...
                     </p>
                   </div>

@@ -8,6 +8,19 @@
     <meta name="theme-color" content="#FF4D00" />
     <meta name="description" content="PizzaHub - Artisanal Wood-Fired Craft Pizzas, 4-Step Custom Pizza Builder, Real-Time Tracking & 30-Minute Guaranteed Delivery." />
     <title>PizzaHub 🍕 | Artisanal Craft Pizzas & Fast Delivery</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('pizzahub_theme');
+          var theme = (saved === 'light' || saved === 'dark')
+            ? saved
+            : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+          if (theme === 'dark') document.documentElement.classList.add('dark');
+          document.documentElement.style.colorScheme = theme;
+        } catch (e) {}
+      })();
+    </script>
     <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   </head>
   <body>

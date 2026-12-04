@@ -7,11 +7,11 @@ import api from '../utils/api'
 import { openRazorpayCheckout } from '../utils/razorpay'
 
 const STATUS_CONFIG = {
-  'Not Confirmed':    { color: '#6B7280', bg: '#F3F4F6', icon: '⏸️', label: 'Not Confirmed' },
-  'Payment Failed':   { color: '#EF4444', bg: '#FEF2F2', icon: '❌', label: 'Payment Failed' },
-  'Order Received':   { color: '#3B82F6', bg: '#EFF6FF', icon: '📋', label: 'Order Received' },
-  'In Kitchen':       { color: '#F97316', bg: '#FFF7ED', icon: '👨‍🍳', label: 'In Kitchen' },
-  'Sent to Delivery': { color: '#10B981', bg: '#ECFDF5', icon: '🛵', label: 'Sent to Delivery' },
+  'Not Confirmed':    { color: '#9CA3AF', bg: 'var(--bg-neutral-soft)', icon: '⏸️', label: 'Not Confirmed' },
+  'Payment Failed':   { color: '#EF4444', bg: 'var(--bg-danger-soft)', icon: '❌', label: 'Payment Failed' },
+  'Order Received':   { color: '#3B82F6', bg: 'var(--bg-info-soft)', icon: '📋', label: 'Order Received' },
+  'In Kitchen':       { color: '#F97316', bg: 'var(--bg-warning-soft)', icon: '👨‍🍳', label: 'In Kitchen' },
+  'Sent to Delivery': { color: '#10B981', bg: 'var(--bg-success-soft)', icon: '🛵', label: 'Sent to Delivery' },
 }
 const STATUS_ORDER = ['Order Received', 'In Kitchen', 'Sent to Delivery']
 
@@ -120,23 +120,23 @@ export default function OrderHistory() {
 
   if (loading) return (
     <div style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 16 }}>
-      <div style={{ width: 48, height: 48, border: '4px solid #EDE0D8', borderTopColor: '#FF4D00', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
-      <p style={{ color: '#888', fontWeight: 600 }}>Loading your orders...</p>
+      <div style={{ width: 48, height: 48, border: '4px solid var(--border-color)', borderTopColor: '#FF4D00', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
+      <p style={{ color: 'var(--text-muted)', fontWeight: 600 }}>Loading your orders...</p>
       <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
     </div>
   )
 
   if (orders.length === 0) return (
-    <div style={{ minHeight: '80vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16, padding: '2rem' }}>
+    <div style={{ minHeight: '80vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16, padding: '2rem', textAlign: 'center' }}>
       <span style={{ fontSize: '5rem' }}>📦</span>
-      <h2 style={{ fontWeight: 800, color: '#1A0500', fontSize: '1.5rem' }}>No orders yet</h2>
-      <p style={{ color: '#aaa' }}>Build your first custom pizza!</p>
+      <h2 style={{ fontWeight: 800, color: 'var(--text-primary)', fontSize: '1.5rem' }}>No orders yet</h2>
+      <p style={{ color: 'var(--text-muted)' }}>Build your first custom pizza!</p>
       <Link to="/build" style={{ background: 'linear-gradient(135deg,#FF4D00,#FF8C42)', color: '#fff', textDecoration: 'none', padding: '12px 32px', borderRadius: 25, fontWeight: 700, boxShadow: '0 6px 20px rgba(255,77,0,0.3)' }}>Build a Pizza 🍕</Link>
     </div>
   )
 
   return (
-    <div style={{ background: '#FFF8F3', minHeight: '100vh', paddingBottom: '4rem' }}>
+    <div style={{ background: 'var(--bg-page)', minHeight: '100vh', paddingBottom: '4rem' }}>
       <div style={{ background: 'linear-gradient(135deg,#1A0500,#3D0A00)', padding: 'clamp(1.5rem,4vw,3rem) 1.5rem', textAlign: 'center' }}>
         <h1 style={{ fontSize: 'clamp(1.8rem,4vw,2.8rem)', fontWeight: 900, color: '#fff' }}>My Orders 📦</h1>
         <p style={{ color: 'rgba(255,255,255,0.5)', marginTop: 6 }}>{orders.length} total • Auto-refreshes every 10s</p>
@@ -151,16 +151,16 @@ export default function OrderHistory() {
           const paymentRef = order.razorpayPaymentId || order.paymentId
 
           return (
-            <div key={order._id} style={{ background: '#fff', borderRadius: 20, boxShadow: '0 2px 16px rgba(0,0,0,0.06)', overflow: 'hidden', border: `1px solid ${st.color}22`, animation: 'fadeIn 0.4s ease' }}>
+            <div key={order._id} style={{ background: 'var(--bg-surface)', borderRadius: 20, boxShadow: 'var(--shadow-sm)', overflow: 'hidden', border: `1px solid ${st.color}33`, animation: 'fadeIn 0.4s ease' }}>
               {/* Status bar */}
               <div style={{ background: st.bg, padding: '12px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                   <span style={{ fontSize: 20 }}>{st.icon}</span>
                   <div>
-                    <p style={{ fontWeight: 800, color: '#1A0500', fontSize: '0.9rem', margin: 0 }}>
+                    <p style={{ fontWeight: 800, color: 'var(--text-primary)', fontSize: '0.9rem', margin: 0 }}>
                       Order #{order._id.slice(-6).toUpperCase()} {order.pizzaName ? `• ${order.pizzaName}` : ''}
                     </p>
-                    <p style={{ color: '#888', fontSize: '0.75rem', margin: '2px 0 0' }}>
+                    <p style={{ color: 'var(--text-muted)', fontSize: '0.75rem', margin: '2px 0 0' }}>
                       {new Date(order.createdAt).toLocaleDateString('en-BD', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
                     </p>
                   </div>
@@ -187,19 +187,19 @@ export default function OrderHistory() {
                         return (
                           <div key={s} style={{ display: 'flex', alignItems: 'center', flex: i < STATUS_ORDER.length - 1 ? 1 : 'none' }}>
                             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
-                              <div style={{ width: 28, height: 28, borderRadius: '50%', background: done ? '#FF4D00' : '#EDE0D8', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, color: done ? '#fff' : '#bbb', fontWeight: 800, transition: 'all 0.3s' }}>
+                              <div style={{ width: 28, height: 28, borderRadius: '50%', background: done ? '#FF4D00' : 'var(--border-color)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, color: done ? '#fff' : 'var(--text-subtle)', fontWeight: 800, transition: 'all 0.3s' }}>
                                 {done ? '✓' : i + 1}
                               </div>
-                              <span style={{ fontSize: '0.62rem', color: done ? '#FF4D00' : '#bbb', fontWeight: 600, whiteSpace: 'nowrap', maxWidth: 60, textAlign: 'center' }}>{STATUS_CONFIG[s]?.label}</span>
+                              <span style={{ fontSize: '0.62rem', color: done ? '#FF4D00' : 'var(--text-subtle)', fontWeight: 600, whiteSpace: 'nowrap', maxWidth: 60, textAlign: 'center' }}>{STATUS_CONFIG[s]?.label}</span>
                             </div>
-                            {i < STATUS_ORDER.length - 1 && <div style={{ flex: 1, height: 2, background: i < idx ? '#FF4D00' : '#EDE0D8', margin: '0 4px', marginBottom: 18, transition: 'background 0.3s' }} />}
+                            {i < STATUS_ORDER.length - 1 && <div style={{ flex: 1, height: 2, background: i < idx ? '#FF4D00' : 'var(--border-color)', margin: '0 4px', marginBottom: 18, transition: 'background 0.3s' }} />}
                           </div>
                         )
                       })}
                     </div>
                   </div>
                 ) : (
-                  <div style={{ background: order.paymentStatus === 'failed' ? '#FEF2F2' : '#FFFBEB', border: `1px solid ${order.paymentStatus === 'failed' ? '#FECACA' : '#FDE68A'}`, borderRadius: 12, padding: '10px 14px', marginBottom: 14, fontSize: '0.82rem', color: order.paymentStatus === 'failed' ? '#B91C1C' : '#92400E', fontWeight: 600 }}>
+                  <div style={{ background: order.paymentStatus === 'failed' ? 'var(--bg-danger-soft)' : 'var(--bg-warning-soft)', border: `1px solid ${order.paymentStatus === 'failed' ? 'var(--border-danger)' : 'var(--border-warning)'}`, borderRadius: 12, padding: '10px 14px', marginBottom: 14, fontSize: '0.82rem', color: order.paymentStatus === 'failed' ? 'var(--text-danger)' : 'var(--text-warning)', fontWeight: 600 }}>
                     {order.paymentStatus === 'failed'
                       ? `Payment failed: ${order.failureReason || 'Order not confirmed.'}`
                       : order.paymentStatus === 'cancelled'
@@ -208,26 +208,26 @@ export default function OrderHistory() {
                   </div>
                 )}
 
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: 12, borderTop: '1px solid #F5EDE8', flexWrap: 'wrap', gap: 12 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: 12, borderTop: '1px solid var(--border-subtle)', flexWrap: 'wrap', gap: 12 }}>
                   <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap' }}>
                     <div>
-                      <p style={{ color: '#aaa', fontSize: '0.73rem', margin: 0 }}>Qty</p>
-                      <p style={{ fontWeight: 800, color: '#1A0500', fontSize: '0.9rem', margin: '2px 0 0' }}>×{order.quantity}</p>
+                      <p style={{ color: 'var(--text-muted)', fontSize: '0.73rem', margin: 0 }}>Qty</p>
+                      <p style={{ fontWeight: 800, color: 'var(--text-primary)', fontSize: '0.9rem', margin: '2px 0 0' }}>×{order.quantity}</p>
                     </div>
                     <div>
-                      <p style={{ color: '#aaa', fontSize: '0.73rem', margin: 0 }}>Total</p>
+                      <p style={{ color: 'var(--text-muted)', fontSize: '0.73rem', margin: 0 }}>Total</p>
                       <p style={{ fontWeight: 900, color: '#FF4D00', fontSize: '1.1rem', margin: '2px 0 0' }}>৳{order.totalAmount}</p>
                     </div>
                     <div>
-                      <p style={{ color: '#aaa', fontSize: '0.73rem', margin: 0 }}>Payment</p>
+                      <p style={{ color: 'var(--text-muted)', fontSize: '0.73rem', margin: 0 }}>Payment</p>
                       <p style={{ fontWeight: 700, fontSize: '0.85rem', color: payBadge.color, margin: '2px 0 0' }}>
                         {payBadge.text}
                       </p>
                     </div>
                     {isPaid && paymentRef && (
                       <div>
-                        <p style={{ color: '#aaa', fontSize: '0.73rem', margin: 0 }}>Payment Ref</p>
-                        <p style={{ fontWeight: 700, fontSize: '0.78rem', color: '#555', margin: '2px 0 0' }}>
+                        <p style={{ color: 'var(--text-muted)', fontSize: '0.73rem', margin: 0 }}>Payment Ref</p>
+                        <p style={{ fontWeight: 700, fontSize: '0.78rem', color: 'var(--text-secondary)', margin: '2px 0 0', wordBreak: 'break-all' }}>
                           {paymentRef}
                         </p>
                       </div>

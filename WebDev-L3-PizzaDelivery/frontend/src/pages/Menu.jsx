@@ -53,7 +53,7 @@ export default function Menu() {
   ].filter(i => i.name.toLowerCase().includes(search.toLowerCase()))
 
   return (
-    <div style={{ background: '#FFF8F3', minHeight: '100vh', paddingBottom: '4rem' }}>
+    <div style={{ background: 'var(--bg-page)', minHeight: '100vh', paddingBottom: '4rem' }}>
       {/* Header */}
       <div style={{ background: 'linear-gradient(135deg,#1A0500,#3D0A00)', padding: 'clamp(2rem,5vw,4rem) 1.5rem 3rem', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
         <div style={{ position: 'absolute', inset: 0, backgroundImage: "url('https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1200&q=60')", backgroundSize: 'cover', backgroundPosition: 'center', opacity: 0.1 }} />
@@ -72,14 +72,14 @@ export default function Menu() {
         {/* Featured Pizzas */}
         <div style={{ marginBottom: '3rem' }}>
           <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
-            <h2 style={{ fontSize: '1.8rem', fontWeight: 900, color: '#1A0500' }}>Featured Pizzas 🌟</h2>
-            <p style={{ color: '#888', fontSize: '0.9rem' }}>Our most loved classics</p>
+            <h2 style={{ fontSize: '1.8rem', fontWeight: 900, color: 'var(--text-primary)' }}>Featured Pizzas 🌟</h2>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>Our most loved classics</p>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 24 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 250px), 1fr))', gap: 22 }}>
             {pizzas.map((p, i) => (
-              <div key={p._id || i} style={{ background: '#fff', borderRadius: 20, overflow: 'hidden', boxShadow: '0 2px 16px rgba(0,0,0,0.07)', transition: 'transform 0.3s, box-shadow 0.3s' }}
-                onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-6px)'; e.currentTarget.style.boxShadow = '0 12px 36px rgba(0,0,0,0.12)' }}
-                onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 2px 16px rgba(0,0,0,0.07)' }}>
+              <div key={p._id || i} style={{ background: 'var(--bg-surface)', borderRadius: 20, overflow: 'hidden', boxShadow: 'var(--shadow-sm)', border: '1px solid var(--border-subtle)', transition: 'transform 0.3s, box-shadow 0.3s' }}
+                onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-6px)'; e.currentTarget.style.boxShadow = 'var(--shadow-md)' }}
+                onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'var(--shadow-sm)' }}>
                 <Link to={`/pizza/${p._id || i + 1}`} style={{ display: 'block', position: 'relative', height: 190, overflow: 'hidden', textDecoration: 'none' }}>
                   <img src={p.img} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.5s' }}
                     onMouseEnter={e => e.target.style.transform = 'scale(1.08)'}
@@ -88,20 +88,20 @@ export default function Menu() {
                 </Link>
                 <div style={{ padding: '14px 16px 20px' }}>
                   <Link to={`/pizza/${p._id || i + 1}`} style={{ textDecoration: 'none' }}>
-                    <h3 style={{ fontWeight: 800, color: '#1A0500', marginBottom: 4, transition: 'color 0.2s' }}
+                    <h3 style={{ fontWeight: 800, color: 'var(--text-primary)', marginBottom: 4, transition: 'color 0.2s' }}
                       onMouseEnter={e => e.currentTarget.style.color = '#FF4D00'}
-                      onMouseLeave={e => e.currentTarget.style.color = '#1A0500'}
+                      onMouseLeave={e => e.currentTarget.style.color = 'var(--text-primary)'}
                     >
                       {p.name}
                     </h3>
                   </Link>
-                  <p style={{ color: '#aaa', fontSize: '0.8rem', marginBottom: 12 }}>{p.desc}</p>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>
+                  <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginBottom: 12 }}>{p.desc}</p>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6, flexWrap: 'wrap' }}>
                     <span style={{ fontSize: '1.2rem', fontWeight: 900, color: '#FF4D00' }}>৳{p.price}</span>
                     <div style={{ display: 'flex', gap: 6 }}>
-                      <Link to={`/pizza/${p._id || i + 1}`} style={{ border: '1.5px solid #EDE0D8', color: '#666', padding: '7px 11px', borderRadius: 20, fontSize: '0.78rem', fontWeight: 700, textDecoration: 'none', transition: 'all 0.2s' }}
+                      <Link to={`/pizza/${p._id || i + 1}`} style={{ border: '1.5px solid var(--border-color)', color: 'var(--text-secondary)', padding: '7px 11px', borderRadius: 20, fontSize: '0.78rem', fontWeight: 700, textDecoration: 'none', transition: 'all 0.2s' }}
                         onMouseEnter={e => { e.currentTarget.style.borderColor = '#FF4D00'; e.currentTarget.style.color = '#FF4D00' }}
-                        onMouseLeave={e => { e.currentTarget.style.borderColor = '#EDE0D8'; e.currentTarget.style.color = '#666' }}
+                        onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--border-color)'; e.currentTarget.style.color = 'var(--text-secondary)' }}
                       >
                         Details
                       </Link>
@@ -119,21 +119,21 @@ export default function Menu() {
         {/* Ingredients Section */}
         <div>
           <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
-            <h2 style={{ fontSize: '1.8rem', fontWeight: 900, color: '#1A0500' }}>All Ingredients 🥦</h2>
-            <p style={{ color: '#888', fontSize: '0.9rem' }}>Fresh ingredients available for your custom build</p>
+            <h2 style={{ fontSize: '1.8rem', fontWeight: 900, color: 'var(--text-primary)' }}>All Ingredients 🥦</h2>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>Fresh ingredients available for your custom build</p>
           </div>
 
           {/* Search */}
           <div style={{ position: 'relative', maxWidth: 400, margin: '0 auto 2rem' }}>
             <span style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)', fontSize: 16 }}>🔍</span>
             <input type="text" placeholder="Search ingredients..." value={search} onChange={e => setSearch(e.target.value)}
-              style={{ width: '100%', padding: '11px 16px 11px 42px', borderRadius: 12, border: '2px solid #EDE0D8', background: '#fff', fontSize: '0.92rem', outline: 'none', boxSizing: 'border-box', transition: 'border-color 0.2s' }}
-              onFocus={e => e.target.style.borderColor = '#FF4D00'} onBlur={e => e.target.style.borderColor = '#EDE0D8'} />
+              style={{ width: '100%', padding: '11px 16px 11px 42px', borderRadius: 12, border: '2px solid var(--border-color)', background: 'var(--bg-input)', color: 'var(--text-primary)', fontSize: '0.92rem', outline: 'none', boxSizing: 'border-box', transition: 'border-color 0.2s' }}
+              onFocus={e => e.target.style.borderColor = '#FF4D00'} onBlur={e => e.target.style.borderColor = 'var(--border-color)'} />
           </div>
 
           {loading ? (
             <div style={{ textAlign: 'center', padding: '3rem' }}>
-              <div style={{ width: 48, height: 48, border: '4px solid #EDE0D8', borderTopColor: '#FF4D00', borderRadius: '50%', margin: '0 auto 16px', animation: 'spin 0.8s linear infinite' }} />
+              <div style={{ width: 48, height: 48, border: '4px solid var(--border-color)', borderTopColor: '#FF4D00', borderRadius: '50%', margin: '0 auto 16px', animation: 'spin 0.8s linear infinite' }} />
             </div>
           ) : (
             ['base', 'sauce', 'cheese', 'vegetable'].map(cat => {
@@ -141,19 +141,19 @@ export default function Menu() {
               if (items.length === 0) return null
               return (
                 <div key={cat} style={{ marginBottom: '2rem' }}>
-                  <h3 style={{ fontWeight: 800, color: '#1A0500', fontSize: '1rem', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <h3 style={{ fontWeight: 800, color: 'var(--text-primary)', fontSize: '1rem', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: 8 }}>
                     <span>{cat === 'base' ? '🍞' : cat === 'sauce' ? '🍅' : cat === 'cheese' ? '🧀' : '🥦'}</span>
                     <span style={{ textTransform: 'capitalize' }}>{cat}s</span>
                     <span style={{ background: '#FF4D00', color: '#fff', fontSize: 11, fontWeight: 800, padding: '2px 8px', borderRadius: 12 }}>{items.length}</span>
                   </h3>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
                     {items.map(item => (
-                      <div key={item._id} style={{ background: '#fff', borderRadius: 12, padding: '12px 16px', boxShadow: '0 2px 10px rgba(0,0,0,0.06)', display: 'flex', alignItems: 'center', gap: 10, minWidth: 180 }}>
-                        <div style={{ flex: 1 }}>
-                          <p style={{ fontWeight: 700, color: '#1A0500', fontSize: '0.88rem', marginBottom: 2 }}>{item.name}</p>
+                      <div key={item._id} style={{ background: 'var(--bg-surface)', borderRadius: 12, padding: '12px 16px', boxShadow: 'var(--shadow-sm)', border: '1px solid var(--border-subtle)', display: 'flex', alignItems: 'center', gap: 10, flex: '1 1 180px', minWidth: 0 }}>
+                        <div style={{ flex: 1, minWidth: 0 }}>
+                          <p style={{ fontWeight: 700, color: 'var(--text-primary)', fontSize: '0.88rem', marginBottom: 2 }}>{item.name}</p>
                           <p style={{ color: '#FF4D00', fontWeight: 800, fontSize: '0.82rem' }}>+৳{item.price}</p>
                         </div>
-                        <span style={{ background: item.stock > 20 ? '#ECFDF5' : item.stock > 0 ? '#FFFBEB' : '#FEF2F2', color: item.stock > 20 ? '#10B981' : item.stock > 0 ? '#F59E0B' : '#EF4444', fontSize: '0.72rem', fontWeight: 700, padding: '3px 8px', borderRadius: 20 }}>
+                        <span style={{ background: item.stock > 20 ? 'var(--bg-success-soft)' : item.stock > 0 ? 'var(--bg-warning-soft)' : 'var(--bg-danger-soft)', color: item.stock > 20 ? 'var(--text-success)' : item.stock > 0 ? 'var(--text-warning)' : 'var(--text-danger)', fontSize: '0.72rem', fontWeight: 700, padding: '3px 8px', borderRadius: 20, flexShrink: 0 }}>
                           {item.stock > 20 ? 'In stock' : item.stock > 0 ? 'Low stock' : 'Out'}
                         </span>
                       </div>

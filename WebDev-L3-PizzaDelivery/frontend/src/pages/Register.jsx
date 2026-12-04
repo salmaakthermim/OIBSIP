@@ -66,11 +66,11 @@ export default function Register() {
   }
 
   if (success) return (
-    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#FFF8F3', padding: '2rem' }}>
-      <div style={{ textAlign: 'center', maxWidth: 480, background: '#fff', padding: '3rem 2rem', borderRadius: 24, boxShadow: '0 8px 40px rgba(0,0,0,0.08)' }}>
-        <div style={{ width: 80, height: 80, background: 'linear-gradient(135deg,#10B981,#059669)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 36, margin: '0 auto 20px' }}>✓</div>
-        <h2 style={{ fontWeight: 900, color: '#1A0500', fontSize: '1.8rem', marginBottom: 12 }}>Account Created! 🎉</h2>
-        <p style={{ color: '#888', lineHeight: 1.7, marginBottom: 24 }}>
+    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--bg-page)', padding: '2rem 1rem' }}>
+      <div style={{ textAlign: 'center', width: '100%', maxWidth: 480, background: 'var(--bg-surface)', padding: '3rem 2rem', borderRadius: 24, boxShadow: 'var(--shadow-md)', border: '1px solid var(--border-subtle)' }}>
+        <div style={{ width: 80, height: 80, background: 'linear-gradient(135deg,#10B981,#059669)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 36, margin: '0 auto 20px', color: '#fff' }}>✓</div>
+        <h2 style={{ fontWeight: 900, color: 'var(--text-primary)', fontSize: '1.8rem', marginBottom: 12 }}>Account Created! 🎉</h2>
+        <p style={{ color: 'var(--text-muted)', lineHeight: 1.7, marginBottom: 24 }}>
           We sent a verification link to <strong style={{ color: '#FF4D00' }}>{form.email}</strong>.<br />
           Please check your inbox and click the link to verify your account.
         </p>
@@ -103,19 +103,19 @@ export default function Register() {
       </div>
 
       {/* RIGHT */}
-      <div style={{ width: '100%', maxWidth: 500, background: '#FFF8F3', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem 1.5rem', overflowY: 'auto' }}>
+      <div className="auth-right" style={{ width: '100%', background: 'var(--bg-page)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem 1.25rem', overflowY: 'auto' }}>
         <div style={{ width: '100%', maxWidth: 420, animation: 'slideUp 0.6s ease', padding: '1rem 0' }}>
           <Link to="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 8, marginBottom: '1.6rem' }} className="mobile-logo">
             <div style={{ width: 34, height: 34, background: 'linear-gradient(135deg,#FF4D00,#FF8C42)', borderRadius: 9, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16 }}>🍕</div>
-            <span style={{ fontWeight: 900, fontSize: '1.1rem', color: '#1A0500' }}>Pizza<span style={{ color: '#FF4D00' }}>Hub</span></span>
+            <span style={{ fontWeight: 900, fontSize: '1.1rem', color: 'var(--text-primary)' }}>Pizza<span style={{ color: '#FF4D00' }}>Hub</span></span>
           </Link>
 
-          <h1 style={{ fontSize: 'clamp(1.6rem,3vw,2.1rem)', fontWeight: 900, color: '#1A0500', marginBottom: 6 }}>Create Account ✨</h1>
-          <p style={{ color: '#999', fontSize: '0.9rem', marginBottom: '1.6rem' }}>
+          <h1 style={{ fontSize: 'clamp(1.6rem,3vw,2.1rem)', fontWeight: 900, color: 'var(--text-primary)', marginBottom: 6 }}>Create Account ✨</h1>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '1.6rem' }}>
             Already have one? <Link to="/login" style={{ color: '#FF4D00', fontWeight: 700, textDecoration: 'none' }}>Sign in →</Link>
           </p>
 
-          {error && <div style={{ background: '#FFF0EE', border: '1.5px solid #FFCDC8', color: '#C0392B', padding: '10px 14px', borderRadius: 10, fontSize: '0.85rem', marginBottom: 16 }}>⚠️ {error}</div>}
+          {error && <div style={{ background: 'var(--bg-danger-soft)', border: '1.5px solid var(--border-danger)', color: 'var(--text-danger)', padding: '10px 14px', borderRadius: 10, fontSize: '0.85rem', marginBottom: 16 }}>⚠️ {error}</div>}
 
           {/* Google Sign-in Button */}
           <button
@@ -126,9 +126,9 @@ export default function Register() {
               width: '100%',
               padding: '12px 16px',
               borderRadius: 12,
-              border: '2px solid #EDE0D8',
-              background: '#fff',
-              color: '#1A0500',
+              border: '2px solid var(--border-color)',
+              background: 'var(--bg-surface)',
+              color: 'var(--text-primary)',
               fontWeight: 700,
               fontSize: '0.92rem',
               display: 'flex',
@@ -136,17 +136,17 @@ export default function Register() {
               justifyContent: 'center',
               gap: 12,
               cursor: googleLoading ? 'not-allowed' : 'pointer',
-              boxShadow: '0 2px 10px rgba(0,0,0,0.04)',
+              boxShadow: 'var(--shadow-sm)',
               transition: 'all 0.2s',
               marginBottom: 16,
             }}
             onMouseEnter={e => {
               e.currentTarget.style.borderColor = '#FF4D00'
-              e.currentTarget.style.background = '#FFF8F3'
+              e.currentTarget.style.background = 'var(--bg-surface-2)'
             }}
             onMouseLeave={e => {
-              e.currentTarget.style.borderColor = '#EDE0D8'
-              e.currentTarget.style.background = '#fff'
+              e.currentTarget.style.borderColor = 'var(--border-color)'
+              e.currentTarget.style.background = 'var(--bg-surface)'
             }}
           >
             <svg width="20" height="20" viewBox="0 0 48 48">
@@ -160,9 +160,9 @@ export default function Register() {
 
           {/* Divider */}
           <div style={{ display: 'flex', alignItems: 'center', margin: '14px 0 18px', gap: 12 }}>
-            <div style={{ flex: 1, height: 1, background: '#EDE0D8' }} />
-            <span style={{ color: '#aaa', fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase' }}>or register with email</span>
-            <div style={{ flex: 1, height: 1, background: '#EDE0D8' }} />
+            <div style={{ flex: 1, height: 1, background: 'var(--border-color)' }} />
+            <span style={{ color: 'var(--text-subtle)', fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase' }}>or register with email</span>
+            <div style={{ flex: 1, height: 1, background: 'var(--border-color)' }} />
           </div>
 
           <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
@@ -205,14 +205,14 @@ export default function Register() {
                     onChange={e => setForm({ ...form, avatar: e.target.value })}
                     style={{ ...inputStyle, padding: '10px 14px', fontSize: '0.86rem' }}
                     onFocus={e => e.target.style.borderColor = '#FF4D00'}
-                    onBlur={e => e.target.style.borderColor = '#EDE0D8'}
+                    onBlur={e => e.target.style.borderColor = 'var(--border-color)'}
                   />
                 </div>
               </div>
 
               {/* Preset Avatars Bar */}
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, overflowX: 'auto', paddingBottom: 4 }}>
-                <span style={{ fontSize: '0.75rem', color: '#888', fontWeight: 600 }}>Presets:</span>
+                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600 }}>Presets:</span>
                 {PRESET_AVATARS.map((p, idx) => (
                   <button
                     key={idx}
@@ -222,14 +222,15 @@ export default function Register() {
                       width: 32,
                       height: 32,
                       borderRadius: '50%',
-                      border: form.avatar === p.url ? '2px solid #FF4D00' : '1.5px solid #EDE0D8',
+                      border: form.avatar === p.url ? '2px solid #FF4D00' : '1.5px solid var(--border-color)',
                       padding: 1,
-                      background: '#fff',
+                      background: 'var(--bg-surface)',
                       cursor: 'pointer',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                       overflow: 'hidden',
+                      flexShrink: 0,
                       transform: form.avatar === p.url ? 'scale(1.15)' : 'scale(1)',
                       transition: 'all 0.2s',
                     }}
@@ -245,7 +246,7 @@ export default function Register() {
                     style={{
                       background: 'none',
                       border: 'none',
-                      color: '#999',
+                      color: 'var(--text-muted)',
                       fontSize: '0.75rem',
                       cursor: 'pointer',
                       textDecoration: 'underline',
@@ -260,22 +261,22 @@ export default function Register() {
 
             <div>
               <label style={labelStyle}>Full Name</label>
-              <input type="text" placeholder="Your name" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} required style={inputStyle} onFocus={e => e.target.style.borderColor = '#FF4D00'} onBlur={e => e.target.style.borderColor = '#EDE0D8'} />
+              <input type="text" placeholder="Your name" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} required style={inputStyle} onFocus={e => e.target.style.borderColor = '#FF4D00'} onBlur={e => e.target.style.borderColor = 'var(--border-color)'} />
             </div>
             <div>
               <label style={labelStyle}>Email Address</label>
-              <input type="email" placeholder="you@example.com" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} required style={inputStyle} onFocus={e => e.target.style.borderColor = '#FF4D00'} onBlur={e => e.target.style.borderColor = '#EDE0D8'} />
+              <input type="email" placeholder="you@example.com" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} required style={inputStyle} onFocus={e => e.target.style.borderColor = '#FF4D00'} onBlur={e => e.target.style.borderColor = 'var(--border-color)'} />
             </div>
             <div>
               <label style={labelStyle}>Password</label>
               <div style={{ position: 'relative' }}>
-                <input type={showPass ? 'text' : 'password'} placeholder="Min. 6 characters" value={form.password} onChange={e => setForm({ ...form, password: e.target.value })} required style={{ ...inputStyle, paddingRight: 46 }} onFocus={e => e.target.style.borderColor = '#FF4D00'} onBlur={e => e.target.style.borderColor = '#EDE0D8'} />
-                <button type="button" onClick={() => setShowPass(!showPass)} style={{ position: 'absolute', right: 14, top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', fontSize: 16, color: '#bbb', cursor: 'pointer' }}>{showPass ? '🙈' : '👁️'}</button>
+                <input type={showPass ? 'text' : 'password'} placeholder="Min. 6 characters" value={form.password} onChange={e => setForm({ ...form, password: e.target.value })} required style={{ ...inputStyle, paddingRight: 46 }} onFocus={e => e.target.style.borderColor = '#FF4D00'} onBlur={e => e.target.style.borderColor = 'var(--border-color)'} />
+                <button type="button" onClick={() => setShowPass(!showPass)} style={{ position: 'absolute', right: 14, top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', fontSize: 16, color: 'var(--text-subtle)', cursor: 'pointer' }}>{showPass ? '🙈' : '👁️'}</button>
               </div>
               {form.password && (
                 <div style={{ marginTop: 8 }}>
                   <div style={{ display: 'flex', gap: 4, marginBottom: 4 }}>
-                    {[1,2,3,4].map(i => <div key={i} style={{ flex: 1, height: 3, borderRadius: 2, background: i <= strength.level ? strength.color : '#EDE0D8', transition: 'background 0.3s' }} />)}
+                    {[1,2,3,4].map(i => <div key={i} style={{ flex: 1, height: 3, borderRadius: 2, background: i <= strength.level ? strength.color : 'var(--border-color)', transition: 'background 0.3s' }} />)}
                   </div>
                   <span style={{ fontSize: '0.74rem', color: strength.color, fontWeight: 600 }}>{strength.label}</span>
                 </div>
@@ -283,8 +284,8 @@ export default function Register() {
             </div>
             <div>
               <label style={labelStyle}>Confirm Password</label>
-              <input type="password" placeholder="Repeat password" value={form.confirm} onChange={e => setForm({ ...form, confirm: e.target.value })} required style={{ ...inputStyle, borderColor: form.confirm && form.confirm !== form.password ? '#FF4D00' : '#EDE0D8' }} onFocus={e => e.target.style.borderColor = '#FF4D00'} onBlur={e => e.target.style.borderColor = (form.confirm && form.confirm !== form.password) ? '#FF4D00' : '#EDE0D8'} />
-              {form.confirm && form.confirm !== form.password && <p style={{ color: '#C0392B', fontSize: '0.76rem', marginTop: 5 }}>⚠️ Passwords don't match</p>}
+              <input type="password" placeholder="Repeat password" value={form.confirm} onChange={e => setForm({ ...form, confirm: e.target.value })} required style={{ ...inputStyle, borderColor: form.confirm && form.confirm !== form.password ? '#FF4D00' : 'var(--border-color)' }} onFocus={e => e.target.style.borderColor = '#FF4D00'} onBlur={e => e.target.style.borderColor = (form.confirm && form.confirm !== form.password) ? '#FF4D00' : 'var(--border-color)'} />
+              {form.confirm && form.confirm !== form.password && <p style={{ color: 'var(--text-danger)', fontSize: '0.76rem', marginTop: 5 }}>⚠️ Passwords don't match</p>}
             </div>
 
             <button type="submit" disabled={loading} style={{ ...btnStyle, background: loading ? '#ccc' : 'linear-gradient(135deg,#FF4D00,#FF8C42)', cursor: loading ? 'not-allowed' : 'pointer', boxShadow: loading ? 'none' : '0 6px 24px rgba(255,77,0,0.35)', marginTop: 4 }}>
@@ -296,8 +297,13 @@ export default function Register() {
 
       <style>{`
         .auth-left { display: none; }
+        .auth-right { max-width: 100%; }
         .mobile-logo { display: flex; }
-        @media (min-width: 900px) { .auth-left { display: block !important; } .mobile-logo { display: none !important; } }
+        @media (min-width: 900px) {
+          .auth-left { display: block !important; }
+          .auth-right { max-width: 500px !important; }
+          .mobile-logo { display: none !important; }
+        }
         @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes spin { to { transform: rotate(360deg); } }
       `}</style>
@@ -305,8 +311,8 @@ export default function Register() {
   )
 }
 
-const labelStyle = { display: 'block', fontWeight: 700, color: '#555', fontSize: '0.83rem', marginBottom: 7 }
-const inputStyle = { width: '100%', padding: '13px 16px', borderRadius: 12, fontSize: '0.93rem', border: '2px solid #EDE0D8', background: '#fff', outline: 'none', boxSizing: 'border-box', transition: 'border-color 0.2s', color: '#1A0500' }
+const labelStyle = { display: 'block', fontWeight: 700, color: 'var(--text-secondary)', fontSize: '0.83rem', marginBottom: 7 }
+const inputStyle = { width: '100%', padding: '13px 16px', borderRadius: 12, fontSize: '0.93rem', border: '2px solid var(--border-color)', background: 'var(--bg-input)', outline: 'none', boxSizing: 'border-box', transition: 'border-color 0.2s', color: 'var(--text-primary)' }
 const btnStyle = { width: '100%', padding: '14px', borderRadius: 12, border: 'none', color: '#fff', fontSize: '0.97rem', fontWeight: 800, transition: 'transform 0.2s, box-shadow 0.2s' }
 
 function Spinner() { return <span style={{ width: 16, height: 16, border: '2px solid rgba(255,255,255,0.4)', borderTopColor: '#fff', borderRadius: '50%', display: 'inline-block', animation: 'spin 0.7s linear infinite' }} /> }

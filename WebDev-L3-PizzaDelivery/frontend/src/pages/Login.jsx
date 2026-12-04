@@ -78,20 +78,20 @@ export default function Login() {
       </div>
 
       {/* RIGHT — form */}
-      <div style={{ width: '100%', maxWidth: 480, background: '#FFF8F3', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem 1.5rem', overflowY: 'auto' }}>
+      <div className="auth-right" style={{ width: '100%', background: 'var(--bg-page)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem 1.25rem', overflowY: 'auto' }}>
         <div style={{ width: '100%', maxWidth: 400, animation: 'slideUp 0.6s ease' }}>
           <Link to="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 8, marginBottom: '2rem' }} className="mobile-logo">
             <div style={{ width: 34, height: 34, background: 'linear-gradient(135deg,#FF4D00,#FF8C42)', borderRadius: 9, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16 }}>🍕</div>
-            <span style={{ fontWeight: 900, fontSize: '1.1rem', color: '#1A0500' }}>Pizza<span style={{ color: '#FF4D00' }}>Hub</span></span>
+            <span style={{ fontWeight: 900, fontSize: '1.1rem', color: 'var(--text-primary)' }}>Pizza<span style={{ color: '#FF4D00' }}>Hub</span></span>
           </Link>
 
-          <h1 style={{ fontSize: 'clamp(1.6rem,3vw,2.1rem)', fontWeight: 900, color: '#1A0500', marginBottom: 6 }}>Welcome back! 👋</h1>
-          <p style={{ color: '#999', fontSize: '0.9rem', marginBottom: '1.8rem' }}>
+          <h1 style={{ fontSize: 'clamp(1.6rem,3vw,2.1rem)', fontWeight: 900, color: 'var(--text-primary)', marginBottom: 6 }}>Welcome back! 👋</h1>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '1.8rem' }}>
             New here? <Link to="/register" style={{ color: '#FF4D00', fontWeight: 700, textDecoration: 'none' }}>Create account →</Link>
           </p>
 
           {error && (
-            <div style={{ background: '#FFF0EE', border: '1.5px solid #FFCDC8', color: '#C0392B', padding: '10px 14px', borderRadius: 10, fontSize: '0.85rem', marginBottom: 18 }}>
+            <div style={{ background: 'var(--bg-danger-soft)', border: '1.5px solid var(--border-danger)', color: 'var(--text-danger)', padding: '10px 14px', borderRadius: 10, fontSize: '0.85rem', marginBottom: 18 }}>
               ⚠️ {error}
               {notVerified && (
                 <div style={{ marginTop: 8 }}>
@@ -112,9 +112,9 @@ export default function Login() {
               width: '100%',
               padding: '12px 16px',
               borderRadius: 12,
-              border: '2px solid #EDE0D8',
-              background: '#fff',
-              color: '#1A0500',
+              border: '2px solid var(--border-color)',
+              background: 'var(--bg-surface)',
+              color: 'var(--text-primary)',
               fontWeight: 700,
               fontSize: '0.92rem',
               display: 'flex',
@@ -122,17 +122,17 @@ export default function Login() {
               justifyContent: 'center',
               gap: 12,
               cursor: googleLoading ? 'not-allowed' : 'pointer',
-              boxShadow: '0 2px 10px rgba(0,0,0,0.04)',
+              boxShadow: 'var(--shadow-sm)',
               transition: 'all 0.2s',
               marginBottom: 16,
             }}
             onMouseEnter={e => {
               e.currentTarget.style.borderColor = '#FF4D00'
-              e.currentTarget.style.background = '#FFF8F3'
+              e.currentTarget.style.background = 'var(--bg-surface-2)'
             }}
             onMouseLeave={e => {
-              e.currentTarget.style.borderColor = '#EDE0D8'
-              e.currentTarget.style.background = '#fff'
+              e.currentTarget.style.borderColor = 'var(--border-color)'
+              e.currentTarget.style.background = 'var(--bg-surface)'
             }}
           >
             <svg width="20" height="20" viewBox="0 0 48 48">
@@ -146,9 +146,9 @@ export default function Login() {
 
           {/* Divider */}
           <div style={{ display: 'flex', alignItems: 'center', margin: '14px 0 18px', gap: 12 }}>
-            <div style={{ flex: 1, height: 1, background: '#EDE0D8' }} />
-            <span style={{ color: '#aaa', fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase' }}>or sign in with email</span>
-            <div style={{ flex: 1, height: 1, background: '#EDE0D8' }} />
+            <div style={{ flex: 1, height: 1, background: 'var(--border-color)' }} />
+            <span style={{ color: 'var(--text-subtle)', fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase' }}>or sign in with email</span>
+            <div style={{ flex: 1, height: 1, background: 'var(--border-color)' }} />
           </div>
 
           <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -158,7 +158,7 @@ export default function Login() {
                 onChange={e => setForm({ ...form, email: e.target.value })} required
                 style={inputStyle}
                 onFocus={e => e.target.style.borderColor = '#FF4D00'}
-                onBlur={e => e.target.style.borderColor = '#EDE0D8'} />
+                onBlur={e => e.target.style.borderColor = 'var(--border-color)'} />
             </div>
 
             <div>
@@ -171,8 +171,8 @@ export default function Login() {
                   onChange={e => setForm({ ...form, password: e.target.value })} required
                   style={{ ...inputStyle, paddingRight: 46 }}
                   onFocus={e => e.target.style.borderColor = '#FF4D00'}
-                  onBlur={e => e.target.style.borderColor = '#EDE0D8'} />
-                <button type="button" onClick={() => setShowPass(!showPass)} style={{ position: 'absolute', right: 14, top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', fontSize: 16, color: '#bbb', cursor: 'pointer' }}>
+                  onBlur={e => e.target.style.borderColor = 'var(--border-color)'} />
+                <button type="button" onClick={() => setShowPass(!showPass)} style={{ position: 'absolute', right: 14, top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', fontSize: 16, color: 'var(--text-subtle)', cursor: 'pointer' }}>
                   {showPass ? '🙈' : '👁️'}
                 </button>
               </div>
@@ -183,8 +183,8 @@ export default function Login() {
             </button>
           </form>
 
-          <div style={{ marginTop: 24, paddingTop: 16, borderTop: '1px solid #EDE0D8', textAlign: 'center' }}>
-            <p style={{ color: '#888', fontSize: '0.82rem', margin: 0 }}>
+          <div style={{ marginTop: 24, paddingTop: 16, borderTop: '1px solid var(--border-color)', textAlign: 'center' }}>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.82rem', margin: 0 }}>
               Administrator?{' '}
               <Link to="/admin/login" style={{ color: '#FF4D00', fontWeight: 800, textDecoration: 'none' }}>
                 Go to Admin Portal 🛡️
@@ -196,8 +196,13 @@ export default function Login() {
 
       <style>{`
         .auth-left { display: none; }
+        .auth-right { max-width: 100%; }
         .mobile-logo { display: flex; }
-        @media (min-width: 900px) { .auth-left { display: block !important; } .mobile-logo { display: none !important; } }
+        @media (min-width: 900px) {
+          .auth-left { display: block !important; }
+          .auth-right { max-width: 480px !important; }
+          .mobile-logo { display: none !important; }
+        }
         @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes spin { to { transform: rotate(360deg); } }
       `}</style>
@@ -205,8 +210,8 @@ export default function Login() {
   )
 }
 
-const labelStyle = { display: 'block', fontWeight: 700, color: '#555', fontSize: '0.83rem', marginBottom: 7 }
-const inputStyle = { width: '100%', padding: '13px 16px', borderRadius: 12, fontSize: '0.93rem', border: '2px solid #EDE0D8', background: '#fff', outline: 'none', boxSizing: 'border-box', transition: 'border-color 0.2s', color: '#1A0500' }
+const labelStyle = { display: 'block', fontWeight: 700, color: 'var(--text-secondary)', fontSize: '0.83rem', marginBottom: 7 }
+const inputStyle = { width: '100%', padding: '13px 16px', borderRadius: 12, fontSize: '0.93rem', border: '2px solid var(--border-color)', background: 'var(--bg-input)', outline: 'none', boxSizing: 'border-box', transition: 'border-color 0.2s', color: 'var(--text-primary)' }
 const btnStyle = { width: '100%', padding: '14px', borderRadius: 12, border: 'none', color: '#fff', fontSize: '0.97rem', fontWeight: 800, transition: 'transform 0.2s, box-shadow 0.2s' }
 
 function Spinner() {

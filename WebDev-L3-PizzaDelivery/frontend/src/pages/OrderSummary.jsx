@@ -23,9 +23,9 @@ export default function OrderSummary() {
 
   if (!state?.selection) {
     return (
-      <div style={{ minHeight: '80vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16 }}>
+      <div style={{ minHeight: '80vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16, padding: '2rem' }}>
         <p style={{ fontSize: '3rem' }}>🍕</p>
-        <p style={{ color: '#888' }}>
+        <p style={{ color: 'var(--text-muted)' }}>
           No pizza selected. <Link to="/build" style={{ color: '#FF4D00', fontWeight: 700 }}>Build one →</Link>
         </p>
       </div>
@@ -123,8 +123,8 @@ export default function OrderSummary() {
   // Confirmed view ONLY after backend HMAC verification succeeds
   if (paymentState === 'succeeded' && verifiedOrder) {
     return (
-      <div style={{ background: '#FFF8F3', minHeight: '100vh', padding: '2.5rem 1rem 4rem' }}>
-        <div style={{ maxWidth: 640, margin: '0 auto', background: '#fff', borderRadius: 24, boxShadow: '0 8px 36px rgba(0,0,0,0.08)', overflow: 'hidden', border: '1.5px solid #D1FAE5' }}>
+      <div style={{ background: 'var(--bg-page)', minHeight: '100vh', padding: '2.5rem 1rem 4rem' }}>
+        <div style={{ maxWidth: 640, margin: '0 auto', background: 'var(--bg-surface)', borderRadius: 24, boxShadow: 'var(--shadow-lg)', overflow: 'hidden', border: '1.5px solid var(--border-success)' }}>
           <div style={{ background: 'linear-gradient(135deg,#059669,#10B981)', padding: '2.2rem 1.5rem', textAlign: 'center', color: '#fff' }}>
             <div style={{ width: 68, height: 68, borderRadius: '50%', background: 'rgba(255,255,255,0.2)', margin: '0 auto 14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 32, fontWeight: 900 }}>✓</div>
             <h1 style={{ fontSize: '1.8rem', fontWeight: 900, margin: '0 0 6px' }}>Order Confirmed! 🍕</h1>
@@ -134,7 +134,7 @@ export default function OrderSummary() {
           </div>
 
           <div style={{ padding: '24px' }}>
-            <div style={{ background: '#FFF8F3', borderRadius: 16, padding: '16px 20px', marginBottom: 20, border: '1px solid #EDE0D8' }}>
+            <div style={{ background: 'var(--bg-surface-2)', borderRadius: 16, padding: '16px 20px', marginBottom: 20, border: '1px solid var(--border-color)' }}>
               {[
                 ['Order ID', `#${verifiedOrder._id.slice(-8).toUpperCase()}`],
                 ['Order Status', verifiedOrder.orderStatus],
@@ -144,9 +144,9 @@ export default function OrderSummary() {
                 ['Razorpay Order ID', verifiedOrder.razorpayOrderId || '—'],
                 ['Amount Paid', `৳${verifiedOrder.totalAmount}`],
               ].map(([k, v]) => (
-                <div key={k} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 0', borderBottom: '1px solid #F5EDE8', fontSize: '0.88rem', gap: 12 }}>
-                  <span style={{ color: '#777', fontWeight: 600 }}>{k}</span>
-                  <span style={{ color: k === 'Payment Status' ? '#059669' : '#1A0500', fontWeight: 800, wordBreak: 'break-all', textAlign: 'right' }}>{v}</span>
+                <div key={k} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 0', borderBottom: '1px solid var(--border-subtle)', fontSize: '0.88rem', gap: 12 }}>
+                  <span style={{ color: 'var(--text-muted)', fontWeight: 600 }}>{k}</span>
+                  <span style={{ color: k === 'Payment Status' ? 'var(--text-success)' : 'var(--text-primary)', fontWeight: 800, wordBreak: 'break-all', textAlign: 'right' }}>{v}</span>
                 </div>
               ))}
             </div>
@@ -160,7 +160,7 @@ export default function OrderSummary() {
               </button>
               <Link
                 to="/build"
-                style={{ flex: 1, minWidth: 140, textAlign: 'center', padding: '14px 16px', borderRadius: 12, border: '2px solid #EDE0D8', color: '#555', fontWeight: 700, fontSize: '0.92rem', textDecoration: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                style={{ flex: 1, minWidth: 140, textAlign: 'center', padding: '14px 16px', borderRadius: 12, border: '2px solid var(--border-color)', color: 'var(--text-secondary)', fontWeight: 700, fontSize: '0.92rem', textDecoration: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
               >
                 Order Another
               </Link>
@@ -172,7 +172,7 @@ export default function OrderSummary() {
   }
 
   return (
-    <div style={{ background: '#FFF8F3', minHeight: '100vh', paddingBottom: '4rem' }}>
+    <div style={{ background: 'var(--bg-page)', minHeight: '100vh', paddingBottom: '4rem' }}>
       <div style={{ background: 'linear-gradient(135deg,#1A0500,#3D0A00)', padding: 'clamp(1.5rem,4vw,3rem) 1.5rem', textAlign: 'center' }}>
         <h1 style={{ fontSize: 'clamp(1.8rem,4vw,2.8rem)', fontWeight: 900, color: '#fff' }}>Order Summary 📋</h1>
         <p style={{ color: 'rgba(255,255,255,0.5)', marginTop: 6 }}>Review your pizza &amp; complete Razorpay Test Payment</p>
@@ -181,8 +181,8 @@ export default function OrderSummary() {
       <div style={{ maxWidth: 700, margin: '0 auto', padding: '2rem 1rem' }}>
         {/* Payment Verification In-Progress Banner */}
         {paymentState === 'verifying' && (
-          <div style={{ background: '#EFF6FF', border: '1.5px solid #BFDBFE', color: '#1D4ED8', padding: '16px 20px', borderRadius: 16, marginBottom: 20, display: 'flex', alignItems: 'center', gap: 12, fontWeight: 700 }}>
-            <div style={{ width: 22, height: 22, border: '3px solid #BFDBFE', borderTopColor: '#2563EB', borderRadius: '50%', animation: 'spin 0.8s linear infinite', flexShrink: 0 }} />
+          <div style={{ background: 'var(--bg-info-soft)', border: '1.5px solid var(--border-info)', color: 'var(--text-info)', padding: '16px 20px', borderRadius: 16, marginBottom: 20, display: 'flex', alignItems: 'center', gap: 12, fontWeight: 700 }}>
+            <div style={{ width: 22, height: 22, border: '3px solid var(--border-info)', borderTopColor: '#2563EB', borderRadius: '50%', animation: 'spin 0.8s linear infinite', flexShrink: 0 }} />
             <span>Verifying payment signature with server... Please do not refresh.</span>
           </div>
         )}
@@ -190,9 +190,9 @@ export default function OrderSummary() {
         {/* Payment Failed / Cancelled Banner with Retry notice */}
         {(paymentState === 'failed' || paymentState === 'cancelled') && (
           <div style={{
-            background: paymentState === 'failed' ? '#FEF2F2' : '#FFFBEB',
-            border: `1.5px solid ${paymentState === 'failed' ? '#FECACA' : '#FDE68A'}`,
-            color: paymentState === 'failed' ? '#B91C1C' : '#B45309',
+            background: paymentState === 'failed' ? 'var(--bg-danger-soft)' : 'var(--bg-warning-soft)',
+            border: `1.5px solid ${paymentState === 'failed' ? 'var(--border-danger)' : 'var(--border-warning)'}`,
+            color: paymentState === 'failed' ? 'var(--text-danger)' : 'var(--text-warning)',
             padding: '16px 20px',
             borderRadius: 16,
             marginBottom: 20,
@@ -207,7 +207,7 @@ export default function OrderSummary() {
         )}
 
         {/* Pizza Details */}
-        <div style={{ background: '#fff', borderRadius: 20, overflow: 'hidden', boxShadow: '0 4px 24px rgba(0,0,0,0.07)', marginBottom: 20 }}>
+        <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)', borderRadius: 20, overflow: 'hidden', boxShadow: 'var(--shadow-md)', marginBottom: 20 }}>
           <div style={{ background: 'linear-gradient(135deg,#FF4D00,#FF8C42)', padding: '16px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
             <div>
               <h3 style={{ color: '#fff', fontWeight: 900, margin: 0, fontSize: '1.1rem' }}>
@@ -227,10 +227,10 @@ export default function OrderSummary() {
           </div>
           <div style={{ padding: '20px 24px' }}>
             {rows.map(({ label, item }, i) => item && (
-              <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', borderBottom: i < rows.length - 1 ? '1px solid #F5EDE8' : 'none' }}>
+              <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', borderBottom: i < rows.length - 1 ? '1px solid var(--border-subtle)' : 'none', gap: 12 }}>
                 <div>
-                  <span style={{ color: '#888', fontSize: '0.8rem', fontWeight: 600 }}>{label}</span>
-                  <p style={{ color: '#1A0500', fontWeight: 700, margin: '2px 0 0', fontSize: '0.95rem' }}>{item.name}</p>
+                  <span style={{ color: 'var(--text-muted)', fontSize: '0.8rem', fontWeight: 600 }}>{label}</span>
+                  <p style={{ color: 'var(--text-primary)', fontWeight: 700, margin: '2px 0 0', fontSize: '0.95rem' }}>{item.name}</p>
                 </div>
                 <span style={{ color: '#FF4D00', fontWeight: 800 }}>+৳{item.price}</span>
               </div>
@@ -239,18 +239,18 @@ export default function OrderSummary() {
         </div>
 
         {/* Quantity */}
-        <div style={{ background: '#fff', borderRadius: 20, padding: '20px 24px', boxShadow: '0 4px 24px rgba(0,0,0,0.07)', marginBottom: 20 }}>
-          <p style={{ fontWeight: 800, color: '#1A0500', marginBottom: 14, fontSize: '1rem' }}>Quantity</p>
+        <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)', borderRadius: 20, padding: '20px 24px', boxShadow: 'var(--shadow-md)', marginBottom: 20 }}>
+          <p style={{ fontWeight: 800, color: 'var(--text-primary)', marginBottom: 14, fontSize: '1rem' }}>Quantity</p>
           <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-            <button disabled={isBusy} onClick={() => setQuantity(q => Math.max(1, q - 1))} style={{ width: 40, height: 40, borderRadius: 10, border: '2px solid #EDE0D8', background: '#fff', fontSize: '1.2rem', fontWeight: 800, cursor: isBusy ? 'not-allowed' : 'pointer', color: '#FF4D00' }}>−</button>
-            <span style={{ fontWeight: 900, fontSize: '1.4rem', color: '#1A0500', minWidth: 32, textAlign: 'center' }}>{quantity}</span>
-            <button disabled={isBusy} onClick={() => setQuantity(q => q + 1)} style={{ width: 40, height: 40, borderRadius: 10, border: '2px solid #EDE0D8', background: '#fff', fontSize: '1.2rem', fontWeight: 800, cursor: isBusy ? 'not-allowed' : 'pointer', color: '#FF4D00' }}>+</button>
+            <button disabled={isBusy} onClick={() => setQuantity(q => Math.max(1, q - 1))} style={{ width: 40, height: 40, borderRadius: 10, border: '2px solid var(--border-color)', background: 'var(--bg-surface-2)', fontSize: '1.2rem', fontWeight: 800, cursor: isBusy ? 'not-allowed' : 'pointer', color: '#FF4D00' }}>−</button>
+            <span style={{ fontWeight: 900, fontSize: '1.4rem', color: 'var(--text-primary)', minWidth: 32, textAlign: 'center' }}>{quantity}</span>
+            <button disabled={isBusy} onClick={() => setQuantity(q => q + 1)} style={{ width: 40, height: 40, borderRadius: 10, border: '2px solid var(--border-color)', background: 'var(--bg-surface-2)', fontSize: '1.2rem', fontWeight: 800, cursor: isBusy ? 'not-allowed' : 'pointer', color: '#FF4D00' }}>+</button>
           </div>
         </div>
 
         {/* Delivery Details */}
-        <div style={{ background: '#fff', borderRadius: 20, padding: '20px 24px', boxShadow: '0 4px 24px rgba(0,0,0,0.07)', marginBottom: 20 }}>
-          <p style={{ fontWeight: 800, color: '#1A0500', marginBottom: 14, fontSize: '1rem' }}>📍 Delivery Details (Optional)</p>
+        <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)', borderRadius: 20, padding: '20px 24px', boxShadow: 'var(--shadow-md)', marginBottom: 20 }}>
+          <p style={{ fontWeight: 800, color: 'var(--text-primary)', marginBottom: 14, fontSize: '1rem' }}>📍 Delivery Details (Optional)</p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             <input
               type="text"
@@ -258,7 +258,7 @@ export default function OrderSummary() {
               value={address}
               disabled={isBusy}
               onChange={e => setAddress(e.target.value)}
-              style={{ width: '100%', padding: '11px 14px', borderRadius: 10, border: '1.5px solid #EDE0D8', fontSize: '0.9rem', outline: 'none', boxSizing: 'border-box' }}
+              style={{ width: '100%', padding: '11px 14px', borderRadius: 10, border: '1.5px solid var(--border-color)', background: 'var(--bg-input)', color: 'var(--text-primary)', fontSize: '0.9rem', outline: 'none', boxSizing: 'border-box' }}
             />
             <input
               type="tel"
@@ -266,25 +266,25 @@ export default function OrderSummary() {
               value={phone}
               disabled={isBusy}
               onChange={e => setPhone(e.target.value)}
-              style={{ width: '100%', padding: '11px 14px', borderRadius: 10, border: '1.5px solid #EDE0D8', fontSize: '0.9rem', outline: 'none', boxSizing: 'border-box' }}
+              style={{ width: '100%', padding: '11px 14px', borderRadius: 10, border: '1.5px solid var(--border-color)', background: 'var(--bg-input)', color: 'var(--text-primary)', fontSize: '0.9rem', outline: 'none', boxSizing: 'border-box' }}
             />
           </div>
         </div>
 
         {/* Price Summary */}
-        <div style={{ background: '#fff', borderRadius: 20, padding: '20px 24px', boxShadow: '0 4px 24px rgba(0,0,0,0.07)', marginBottom: 24 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 10, color: '#888', fontSize: '0.9rem' }}>
+        <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)', borderRadius: 20, padding: '20px 24px', boxShadow: 'var(--shadow-md)', marginBottom: 24 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 10, color: 'var(--text-muted)', fontSize: '0.9rem' }}>
             <span>Pizza subtotal (৳{totalPrice} × {quantity})</span>
             <span>৳{subtotal}</span>
           </div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 10, color: '#888', fontSize: '0.9rem' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 10, color: 'var(--text-muted)', fontSize: '0.9rem' }}>
             <span>Delivery charge</span>
             <span style={{ color: '#10B981', fontWeight: 700 }}>
               {DELIVERY_FEE === 0 ? '৳0 (FREE)' : `৳${DELIVERY_FEE}`}
             </span>
           </div>
-          <div style={{ height: 1, background: '#EDE0D8', margin: '12px 0' }} />
-          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '1.2rem', fontWeight: 900, color: '#1A0500' }}>
+          <div style={{ height: 1, background: 'var(--border-color)', margin: '12px 0' }} />
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '1.2rem', fontWeight: 900, color: 'var(--text-primary)' }}>
             <span>Final Payable Amount</span>
             <span style={{ color: '#FF4D00' }}>৳{finalTotal}</span>
           </div>
@@ -295,7 +295,7 @@ export default function OrderSummary() {
           <button
             disabled={isBusy}
             onClick={() => navigate(-1)}
-            style={{ flex: 1, textAlign: 'center', padding: '14px', borderRadius: 12, border: '2px solid #EDE0D8', background: '#fff', color: '#888', fontWeight: 700, fontSize: '0.95rem', cursor: isBusy ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+            style={{ flex: '1 1 140px', textAlign: 'center', padding: '14px', borderRadius: 12, border: '2px solid var(--border-color)', background: 'var(--bg-surface)', color: 'var(--text-secondary)', fontWeight: 700, fontSize: '0.95rem', cursor: isBusy ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
           >
             ← Back / Modify
           </button>
@@ -303,7 +303,7 @@ export default function OrderSummary() {
             onClick={startPayment}
             disabled={isBusy}
             style={{
-              flex: 2,
+              flex: '2 1 200px',
               padding: '14px',
               borderRadius: 12,
               border: 'none',
@@ -327,7 +327,7 @@ export default function OrderSummary() {
           </button>
         </div>
 
-        <p style={{ textAlign: 'center', color: '#999', fontSize: '0.78rem', marginTop: 16 }}>
+        <p style={{ textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.78rem', marginTop: 16 }}>
           🔒 Razorpay Checkout Test Mode • Server-side amount &amp; HMAC SHA256 verification
         </p>
       </div>

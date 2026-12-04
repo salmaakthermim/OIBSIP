@@ -1,5 +1,78 @@
 @import "tailwindcss";
 
+:root,
+[data-theme="light"] {
+  --bg-page: #FFF8F3;
+  --bg-surface: #FFFFFF;
+  --bg-surface-2: #FFF8F4;
+  --bg-surface-3: #FFF0E6;
+  --bg-input: #FFFFFF;
+  --bg-admin: #F8F4F1;
+  --bg-section-alt: linear-gradient(135deg, #FFF0E6 0%, #FFE4D6 100%);
+  --bg-danger-soft: #FFF0EE;
+  --bg-success-soft: #ECFDF5;
+  --bg-warning-soft: #FFFBEB;
+  --bg-info-soft: #EFF6FF;
+  --bg-neutral-soft: #F3F4F6;
+
+  --text-primary: #1A0500;
+  --text-secondary: #4B3A33;
+  --text-muted: #7C6B63;
+  --text-subtle: #9E8C83;
+  --text-danger: #B91C1C;
+  --text-success: #059669;
+  --text-warning: #B45309;
+  --text-info: #1D4ED8;
+
+  --border-color: #EDE0D8;
+  --border-subtle: #F5EDE8;
+  --border-danger: #FECACA;
+  --border-success: #A7F3D0;
+  --border-warning: #FDE68A;
+  --border-info: #BFDBFE;
+
+  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 6px 26px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 14px 44px rgba(0, 0, 0, 0.1);
+  --scrollbar-track: #FFF0E6;
+}
+
+[data-theme="dark"] {
+  --bg-page: #0D0705;
+  --bg-surface: #18100D;
+  --bg-surface-2: #211612;
+  --bg-surface-3: #2C1D17;
+  --bg-input: #130C09;
+  --bg-admin: #0D0705;
+  --bg-section-alt: linear-gradient(135deg, #160D09 0%, #22130D 100%);
+  --bg-danger-soft: rgba(239, 68, 68, 0.14);
+  --bg-success-soft: rgba(16, 185, 129, 0.14);
+  --bg-warning-soft: rgba(245, 158, 11, 0.14);
+  --bg-info-soft: rgba(59, 130, 246, 0.14);
+  --bg-neutral-soft: rgba(156, 163, 175, 0.14);
+
+  --text-primary: #FFF5EE;
+  --text-secondary: #D9C9BF;
+  --text-muted: #AD988D;
+  --text-subtle: #8C776C;
+  --text-danger: #FCA5A5;
+  --text-success: #34D399;
+  --text-warning: #FBBF24;
+  --text-info: #93C5FD;
+
+  --border-color: #35251E;
+  --border-subtle: #281B16;
+  --border-danger: rgba(239, 68, 68, 0.35);
+  --border-success: rgba(16, 185, 129, 0.35);
+  --border-warning: rgba(245, 158, 11, 0.35);
+  --border-info: rgba(59, 130, 246, 0.35);
+
+  --shadow-sm: 0 2px 14px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 18px 50px rgba(0, 0, 0, 0.7);
+  --scrollbar-track: #18100D;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -8,18 +81,20 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-  background: #FFF8F3;
-  color: #1A0500;
+  background: var(--bg-page);
+  color: var(--text-primary);
   overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 /* Scrollbar */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #FFF0E6; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--scrollbar-track); }
 ::-webkit-scrollbar-thumb { background: #FF4D00; border-radius: 3px; }
 
 /* Animations */
@@ -60,7 +135,10 @@ body {
 .animate-slideUp { animation: slideUp 0.6s ease both; }
 .animate-float { animation: float 3s ease-in-out infinite; }
 
-/* Input focus global */
+/* Input focus & themed placeholder */
+input, textarea, select {
+  max-width: 100%;
+}
 input:focus, textarea:focus, select:focus {
   outline: none;
 }

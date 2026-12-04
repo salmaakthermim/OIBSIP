@@ -75,8 +75,8 @@ export default function Profile() {
 
   if (loading) return (
     <div style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 16 }}>
-      <div style={{ width: 48, height: 48, border: '4px solid #EDE0D8', borderTopColor: '#FF4D00', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
-      <p style={{ color: '#888', fontWeight: 600 }}>Loading profile...</p>
+      <div style={{ width: 48, height: 48, border: '4px solid var(--border-color)', borderTopColor: '#FF4D00', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
+      <p style={{ color: 'var(--text-muted)', fontWeight: 600 }}>Loading profile...</p>
       <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
     </div>
   )
@@ -84,7 +84,7 @@ export default function Profile() {
   const u = profile || user
 
   return (
-    <div style={{ background: '#FFF8F3', minHeight: '100vh', paddingBottom: '5rem' }}>
+    <div style={{ background: 'var(--bg-page)', minHeight: '100vh', paddingBottom: '5rem' }}>
       
       {/* Header Banner */}
       <div style={{
@@ -118,16 +118,16 @@ export default function Profile() {
         
         {/* Main Profile Info Card */}
         <div style={{
-          background: '#fff',
+          background: 'var(--bg-surface)',
           borderRadius: 24,
-          padding: '28px',
-          boxShadow: '0 8px 30px rgba(0,0,0,0.07)',
-          border: '1.5px solid #F5EDE8',
+          padding: 'clamp(18px, 4vw, 28px)',
+          boxShadow: 'var(--shadow-md)',
+          border: '1.5px solid var(--border-subtle)',
           marginBottom: 24,
         }}>
           
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 20, marginBottom: 24 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 18, minWidth: 0 }}>
               {/* Avatar */}
               <div style={{
                 width: 76,
@@ -143,7 +143,7 @@ export default function Profile() {
                 fontSize: 32,
                 fontWeight: 900,
                 boxShadow: '0 6px 20px rgba(255,77,0,0.35)',
-                border: '3px solid #fff',
+                border: '3px solid var(--bg-surface)',
                 overflow: 'hidden',
                 flexShrink: 0,
               }}>
@@ -159,15 +159,15 @@ export default function Profile() {
                 )}
               </div>
 
-              <div>
+              <div style={{ minWidth: 0 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-                  <h2 style={{ fontSize: '1.5rem', fontWeight: 900, color: '#1A0500', margin: 0 }}>
+                  <h2 style={{ fontSize: 'clamp(1.2rem, 3vw, 1.5rem)', fontWeight: 900, color: 'var(--text-primary)', margin: 0 }}>
                     {u.name}
                   </h2>
                   <span style={{
-                    background: isAdmin ? 'rgba(239,68,68,0.12)' : 'rgba(16,185,129,0.12)',
-                    color: isAdmin ? '#EF4444' : '#059669',
-                    border: `1.5px solid ${isAdmin ? '#FECACA' : '#A7F3D0'}`,
+                    background: isAdmin ? 'var(--bg-danger-soft)' : 'var(--bg-success-soft)',
+                    color: isAdmin ? 'var(--text-danger)' : 'var(--text-success)',
+                    border: `1.5px solid ${isAdmin ? 'var(--border-danger)' : 'var(--border-success)'}`,
                     padding: '3px 12px',
                     borderRadius: 20,
                     fontSize: '0.75rem',
@@ -178,16 +178,16 @@ export default function Profile() {
                     {isAdmin ? '🛡️ Administrator' : '👤 Customer'}
                   </span>
                 </div>
-                <p style={{ color: '#888', fontSize: '0.9rem', margin: '4px 0 0' }}>{u.email}</p>
+                <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', margin: '4px 0 0', wordBreak: 'break-word' }}>{u.email}</p>
               </div>
             </div>
 
             <button
               onClick={() => setEditMode(!editMode)}
               style={{
-                background: editMode ? '#FFF0EE' : '#FFF8F4',
-                border: `1.5px solid ${editMode ? '#FFCDC8' : '#FF8C42'}`,
-                color: editMode ? '#C0392B' : '#FF4D00',
+                background: editMode ? 'var(--bg-danger-soft)' : 'var(--bg-surface-2)',
+                border: `1.5px solid ${editMode ? 'var(--border-danger)' : '#FF8C42'}`,
+                color: editMode ? 'var(--text-danger)' : '#FF4D00',
                 padding: '9px 18px',
                 borderRadius: 12,
                 fontWeight: 800,
@@ -203,7 +203,7 @@ export default function Profile() {
           {/* Edit Form */}
           {editMode ? (
             <form onSubmit={handleUpdate} style={{
-              background: '#FFF8F4',
+              background: 'var(--bg-surface-2)',
               borderRadius: 16,
               padding: '20px',
               border: '1.5px dashed #FF8C42',
@@ -212,36 +212,36 @@ export default function Profile() {
               flexDirection: 'column',
               gap: 14,
             }}>
-              <h3 style={{ fontWeight: 800, color: '#1A0500', fontSize: '1rem', margin: 0 }}>Edit Your Details</h3>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 14 }}>
+              <h3 style={{ fontWeight: 800, color: 'var(--text-primary)', fontSize: '1rem', margin: 0 }}>Edit Your Details</h3>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: 14 }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#555', marginBottom: 5 }}>Full Name</label>
+                  <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: 5 }}>Full Name</label>
                   <input
                     type="text"
                     value={form.name}
                     onChange={e => setForm({ ...form, name: e.target.value })}
                     required
-                    style={{ width: '100%', padding: '10px 14px', borderRadius: 10, border: '1.5px solid #EDE0D8', fontSize: '0.92rem', outline: 'none' }}
+                    style={{ width: '100%', padding: '10px 14px', borderRadius: 10, border: '1.5px solid var(--border-color)', background: 'var(--bg-input)', color: 'var(--text-primary)', fontSize: '0.92rem', outline: 'none', boxSizing: 'border-box' }}
                   />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#555', marginBottom: 5 }}>Phone Number</label>
+                  <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: 5 }}>Phone Number</label>
                   <input
                     type="tel"
                     placeholder="+880 1712-345678"
                     value={form.phone}
                     onChange={e => setForm({ ...form, phone: e.target.value })}
-                    style={{ width: '100%', padding: '10px 14px', borderRadius: 10, border: '1.5px solid #EDE0D8', fontSize: '0.92rem', outline: 'none' }}
+                    style={{ width: '100%', padding: '10px 14px', borderRadius: 10, border: '1.5px solid var(--border-color)', background: 'var(--bg-input)', color: 'var(--text-primary)', fontSize: '0.92rem', outline: 'none', boxSizing: 'border-box' }}
                   />
                 </div>
                 <div style={{ gridColumn: '1 / -1' }}>
-                  <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#555', marginBottom: 5 }}>Profile Picture URL</label>
+                  <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: 5 }}>Profile Picture URL</label>
                   <input
                     type="url"
                     placeholder="https://example.com/avatar.jpg"
                     value={form.avatar}
                     onChange={e => setForm({ ...form, avatar: e.target.value })}
-                    style={{ width: '100%', padding: '10px 14px', borderRadius: 10, border: '1.5px solid #EDE0D8', fontSize: '0.92rem', outline: 'none' }}
+                    style={{ width: '100%', padding: '10px 14px', borderRadius: 10, border: '1.5px solid var(--border-color)', background: 'var(--bg-input)', color: 'var(--text-primary)', fontSize: '0.92rem', outline: 'none', boxSizing: 'border-box' }}
                   />
                 </div>
               </div>
@@ -266,23 +266,23 @@ export default function Profile() {
               </div>
             </form>
           ) : (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 14, marginBottom: 20 }}>
-              <div style={{ background: '#FFF8F4', padding: '14px 16px', borderRadius: 14 }}>
-                <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#888', textTransform: 'uppercase' }}>Phone Number</span>
-                <p style={{ fontWeight: 800, color: '#1A0500', fontSize: '0.95rem', margin: '4px 0 0' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 190px), 1fr))', gap: 14, marginBottom: 20 }}>
+              <div style={{ background: 'var(--bg-surface-2)', padding: '14px 16px', borderRadius: 14, border: '1px solid var(--border-subtle)' }}>
+                <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>Phone Number</span>
+                <p style={{ fontWeight: 800, color: 'var(--text-primary)', fontSize: '0.95rem', margin: '4px 0 0' }}>
                   {u.phone || 'Not set (click Edit)'}
                 </p>
               </div>
 
-              <div style={{ background: '#FFF8F4', padding: '14px 16px', borderRadius: 14 }}>
-                <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#888', textTransform: 'uppercase' }}>Email Status</span>
+              <div style={{ background: 'var(--bg-surface-2)', padding: '14px 16px', borderRadius: 14, border: '1px solid var(--border-subtle)' }}>
+                <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>Email Status</span>
                 <p style={{ fontWeight: 800, color: u.isEmailVerified ? '#10B981' : '#F59E0B', fontSize: '0.95rem', margin: '4px 0 0' }}>
                   {u.isEmailVerified ? '✓ Verified' : '⚠️ Pending Verification'}
                 </p>
               </div>
 
-              <div style={{ background: '#FFF8F4', padding: '14px 16px', borderRadius: 14 }}>
-                <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#888', textTransform: 'uppercase' }}>Orders Placed</span>
+              <div style={{ background: 'var(--bg-surface-2)', padding: '14px 16px', borderRadius: 14, border: '1px solid var(--border-subtle)' }}>
+                <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>Orders Placed</span>
                 <p style={{ fontWeight: 900, color: '#FF4D00', fontSize: '1.1rem', margin: '4px 0 0' }}>
                   {orders.length} Orders
                 </p>
@@ -291,16 +291,15 @@ export default function Profile() {
           )}
 
           {/* Quick Shortcuts */}
-          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', paddingTop: 16, borderTop: '1px solid #F5EDE8' }}>
+          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', paddingTop: 16, borderTop: '1px solid var(--border-subtle)' }}>
             <Link
               to="/orders"
               style={{
-                flex: 1,
-                minWidth: 160,
+                flex: '1 1 160px',
                 textAlign: 'center',
                 padding: '12px 18px',
                 borderRadius: 12,
-                background: '#FFF0E6',
+                background: 'var(--bg-surface-3)',
                 color: '#FF4D00',
                 fontWeight: 800,
                 fontSize: '0.88rem',
@@ -317,8 +316,7 @@ export default function Profile() {
             <Link
               to="/build"
               style={{
-                flex: 1,
-                minWidth: 160,
+                flex: '1 1 160px',
                 textAlign: 'center',
                 padding: '12px 18px',
                 borderRadius: 12,
@@ -341,8 +339,7 @@ export default function Profile() {
               <Link
                 to="/admin"
                 style={{
-                  flex: 1,
-                  minWidth: 160,
+                  flex: '1 1 160px',
                   textAlign: 'center',
                   padding: '12px 18px',
                   borderRadius: 12,
@@ -367,9 +364,9 @@ export default function Profile() {
               style={{
                 padding: '12px 20px',
                 borderRadius: 12,
-                background: '#FFF0EE',
-                border: '1.5px solid #FFCDC8',
-                color: '#C0392B',
+                background: 'var(--bg-danger-soft)',
+                border: '1.5px solid var(--border-danger)',
+                color: 'var(--text-danger)',
                 fontWeight: 800,
                 fontSize: '0.88rem',
                 cursor: 'pointer',
@@ -383,14 +380,14 @@ export default function Profile() {
 
         {/* Recent Orders Overview */}
         <div style={{
-          background: '#fff',
+          background: 'var(--bg-surface)',
           borderRadius: 24,
-          padding: '28px',
-          boxShadow: '0 8px 30px rgba(0,0,0,0.07)',
-          border: '1.5px solid #F5EDE8',
+          padding: 'clamp(18px, 4vw, 28px)',
+          boxShadow: 'var(--shadow-md)',
+          border: '1.5px solid var(--border-subtle)',
         }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18 }}>
-            <h3 style={{ fontSize: '1.2rem', fontWeight: 900, color: '#1A0500', margin: 0 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18, flexWrap: 'wrap', gap: 8 }}>
+            <h3 style={{ fontSize: '1.2rem', fontWeight: 900, color: 'var(--text-primary)', margin: 0 }}>
               Recent Orders ({orders.length})
             </h3>
             <Link to="/orders" style={{ color: '#FF4D00', fontWeight: 800, fontSize: '0.85rem', textDecoration: 'none' }}>
@@ -401,7 +398,7 @@ export default function Profile() {
           {orders.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '2rem 1rem' }}>
               <span style={{ fontSize: '3rem' }}>🍕</span>
-              <p style={{ color: '#888', fontWeight: 600, margin: '8px 0 16px' }}>You haven't ordered any pizzas yet</p>
+              <p style={{ color: 'var(--text-muted)', fontWeight: 600, margin: '8px 0 16px' }}>You haven't ordered any pizzas yet</p>
               <Link to="/build" style={{ background: 'linear-gradient(135deg,#FF4D00,#FF8C42)', color: '#fff', padding: '10px 24px', borderRadius: 20, fontWeight: 800, textDecoration: 'none', display: 'inline-block' }}>
                 Build Your First Pizza 🚀
               </Link>
@@ -417,17 +414,17 @@ export default function Profile() {
                     justifyContent: 'space-between',
                     padding: '14px 18px',
                     borderRadius: 14,
-                    background: '#FFF8F4',
-                    border: '1px solid #EDE0D8',
+                    background: 'var(--bg-surface-2)',
+                    border: '1px solid var(--border-color)',
                     flexWrap: 'wrap',
                     gap: 10,
                   }}
                 >
                   <div>
-                    <p style={{ fontWeight: 800, color: '#1A0500', fontSize: '0.92rem', margin: 0 }}>
+                    <p style={{ fontWeight: 800, color: 'var(--text-primary)', fontSize: '0.92rem', margin: 0 }}>
                       Order #{order._id.slice(-6).toUpperCase()}
                     </p>
-                    <p style={{ color: '#888', fontSize: '0.75rem', margin: '2px 0 0' }}>
+                    <p style={{ color: 'var(--text-muted)', fontSize: '0.75rem', margin: '2px 0 0' }}>
                       {new Date(order.createdAt).toLocaleDateString()} • {order.orderStatus}
                     </p>
                   </div>
@@ -436,9 +433,9 @@ export default function Profile() {
                     <Link
                       to="/orders"
                       style={{
-                        background: '#fff',
-                        border: '1.5px solid #EDE0D8',
-                        color: '#555',
+                        background: 'var(--bg-surface)',
+                        border: '1.5px solid var(--border-color)',
+                        color: 'var(--text-secondary)',
                         padding: '6px 12px',
                         borderRadius: 8,
                         fontSize: '0.78rem',
